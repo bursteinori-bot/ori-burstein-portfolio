@@ -33,7 +33,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="YardenAlefAlefAlef/web/yarden-regular-alefalefalef.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="videos/clip1.mp4" as="video" type="video/mp4">
+<link rel="preload" href="videos-hero/clip01.mp4" as="video" type="video/mp4">
+<link rel="stylesheet" href="hero.css">
+<style>#hero{position:relative;top:auto;left:auto;right:auto;z-index:auto}</style>
 
 <script type="application/ld+json">
 {
@@ -60,7 +62,7 @@ body{margin:0;background:#241E14;overscroll-behavior:none}
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700&family=Caveat&family=Cormorant+Garamond:ital,wght@1,300&family=Inter:wght@400&display=swap" rel="stylesheet" />
 <style>
 @font-face{font-family:'Yarden';src:url('YardenAlefAlefAlef/web/yarden-regular-alefalefalef.woff2') format('woff2');font-weight:400;font-display:swap}
 :root{--bg:#EDE0A6;--card:#FAF3D2;--ink:#241D12;--ink2:rgba(36,29,18,.74);--ink3:rgba(36,29,18,.68);--line:rgba(36,29,18,.2);--chip:rgba(36,29,18,.05);--acc:#9E3B1E;--accInk:#9E3B1E;--onAcc:#FAF3D2;--accSoft:#E0995C;--grn:#254B31;--grnDeep:#1B3A25;--kraft:#B08A57;--kraftDeep:rgba(58,42,16,.45);--pen:#2E4468;--penSoft:rgba(46,68,104,.46);--penGhost:rgba(46,68,104,.3);--rule:rgba(74,112,152,.075);--marg:rgba(168,58,42,.42);--fox:rgba(150,110,38,.11);--edge:rgba(58,42,16,.07);--grainMode:multiply;--grnInk:#1D3D27;--onKraft:#1F1806;--onKraft2:rgba(31,24,6,.86);--navInk:#1C1205;--navInk2:rgba(30,20,7,.86);--shadow:0 1px 2px rgba(48,36,14,.09),0 7px 20px -9px rgba(48,36,14,.24);--imgF:none}
@@ -113,36 +115,48 @@ a:hover{color:#7C2C13}
 
   <div ref="{{ homeRef }}" onScroll="{{ onHomeScroll }}" onTouchStart="{{ onPullStart }}" onTouchMove="{{ onPullMove }}" onTouchEnd="{{ onPullEnd }}" style="position:absolute;top:0;bottom:0;left:0;right:{{ shellRight }};overflow-y:auto;overflow-x:hidden;transition:right .24s ease">
 
-    <div style="position:relative;height:100%;min-height:100%;overflow:hidden;background:linear-gradient(160deg,#241E14,#12100C 64%)">
-      <video ref="{{ vidC }}" muted="{{ true }}" playsInline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{ heroVidOp }}"></video>
-      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 52% at 50% 44%,transparent,rgba(12,9,4,.66) 80%)"></div>
-      <div style="position:absolute;top:0;right:0;left:0;height:44px;background:linear-gradient(179deg,var(--grn) 0%,var(--grnDeep) 100%);display:flex;align-items:center;justify-content:center">
-        <span style="font-size:9px;font-weight:800;letter-spacing:2.6px;color:rgba(239,231,206,.8)">מושב אחד</span>
+    <div id="hero" style="height:100%;min-height:100%">
+      <video id="vid-a" muted playsinline preload="auto"></video>
+      <video id="vid-b" muted playsinline preload="auto"></video>
+      <div id="overlay"></div>
+      <div id="vintage-overlay"></div>
+      <div id="film-burn"></div>
+      <div id="scanlines"></div>
+      <canvas id="light-canvas"></canvas>
+      <div id="vid-blur-layer"></div>
+      <div id="flash"></div>
+
+      <div id="vid-counter">
+        <span id="vid-current">1</span><span id="vid-sep">/</span><span id="vid-total">60</span>
       </div>
-      <button onClick="{{ openPicker }}" style="position:absolute;top:58px;left:20px;z-index:3;height:30px;padding:0 12px;border-radius:2px 10px 2px 10px;border:1px solid rgba(250,243,210,.2);background:rgba(0,0,0,.28);color:rgba(250,243,210,.7);font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;opacity:{{ pickerBtnOp }};transition:transform .18s" style-active="transform:scale(.93)">{{ clipLabel }}</button>
-      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 34px;text-align:center;opacity:{{ heroTextOp }};transform:{{ heroTextT }}">
-        <svg width="{{ heroLogoSize }}" height="{{ heroLogoSize }}" viewBox="0 0 48 48" filter="url(#rough)" style="opacity:.9">
-          <sc-for list="{{ curtainPen }}" as="p" hint-placeholder-count="9">
-            <path d="{{ p.d }}" fill="none" stroke="#EFE7CE" stroke-width="{{ p.w }}" stroke-opacity="{{ p.o }}" stroke-linecap="round" stroke-linejoin="round"></path>
-          </sc-for>
-        </svg>
-        <h1 style="margin:0;font-family:'Yarden',serif;font-size:{{ heroTitleSize }};font-weight:400;line-height:1.1;letter-spacing:.03em;color:#F6EEDC">מושב אחד</h1>
-        <div style="font-family:'Frank Ruhl Libre',serif;font-size:15px;line-height:1.8;color:rgba(246,238,220,.7);max-width:260px;text-wrap:pretty">סיפורים קצרים, ביקורות ופרויקטים. תפסו כיסא.</div>
-        <div style="display:flex;gap:18px;align-items:center;pointer-events:all">
-          <a href="https://www.instagram.com/ori.burstein/" target="_blank" rel="noopener" aria-label="Instagram" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.35);border-radius:50%;color:rgba(255,255,255,.75);text-decoration:none;backdrop-filter:blur(4px);transition:border-color .25s,color .25s,background .25s" style-active="transform:scale(.93)">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.851s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608C4.516 2.497 5.783 2.225 7.15 2.163 8.416 2.105 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.197.157 3.355.673 2.014 2.014.673 3.355.157 5.197.072 7.052.013 8.332 0 8.741 0 12c0 3.259.013 3.668.072 4.948.085 1.855.601 3.697 1.942 5.038 1.341 1.341 3.183 1.857 5.038 1.942C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.855-.085 3.697-.601 5.038-1.942 1.341-1.341 1.857-3.183 1.942-5.038.059-1.28.072-1.689.072-4.948 0-3.259-.013-3.668-.072-4.948-.085-1.855-.601-3.697-1.942-5.038C20.645.673 18.803.157 16.948.072 15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+
+      <button id="scroll-arrow" onClick="{{ scrollToContent }}" aria-label="לתוכן" style="opacity:{{ heroArrowOp }}">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+
+      <div id="hero-cta" dir="ltr" style="opacity:{{ heroTextOp }}">
+        <span class="hero-cta-label">want to talk?</span>
+        <a href="mailto:bursteinori@gmail.com" class="hero-cta-action">mail me</a>
+      </div>
+
+      <div id="branding" dir="ltr" style="opacity:{{ heroTextOp }}">
+        <div id="branding-text">
+          <p class="tagline-text">Stories find their seat</p>
+          <h2 dir="rtl">אורי בורשטיין</h2>
+        </div>
+        <div id="branding-line"></div>
+        <div id="social" dir="ltr">
+          <a href="https://www.instagram.com/ori.burstein/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.851s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608C4.516 2.497 5.783 2.225 7.15 2.163 8.416 2.105 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.197.157 3.355.673 2.014 2.014.673 3.355.157 5.197.072 7.052.013 8.332 0 8.741 0 12c0 3.259.013 3.668.072 4.948.085 1.855.601 3.697 1.942 5.038 1.341 1.341 3.183 1.857 5.038 1.942C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.855-.085 3.697-.601 5.038-1.942 1.341-1.341 1.857-3.183 1.942-5.038.059-1.28.072-1.689.072-4.948 0-3.259-.013-3.668-.072-4.948-.085-1.855-.601-3.697-1.942-5.038C20.645.673 18.803.157 16.948.072 15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
           </a>
-          <a href="https://mail.google.com/mail/?view=cm&to=bursteinori@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.35);border-radius:50%;color:rgba(255,255,255,.75);text-decoration:none;backdrop-filter:blur(4px);transition:border-color .25s,color .25s,background .25s" style-active="transform:scale(.93)">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+          <a href="https://mail.google.com/mail/?view=cm&to=bursteinori@gmail.com" target="_blank" rel="noopener" aria-label="Email">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
           </a>
-          <a href="https://www.linkedin.com/in/oriburstein" target="_blank" rel="noopener" aria-label="LinkedIn" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.35);border-radius:50%;color:rgba(255,255,255,.75);text-decoration:none;backdrop-filter:blur(4px);transition:border-color .25s,color .25s,background .25s" style-active="transform:scale(.93)">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          <a href="https://www.linkedin.com/in/oriburstein" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           </a>
         </div>
       </div>
-      <button onClick="{{ scrollToContent }}" aria-label="לתוכן" style="position:absolute;bottom:28px;right:50%;transform:translateX(50%);z-index:3;display:flex;align-items:center;justify-content:center;border:0;background:transparent;cursor:pointer;padding:10px;opacity:{{ heroArrowOp }};transition:opacity .2s">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.55;animation:bobY 2.2s ease-in-out infinite"><path d="M6 9.5L12 15.4L18 9.5"></path></svg>
-      </button>
     </div>
 
     <div style="padding:{{ shellPadTop }} 0 {{ shellPadBot }}">
@@ -712,6 +726,394 @@ a:hover{color:#7C2C13}
 
 </div>
 </x-dc>
+<script>
+(function () {
+  'use strict';
+  var VIDEO_DIR = 'videos-hero/';
+  var VIDEOS = [
+    'clip01.mp4', 'clip02.mp4', 'clip03.mp4', 'clip04.mp4', 'clip05.mp4', 'clip06.mp4',
+    'clip07.mp4', 'clip08.mp4', 'clip09.mp4', 'clip10.mp4', 'clip11.mp4', 'clip12.mp4',
+    'clip13.mp4', 'clip14.mp4', 'clip15.mp4', 'clip16.mp4', 'clip17.mp4', 'clip18.mp4',
+    'clip19.mp4', 'clip20.mp4', 'clip21.mp4', 'clip22.mp4', 'clip23.mp4', 'clip24.mp4',
+    'clip25.mp4', 'clip26.mp4', 'clip27.mp4', 'clip28.mp4', 'clip29.mp4', 'clip30.mp4',
+    'clip31.mp4', 'clip32.mp4', 'clip33.mp4', 'clip34.mp4', 'clip35.mp4', 'clip36.mp4',
+    'clip37.mp4', 'clip38.mp4', 'clip39.mp4', 'clip40.mp4', 'clip41.mp4', 'clip42.mp4',
+    'clip43.mp4', 'clip44.mp4', 'clip45.mp4', 'clip46.mp4', 'clip47.mp4', 'clip48.mp4',
+    'clip49.mp4', 'clip50.mp4', 'clip51.mp4', 'clip52.mp4', 'clip53.mp4', 'clip54.mp4',
+    'clip55.mp4', 'clip56.mp4', 'clip57.mp4', 'clip58.mp4', 'clip59.mp4', 'clip60.mp4'
+  ];
+
+  function waitForHero(cb, tries) {
+    tries = tries || 0;
+    if (document.getElementById('vid-a') && document.getElementById('vid-b')) { cb(); return; }
+    if (tries > 600) { console.warn('[hero-engine] #vid-a/#vid-b never appeared, giving up'); return; }
+    requestAnimationFrame(function () { waitForHero(cb, tries + 1); });
+  }
+
+  function startHeroEngine() {
+    var vidA = document.getElementById('vid-a');
+    var vidB = document.getElementById('vid-b');
+    var vidCounterEl = document.getElementById('vid-counter');
+    var vidCurrentEl = document.getElementById('vid-current');
+    var vidTotalEl = document.getElementById('vid-total');
+    if (!vidCounterEl || !vidCurrentEl || !vidTotalEl) return;
+
+    var isMobileDetect = /Mobi|Android/i.test(navigator.userAgent);
+    var CLIP_DURATION = isMobileDetect ? 5500 : 3500;
+    var isMobileDevice = isMobileDetect;
+    var PRELOAD_TIMEOUT = isMobileDevice ? 12000 : 3000;
+
+    var current = vidA;
+    var standby = vidB;
+    var running = false;
+    var preloadedIdx = -1;
+    var preloadPromise = null;
+    var shuffleDeck = [];
+    var vidSeenCount = 0;
+    vidTotalEl.textContent = VIDEOS.length;
+
+    function refillDeck() {
+      shuffleDeck = Array.from({ length: VIDEOS.length }, function (_, i) { return i; });
+      for (var i = shuffleDeck.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = shuffleDeck[i]; shuffleDeck[i] = shuffleDeck[j]; shuffleDeck[j] = t;
+      }
+    }
+    function pickNext() {
+      if (shuffleDeck.length === 0) {
+        refillDeck();
+        vidSeenCount = 0;
+        vidCurrentEl.textContent = '0';
+      }
+      return shuffleDeck.pop();
+    }
+    function sleep(ms) {
+      return new Promise(function (resolve) {
+        var deadline = Date.now() + ms;
+        (function attempt() {
+          if (document.hidden) {
+            document.addEventListener('visibilitychange', attempt, { once: true });
+            return;
+          }
+          var remaining = deadline - Date.now();
+          if (remaining <= 0) { resolve(); return; }
+          setTimeout(attempt, remaining);
+        })();
+      });
+    }
+    function beginPreload(idx) {
+      preloadedIdx = idx;
+      var el = standby;
+      preloadPromise = new Promise(function (resolve) {
+        var settled = false;
+        function done() {
+          if (settled) return;
+          settled = true;
+          el.removeEventListener('canplay', done);
+          el.removeEventListener('canplaythrough', done);
+          el.removeEventListener('error', done);
+          resolve();
+        }
+        el.src = VIDEO_DIR + VIDEOS[idx];
+        el.addEventListener(isMobileDevice ? 'canplaythrough' : 'canplay', done);
+        el.addEventListener('error', done);
+        el.load();
+        setTimeout(done, PRELOAD_TIMEOUT);
+      });
+      return preloadPromise;
+    }
+    function playEl(el) {
+      return el.play().catch(function () {
+        el.load();
+        return new Promise(function (r) { setTimeout(r, 150); }).then(function () {
+          return el.play().catch(function () {});
+        });
+      });
+    }
+    function swap() {
+      var incoming = standby;
+      var outgoing = current;
+      current = standby; standby = outgoing;
+      incoming.style.zIndex = '2';
+      outgoing.style.zIndex = '1';
+      return playEl(incoming).then(function () {
+        incoming.classList.add('active');
+        setTimeout(function () {
+          if (outgoing === standby) {
+            outgoing.style.transition = 'none';
+            outgoing.classList.remove('active');
+            void outgoing.offsetHeight;
+            outgoing.style.transition = '';
+          }
+          outgoing.style.zIndex = '';
+          incoming.style.zIndex = '';
+        }, 600);
+      });
+    }
+    function playSingle(durationMs) {
+      var idx;
+      var chain;
+      if (preloadedIdx !== -1) {
+        idx = preloadedIdx;
+        chain = preloadPromise;
+      } else {
+        idx = pickNext();
+        chain = beginPreload(idx);
+      }
+      return chain.then(function () {
+        preloadedIdx = -1;
+        preloadPromise = null;
+        return swap();
+      }).then(function () {
+        setTimeout(function () {
+          var upNext = pickNext();
+          beginPreload(upNext);
+        }, isMobileDevice ? 0 : 650);
+        var playingEl = current;
+        return new Promise(function (resolve) {
+          var done = false;
+          function finish() {
+            if (done) return;
+            done = true;
+            playingEl.removeEventListener('ended', finish);
+            resolve();
+          }
+          playingEl.addEventListener('ended', finish);
+          setTimeout(finish, durationMs !== undefined ? durationMs : 7000);
+        });
+      });
+    }
+    function updateCounter() {
+      vidSeenCount++;
+      vidCurrentEl.textContent = vidSeenCount;
+    }
+    refillDeck();
+    function loop() {
+      if (running) return;
+      running = true;
+      (function step() {
+        playSingle(CLIP_DURATION).then(function () {
+          updateCounter();
+          step();
+        }).catch(function (err) {
+          console.warn('Hero loop error, restarting:', err);
+          running = false;
+          preloadedIdx = -1;
+          preloadPromise = null;
+          setTimeout(loop, 500);
+        });
+      })();
+    }
+    loop();
+
+    // ── Light effects canvas ──
+    var lc = document.getElementById('light-canvas');
+    var heroEl2 = document.getElementById('hero');
+    if (!lc || !heroEl2) return;
+    var lctx = lc.getContext('2d');
+    function resizeLC() {
+      lc.width = heroEl2.offsetWidth;
+      lc.height = heroEl2.offsetHeight;
+    }
+    resizeLC();
+    window.addEventListener('resize', resizeLC);
+
+    var activeEffects = [];
+
+    function Streak() {
+      this.dur = 0.28 + Math.random() * 0.32;
+      this.t = 0;
+      this.y = (0.1 + Math.random() * 0.8) * lc.height;
+      this.ang = (Math.random() > 0.5 ? 1 : -1) * (6 + Math.random() * 20) * Math.PI / 180;
+      this.done = false;
+    }
+    Streak.prototype.draw = function (dt) {
+      this.t += dt;
+      var p = Math.min(1, this.t / this.dur);
+      if (p >= 1) { this.done = true; return; }
+      var op = p < 0.12 ? p / 0.12 : p > 0.82 ? (1 - p) / 0.18 : 1;
+      var prog = p < 0.5 ? 2 * p * p : -1 + (4 - 2 * p) * p;
+      var W = lc.width, cx = W * (-0.15 + prog * 1.3);
+      lctx.save();
+      lctx.translate(cx, this.y);
+      lctx.rotate(this.ang);
+      var halo = lctx.createLinearGradient(-W * .35, 0, W * .35, 0);
+      halo.addColorStop(0, 'transparent');
+      halo.addColorStop(0.3, 'rgba(255,248,225,' + (0.09 * op) + ')');
+      halo.addColorStop(0.5, 'rgba(255,252,238,' + (0.16 * op) + ')');
+      halo.addColorStop(0.7, 'rgba(255,248,225,' + (0.09 * op) + ')');
+      halo.addColorStop(1, 'transparent');
+      lctx.fillStyle = halo;
+      lctx.fillRect(-W * .35, -22, W * .7, 44);
+      var core = lctx.createLinearGradient(-W * .28, 0, W * .28, 0);
+      core.addColorStop(0, 'transparent');
+      core.addColorStop(0.22, 'rgba(255,253,245,' + (0.6 * op) + ')');
+      core.addColorStop(0.5, 'rgba(255,255,255,' + (0.96 * op) + ')');
+      core.addColorStop(0.78, 'rgba(255,253,245,' + (0.6 * op) + ')');
+      core.addColorStop(1, 'transparent');
+      lctx.fillStyle = core;
+      lctx.fillRect(-W * .28, -1.2, W * .56, 2.4);
+      lctx.restore();
+    };
+
+    function Bloom() {
+      this.dur = 0.55 + Math.random() * 0.6;
+      this.t = 0;
+      this.x = (0.15 + Math.random() * 0.7) * lc.width;
+      this.y = (0.15 + Math.random() * 0.7) * lc.height;
+      this.maxR = 70 + Math.random() * 130;
+      this.done = false;
+    }
+    Bloom.prototype.draw = function (dt) {
+      this.t += dt;
+      var p = Math.min(1, this.t / this.dur);
+      if (p >= 1) { this.done = true; return; }
+      var op = p < 0.18 ? p / 0.18 : p > 0.55 ? (1 - p) / 0.45 : 1;
+      var r = this.maxR * (0.08 + p * 0.92);
+      var x = this.x, y = this.y;
+      var og = lctx.createRadialGradient(x, y, 0, x, y, r * 2.8);
+      og.addColorStop(0, 'rgba(255,248,220,' + (0.10 * op) + ')');
+      og.addColorStop(0.4, 'rgba(255,235,180,' + (0.05 * op) + ')');
+      og.addColorStop(1, 'transparent');
+      lctx.fillStyle = og;
+      lctx.beginPath(); lctx.arc(x, y, r * 2.8, 0, Math.PI * 2); lctx.fill();
+      var ic = lctx.createRadialGradient(x, y, 0, x, y, r);
+      ic.addColorStop(0, 'rgba(255,255,250,' + (0.92 * op) + ')');
+      ic.addColorStop(0.12, 'rgba(255,252,235,' + (0.65 * op) + ')');
+      ic.addColorStop(0.4, 'rgba(255,242,200,' + (0.22 * op) + ')');
+      ic.addColorStop(0.75, 'rgba(255,225,155,' + (0.05 * op) + ')');
+      ic.addColorStop(1, 'transparent');
+      lctx.fillStyle = ic;
+      lctx.beginPath(); lctx.arc(x, y, r, 0, Math.PI * 2); lctx.fill();
+    };
+
+    function Flare() {
+      this.dur = 0.85 + Math.random() * 0.9;
+      this.t = 0;
+      this.sx = (0.1 + Math.random() * 0.8) * lc.width;
+      this.sy = (0.05 + Math.random() * 0.45) * lc.height;
+      this.done = false;
+    }
+    Flare.prototype.draw = function (dt) {
+      this.t += dt;
+      var p = Math.min(1, this.t / this.dur);
+      if (p >= 1) { this.done = true; return; }
+      var op = p < 0.14 ? p / 0.14 : p > 0.72 ? (1 - p) / 0.28 : 1;
+      var sx = this.sx, sy = this.sy;
+      var W = lc.width, H = lc.height;
+      var sg = lctx.createRadialGradient(sx, sy, 0, sx, sy, 70);
+      sg.addColorStop(0, 'rgba(255,255,252,' + (0.96 * op) + ')');
+      sg.addColorStop(0.07, 'rgba(255,252,232,' + (0.72 * op) + ')');
+      sg.addColorStop(0.28, 'rgba(255,238,185,' + (0.22 * op) + ')');
+      sg.addColorStop(0.65, 'rgba(255,215,130,' + (0.06 * op) + ')');
+      sg.addColorStop(1, 'transparent');
+      lctx.fillStyle = sg;
+      lctx.beginPath(); lctx.arc(sx, sy, 70, 0, Math.PI * 2); lctx.fill();
+      lctx.save();
+      lctx.translate(sx, sy);
+      var sk = lctx.createLinearGradient(-W * .65, 0, W * .65, 0);
+      sk.addColorStop(0, 'transparent');
+      sk.addColorStop(0.22, 'rgba(210,228,255,' + (0.07 * op) + ')');
+      sk.addColorStop(0.44, 'rgba(228,242,255,' + (0.28 * op) + ')');
+      sk.addColorStop(0.5, 'rgba(245,252,255,' + (0.48 * op) + ')');
+      sk.addColorStop(0.56, 'rgba(228,242,255,' + (0.28 * op) + ')');
+      sk.addColorStop(0.78, 'rgba(210,228,255,' + (0.07 * op) + ')');
+      sk.addColorStop(1, 'transparent');
+      lctx.fillStyle = sk;
+      lctx.fillRect(-W * .65, -2, W * 1.3, 4);
+      lctx.restore();
+      var cx2 = W / 2, cy2 = H / 2;
+      var dx = cx2 - sx, dy = cy2 - sy;
+      var ghosts = [
+        { d: 1.10, r: 20, c: [255, 200, 90], a: 0.38 },
+        { d: 1.55, r: 13, c: [195, 175, 255], a: 0.30 },
+        { d: 1.95, r: 32, c: [175, 215, 255], a: 0.18 },
+        { d: 2.55, r: 9, c: [255, 238, 195], a: 0.34 }
+      ];
+      for (var i = 0; i < ghosts.length; i++) {
+        var g = ghosts[i];
+        var gx = sx + dx * g.d, gy = sy + dy * g.d;
+        var rr = g.c[0], gg2 = g.c[1], bb = g.c[2];
+        var gg = lctx.createRadialGradient(gx, gy, 0, gx, gy, g.r);
+        gg.addColorStop(0, 'rgba(' + rr + ',' + gg2 + ',' + bb + ',' + (g.a * op) + ')');
+        gg.addColorStop(0.5, 'rgba(' + rr + ',' + gg2 + ',' + bb + ',' + (g.a * .35 * op) + ')');
+        gg.addColorStop(1, 'transparent');
+        lctx.fillStyle = gg;
+        lctx.beginPath(); lctx.arc(gx, gy, g.r, 0, Math.PI * 2); lctx.fill();
+        lctx.strokeStyle = 'rgba(' + rr + ',' + gg2 + ',' + bb + ',' + (g.a * .25 * op) + ')';
+        lctx.lineWidth = 1.2;
+        lctx.beginPath(); lctx.arc(gx, gy, g.r * 1.5, 0, Math.PI * 2); lctx.stroke();
+      }
+    };
+
+    function Leak() {
+      this.dur = 1.1 + Math.random() * 1.3;
+      this.t = 0;
+      this.corner = Math.floor(Math.random() * 4);
+      this.done = false;
+    }
+    Leak.prototype.draw = function (dt) {
+      this.t += dt;
+      var p = Math.min(1, this.t / this.dur);
+      if (p >= 1) { this.done = true; return; }
+      var op = p < 0.22 ? p / 0.22 : p > 0.72 ? (1 - p) / 0.28 : 1;
+      var W = lc.width, H = lc.height;
+      var corners = [[0, 0], [W, 0], [0, H], [W, H]];
+      var c = corners[this.corner];
+      var r = Math.hypot(W, H) * 0.78;
+      var lg = lctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], r);
+      lg.addColorStop(0, 'rgba(255,235,145,' + (0.52 * op) + ')');
+      lg.addColorStop(0.10, 'rgba(255,195,80,' + (0.38 * op) + ')');
+      lg.addColorStop(0.25, 'rgba(220,118,38,' + (0.18 * op) + ')');
+      lg.addColorStop(0.42, 'rgba(155,55,18,' + (0.07 * op) + ')');
+      lg.addColorStop(0.62, 'transparent');
+      lctx.fillStyle = lg;
+      lctx.fillRect(0, 0, W, H);
+    };
+
+    var lcLast = 0;
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) {
+        lcLast = 0;
+        activeEffects.length = 0;
+      }
+    });
+    function renderLC(ts) {
+      if (lcLast === 0) lcLast = ts;
+      var dt = Math.min(0.05, (ts - lcLast) / 1000);
+      lcLast = ts;
+      lctx.clearRect(0, 0, lc.width, lc.height);
+      lctx.globalCompositeOperation = 'screen';
+      for (var i = activeEffects.length - 1; i >= 0; i--) {
+        activeEffects[i].draw(dt);
+        if (activeEffects[i].done) activeEffects.splice(i, 1);
+      }
+      requestAnimationFrame(renderLC);
+    }
+    requestAnimationFrame(renderLC);
+
+    var EFFECT_POOL = [Streak, Streak, Bloom, Bloom, Flare, Leak];
+    function spawnEffect() {
+      if (document.hidden) return;
+      var Cls = EFFECT_POOL[Math.floor(Math.random() * EFFECT_POOL.length)];
+      activeEffects.push(new Cls());
+      if (Math.random() < 0.2) setTimeout(function () {
+        if (!document.hidden) activeEffects.push(new Bloom());
+      }, 100 + Math.random() * 280);
+    }
+    function scheduleEffect() {
+      setTimeout(function () { spawnEffect(); scheduleEffect(); }, 3200 + Math.random() * 8500);
+    }
+    setTimeout(scheduleEffect, 1600);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { waitForHero(startHeroEngine); });
+  } else {
+    waitForHero(startHeroEngine);
+  }
+})();
+</script>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900},&quot;appTitle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;מושב אחד&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#9E3B1E&quot;,&quot;options&quot;:[&quot;#9E3B1E&quot;,&quot;#254B31&quot;,&quot;#2E4468&quot;,&quot;#B4342A&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
 const S1 = [
   'נדמה לו שהוא יודע בדיוק מה היא חושבת, ולכן לא טורח לשאול. היא בטח כבר מתחרטת על הספונטניות המזויפת הזו, על ההחלטה לשכב על הדשא כמו ילדה קטנה שלא חשבה על ההשלכות. הוא יכול ממש לשמוע את גלגלי השיניים בראש שלה מחשבים את הנזק. הכתמים על הבגדים, הלכלוך שנכנס לציפורניים, ובעיקר השיער. היום היא תצטרך לחפוף זמן רב מהרגיל ולהיאבק בקשרים. היא בת שלושים וארבע, מה הקטע?',
