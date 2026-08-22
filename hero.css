@@ -133,7 +133,7 @@
   font-weight: 400;
   letter-spacing: 0.06em;
   direction: rtl;
-  color: var(--cream);
+  color: #F6EEDC;
   margin: 0;
   text-shadow: 0 2px 40px rgba(0,0,0,0.7), 0 0 80px rgba(0,0,0,0.4);
 }

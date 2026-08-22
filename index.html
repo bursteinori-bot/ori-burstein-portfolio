@@ -1387,7 +1387,7 @@ const TABS = [['home', 'בית'], ['search', 'חיפוש'], ['saved', 'שמור�
 
 class Component extends DCLogic {
   state = {
-    view: 'home', activeId: null, filter: 'הכול', query: '', theme: 'dark',
+    view: 'home', activeId: null, filter: 'הכול', query: '', theme: 'light',
     saved: {}, read: {}, hist: [], recent: [], bodies: {},
     progress: 0, tsize: 1, clean: false, quote: null, genreInfo: null,
     seen: false, picker: false, drafts: null, draftShuffle: false,
@@ -1403,7 +1403,7 @@ class Component extends DCLogic {
   componentDidMount() {
     const get = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
     const getJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
-    const theme = get('ob-theme', 'dark') === 'light' ? 'light' : 'dark';
+    const theme = get('ob-theme', 'light') === 'dark' ? 'dark' : 'light';
     let picked = getJ('ob-clips', null);
     if (!Array.isArray(picked) || !picked.length) picked = DEFAULT_CLIPS;
     picked = picked.filter(p => ALL_CLIPS.indexOf(p) >= 0);
