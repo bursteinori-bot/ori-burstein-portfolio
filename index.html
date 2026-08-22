@@ -106,8 +106,8 @@ a:hover{color:#7C2C13}
   <div aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">{{ announce }}</div>
 
   <div style="position:absolute;top:0;right:0;left:0;z-index:82;pointer-events:none">
-    <div style="height:44px;background:linear-gradient(179deg,var(--grn) 0%,var(--grn) 72%,var(--grnDeep) 100%);box-shadow:0 3px 10px -4px rgba(16,10,2,.6);display:flex;align-items:center;justify-content:space-between;padding:0 18px">
-      <span style="font-size:9px;font-weight:800;letter-spacing:2.4px;color:rgba(239,231,206,.82)">מושב אחד</span>
+    <div style="height:calc(44px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);box-sizing:border-box;background:linear-gradient(179deg,var(--grn) 0%,var(--grn) 72%,var(--grnDeep) 100%);box-shadow:0 3px 10px -4px rgba(16,10,2,.6);display:flex;align-items:center;justify-content:space-between;padding-left:18px;padding-right:18px">
+      <button onClick="{{ openIntro }}" aria-label="מסך הפתיחה" style="pointer-events:all;border:0;background:transparent;padding:0;cursor:pointer;font-size:9px;font-weight:800;letter-spacing:2.4px;color:rgba(239,231,206,.82)">מושב אחד</button>
       <span style="font-size:9px;font-weight:800;letter-spacing:2.4px;color:rgba(239,231,206,.5)">אורי בורשטיין</span>
     </div>
     <div style="height:7px;background:repeating-linear-gradient(90deg,var(--kraft) 0 4px,var(--kraftDeep) 4px 6px);opacity:.72;box-shadow:0 2px 5px -2px rgba(0,0,0,.42)"></div>
@@ -115,7 +115,7 @@ a:hover{color:#7C2C13}
 
   <div ref="{{ homeRef }}" onScroll="{{ onHomeScroll }}" onTouchStart="{{ onPullStart }}" onTouchMove="{{ onPullMove }}" onTouchEnd="{{ onPullEnd }}" style="position:absolute;top:0;bottom:0;left:0;right:{{ shellRight }};overflow-y:auto;overflow-x:hidden;transition:right .24s ease">
 
-    <div id="hero" style="height:100%;min-height:100%">
+    <div id="hero" style="position:fixed;inset:0;height:100vh;z-index:300;display:{{ introDisplay }}">
       <video id="vid-a" muted playsinline preload="auto"></video>
       <video id="vid-b" muted playsinline preload="auto"></video>
       <div id="overlay"></div>
@@ -130,16 +130,16 @@ a:hover{color:#7C2C13}
         <span id="vid-current">1</span><span id="vid-sep">/</span><span id="vid-total">60</span>
       </div>
 
-      <button id="scroll-arrow" onClick="{{ scrollToContent }}" aria-label="לתוכן" style="opacity:{{ heroArrowOp }}">
+      <button id="scroll-arrow" onClick="{{ closeIntro }}" aria-label="לתוכן">
         <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </button>
 
-      <div id="hero-cta" dir="ltr" style="opacity:{{ heroTextOp }}">
+      <div id="hero-cta" dir="ltr">
         <span class="hero-cta-label">want to talk?</span>
         <a href="mailto:bursteinori@gmail.com" class="hero-cta-action">mail me</a>
       </div>
 
-      <div id="branding" dir="ltr" style="opacity:{{ heroTextOp }}">
+      <div id="branding" dir="ltr">
         <div id="branding-text">
           <p class="tagline-text">Stories find their seat</p>
           <h2 dir="rtl">אורי בורשטיין</h2>
@@ -888,10 +888,14 @@ a:hover{color:#7C2C13}
       vidCurrentEl.textContent = vidSeenCount;
     }
     refillDeck();
+    var enginePaused = false;
+    var engineStarted = false;
     function loop() {
       if (running) return;
       running = true;
+      engineStarted = true;
       (function step() {
+        if (enginePaused) { setTimeout(step, 300); return; }
         playSingle(CLIP_DURATION).then(function () {
           updateCounter();
           step();
@@ -904,7 +908,20 @@ a:hover{color:#7C2C13}
         });
       })();
     }
-    loop();
+    var introSeenAtLoad = false;
+    try { introSeenAtLoad = localStorage.getItem('ob-intro-seen') === '1'; } catch (e) {}
+    enginePaused = introSeenAtLoad;
+    if (!introSeenAtLoad) loop();
+    window.__heroIntroSetOpen = function (open) {
+      enginePaused = !open;
+      if (open) {
+        if (!engineStarted) { loop(); }
+        else { current.play().catch(function () {}); }
+      } else {
+        vidA.pause();
+        vidB.pause();
+      }
+    };
 
     // ── Light effects canvas ──
     var lc = document.getElementById('light-canvas');
@@ -1354,7 +1371,8 @@ class Component extends DCLogic {
     progress: 0, tsize: 1, clean: false, quote: null, genreInfo: null,
     seen: false, picker: false, drafts: null, draftShuffle: false,
     picked: null, shuffle: false, toast: null, email: '', subscribed: false,
-    pull: 0, pulling: false, loadingBody: false, announce: '', navSmall: false, navHidden: false, wide: false, heroP: 0,
+    pull: 0, pulling: false, loadingBody: false, announce: '', navSmall: false, navHidden: false, wide: false,
+    introOpen: (() => { try { return localStorage.getItem('ob-intro-seen') !== '1'; } catch (e) { return true; } })(),
   };
   storyRef = React.createRef();
   homeRef = React.createRef();
@@ -1514,7 +1532,6 @@ class Component extends DCLogic {
     const s = this.state;
     const acc = this.props.accent || '#9E3B1E';
     const savedCount = DATA.filter(d => s.saved[d.id]).length;
-    const hp = s.heroP || 0;
     const counts = {};
     DATA.forEach(d => { counts[d.cat] = (counts[d.cat] || 0) + 1; });
     const gCount = {};
@@ -1670,9 +1687,6 @@ class Component extends DCLogic {
       },
       onHomeScroll: (e) => {
         const y = e.target.scrollTop;
-        const hh = e.target.clientHeight || 1;
-        const p = Math.max(0, Math.min(1, y / hh));
-        if (Math.abs(p - (this.state.heroP || 0)) > 0.012) this.setState({ heroP: p });
         const prev = this._lastY === undefined ? 0 : this._lastY;
         this._lastY = y;
         if (this.state.wide) return;
@@ -1696,13 +1710,16 @@ class Component extends DCLogic {
       themeLabel: s.theme === 'dark' ? 'תצוגה בהירה' : 'תצוגה כהה',
       icDiceBig: IC.dice(22),
       homeRef: this.homeRef,
-      heroVidOp: (0.5 - hp * 0.34).toFixed(3),
-      heroTextOp: Math.max(0, 1 - hp * 1.9).toFixed(3),
-      heroTextT: 'translateY(' + (-hp * 42).toFixed(1) + 'px) scale(' + (1 - hp * 0.06).toFixed(3) + ')',
-      heroArrowOp: Math.max(0, 1 - hp * 3.4).toFixed(3),
-      heroLogoSize: s.wide ? 152 : 128,
-      heroTitleSize: s.wide ? '58px' : '44px',
-      scrollToContent: () => { const el = this.homeRef.current; if (el) el.scrollTo({ top: el.clientHeight, behavior: 'smooth' }); },
+      introDisplay: s.introOpen ? '' : 'none',
+      closeIntro: () => {
+        this.setState({ introOpen: false });
+        try { localStorage.setItem('ob-intro-seen', '1'); } catch (e) {}
+        if (window.__heroIntroSetOpen) window.__heroIntroSetOpen(false);
+      },
+      openIntro: () => {
+        this.setState({ introOpen: true });
+        if (window.__heroIntroSetOpen) window.__heroIntroSetOpen(true);
+      },
       navH: '50px',
       navRing: 34,
       navDice: '34px',
