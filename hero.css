@@ -283,6 +283,14 @@
   #contact-inner { grid-template-columns: 1fr; gap: 52px; }
   #newsletter-form { max-width: 100%; }
 
+  /* Mobile CTA: centered above the scroll arrow instead of bottom-left,
+     so it doesn't collide with it on narrow screens. */
+  #hero-cta {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 68px;
+  }
+
   /* Mobile branding: name top-right, tagline below it, social bottom-right vertical */
   #branding {
     top: 0;
