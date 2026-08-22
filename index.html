@@ -107,7 +107,7 @@ a:hover{color:#7C2C13}
 
   <div style="position:absolute;top:0;right:0;left:0;z-index:82;pointer-events:none">
     <div style="height:calc(44px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);box-sizing:border-box;background:linear-gradient(179deg,var(--grn) 0%,var(--grn) 72%,var(--grnDeep) 100%);box-shadow:0 3px 10px -4px rgba(16,10,2,.6);display:flex;align-items:center;justify-content:space-between;padding-left:18px;padding-right:18px">
-      <button onClick="{{ openIntro }}" aria-label="מסך הפתיחה" style="pointer-events:all;border:0;background:transparent;padding:0;cursor:pointer;font-size:9px;font-weight:800;letter-spacing:2.4px;color:rgba(239,231,206,.82)">מושב אחד</button>
+      <button onClick="{{ openIntro }}" aria-label="חזרה למסך הפתיחה" title="חזרה למסך הפתיחה" style="pointer-events:all;border:0;border-bottom:1px dotted rgba(239,231,206,.4);background:transparent;margin:-10px -6px;padding:10px 6px;cursor:pointer;font-size:9px;font-weight:800;letter-spacing:2.4px;color:rgba(239,231,206,.82);transition:opacity .15s" style-active="opacity:.55">מושב אחד</button>
       <span style="font-size:9px;font-weight:800;letter-spacing:2.4px;color:rgba(239,231,206,.5)">אורי בורשטיין</span>
     </div>
     <div style="height:7px;background:repeating-linear-gradient(90deg,var(--kraft) 0 4px,var(--kraftDeep) 4px 6px);opacity:.72;box-shadow:0 2px 5px -2px rgba(0,0,0,.42)"></div>
@@ -923,6 +923,27 @@ a:hover{color:#7C2C13}
       }
     };
 
+    // ── Scroll/swipe also dismisses the intro (not just the arrow click) ──
+    var heroRootEl = document.getElementById('hero');
+    var dismissedByGesture = false;
+    function gestureClose() {
+      if (dismissedByGesture) return;
+      if (heroRootEl && getComputedStyle(heroRootEl).display === 'none') return;
+      dismissedByGesture = true;
+      if (window.__closeHeroIntro) window.__closeHeroIntro();
+      setTimeout(function () { dismissedByGesture = false; }, 400);
+    }
+    if (heroRootEl) {
+      heroRootEl.addEventListener('wheel', gestureClose, { passive: true });
+      var touchStartY = 0;
+      heroRootEl.addEventListener('touchstart', function (e) {
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      heroRootEl.addEventListener('touchmove', function (e) {
+        if (Math.abs(e.touches[0].clientY - touchStartY) > 12) gestureClose();
+      }, { passive: true });
+    }
+
     // ── Light effects canvas ──
     var lc = document.getElementById('light-canvas');
     var heroEl2 = document.getElementById('hero');
@@ -1366,7 +1387,7 @@ const TABS = [['home', 'בית'], ['search', 'חיפוש'], ['saved', 'שמור�
 
 class Component extends DCLogic {
   state = {
-    view: 'home', activeId: null, filter: 'הכול', query: '', theme: 'light',
+    view: 'home', activeId: null, filter: 'הכול', query: '', theme: 'dark',
     saved: {}, read: {}, hist: [], recent: [], bodies: {},
     progress: 0, tsize: 1, clean: false, quote: null, genreInfo: null,
     seen: false, picker: false, drafts: null, draftShuffle: false,
@@ -1382,7 +1403,7 @@ class Component extends DCLogic {
   componentDidMount() {
     const get = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
     const getJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
-    const theme = get('ob-theme', 'light') === 'dark' ? 'dark' : 'light';
+    const theme = get('ob-theme', 'dark') === 'light' ? 'light' : 'dark';
     let picked = getJ('ob-clips', null);
     if (!Array.isArray(picked) || !picked.length) picked = DEFAULT_CLIPS;
     picked = picked.filter(p => ALL_CLIPS.indexOf(p) >= 0);
@@ -1405,6 +1426,8 @@ class Component extends DCLogic {
     this._onMq = (e) => this.setState({ wide: e.matches });
     if (this._mq.addEventListener) this._mq.addEventListener('change', this._onMq);
     else this._mq.addListener(this._onMq);
+    window.__closeHeroIntro = this.closeIntro;
+    window.__openHeroIntro = this.openIntro;
   }
   componentWillUnmount() {
     clearTimeout(this._ct); clearTimeout(this._t);
@@ -1475,7 +1498,18 @@ class Component extends DCLogic {
   toTop() {
     if (this.state.view !== 'home') this.setState({ view: 'home', activeId: null });
     setTimeout(() => { const el = this.homeRef.current; if (el) el.scrollTo({ top: 0, behavior: 'smooth' }); }, 40);
+    this.openIntro();
   }
+
+  closeIntro = () => {
+    this.setState({ introOpen: false });
+    try { localStorage.setItem('ob-intro-seen', '1'); } catch (e) {}
+    if (window.__heroIntroSetOpen) window.__heroIntroSetOpen(false);
+  };
+  openIntro = () => {
+    this.setState({ introOpen: true });
+    if (window.__heroIntroSetOpen) window.__heroIntroSetOpen(true);
+  };
 
   open(id) {
     const d = DATA.find(x => x.id === id);
@@ -1711,15 +1745,8 @@ class Component extends DCLogic {
       icDiceBig: IC.dice(22),
       homeRef: this.homeRef,
       introDisplay: s.introOpen ? '' : 'none',
-      closeIntro: () => {
-        this.setState({ introOpen: false });
-        try { localStorage.setItem('ob-intro-seen', '1'); } catch (e) {}
-        if (window.__heroIntroSetOpen) window.__heroIntroSetOpen(false);
-      },
-      openIntro: () => {
-        this.setState({ introOpen: true });
-        if (window.__heroIntroSetOpen) window.__heroIntroSetOpen(true);
-      },
+      closeIntro: this.closeIntro,
+      openIntro: this.openIntro,
       navH: '50px',
       navRing: 34,
       navDice: '34px',
