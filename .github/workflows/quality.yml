@@ -1,0 +1,48 @@
+# Runs on every push to main (and on pull requests): the site must stay valid, linked, accessible and fast.
+name: Site quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: HTML is valid
+        run: npx --yes html-validate@9 index.html 404.html accessibility.html "stories/*.html"
+
+      - name: No broken links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # LinkedIn and Instagram block automated checks, so they are skipped.
+          args: >-
+            --no-progress
+            --root-dir ${{ github.workspace }}
+            --index-files index.html
+            --exclude 'linkedin\.com'
+            --exclude 'instagram\.com'
+            --exclude-path _tools
+            './**/*.html'
+          fail: true
+
+      - name: Serve the site locally
+        run: python3 -m http.server 8080 >/dev/null 2>&1 &
+
+      - name: Lighthouse (accessibility with axe, SEO, best practices, performance)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./_tools/lighthouserc.json
+          uploadArtifacts: true

@@ -160,7 +160,7 @@ html.still::view-transition-group(*),html.still::view-transition-old(*),html.sti
 @media print{canvas,.lens,.skip,.motion,.ul{display:none!important}html,body{background:#fff;color:#000}.desc,.status,.glabel{color:#444}}`;
 
 function page({ lang = 'en', dir = 'ltr', title, desc, canonical, head = '', css = '', body, robots, skip = 'Skip to links', lensFilter = false }) {
-  return `<!doctype html>
+  return `<!DOCTYPE html>
 <html lang="${lang}" dir="${dir}">
 <head>
 <meta charset="utf-8">
@@ -288,7 +288,7 @@ const home = page({
   body: `${HEADER_EN}
 <main>
   <section class="hero">
-    <h1 aria-label="I write scripts: the kind that run on their own, and the kind you shoot."><span class="w">${letters('I write', 0.05)}</span><span class="w scripts">${letters('scripts.', 0.32)}<span class="note n1" aria-hidden="true">${NOTE_TOP}<span>the kind that run on their own</span></span><span class="note n2" aria-hidden="true">${NOTE_BOT}<span>the kind you shoot</span></span></span></h1>
+    <h1><span class="vh">I write scripts: the kind that run on their own, and the kind you shoot.</span><span class="w">${letters('I write', 0.05)}</span><span class="w scripts">${letters('scripts.', 0.32)}<span class="note n1" aria-hidden="true">${NOTE_TOP}<span>the kind that run on their own</span></span><span class="note n2" aria-hidden="true">${NOTE_BOT}<span>the kind you shoot</span></span></span></h1>
     <p class="status">Screenwriter · Automation &amp; AI Developer at Berger BI Consulting</p>
   </section>
   <div class="cols" id="links">
@@ -382,7 +382,7 @@ const nf = page({
   body: `${HEADER_EN}
 <main>
   <section class="hero">
-    <h1 aria-label="Off script."><span class="w">${letters('Off script.', 0.05)}</span></h1>
+    <h1><span class="vh">Off script.</span><span class="w">${letters('Off script.', 0.05)}</span></h1>
     <p class="he-line" lang="he" dir="rtl">העמוד הזה ירד מהתסריט.</p>
   </section>
   <nav class="list" id="links" aria-label="Links">
@@ -458,7 +458,7 @@ ${urls.map(([loc, lm]) => `  <url>\n    <loc>${loc}</loc>\n${lm ? `    <lastmod>
 `);
 
 // ── 5. share image source (render with headless Chrome at 1200x630 → og-image.png) ──
-fs.writeFileSync(path.join(__dirname, 'og.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8">${FONTS_GF}<style>${CSS}
+fs.writeFileSync(path.join(__dirname, 'og.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">${FONTS_GF}<style>${CSS}
 html,body{width:1200px;height:630px;overflow:hidden;padding:0;margin:0;display:block;max-width:none;background:#121212}
 .frame{position:relative;width:1200px;height:630px;padding:80px 72px}
 h1{font-size:160px}
@@ -474,7 +474,7 @@ h1{font-size:160px}
 </div></body></html>`);
 
 // ── 6. icon source (render to favicon-32.png and apple-touch-icon.png) ──
-fs.writeFileSync(path.join(__dirname, 'icon.html'), `<!doctype html><html><head><meta charset="utf-8">${FONTS_GF}<style>
+fs.writeFileSync(path.join(__dirname, 'icon.html'), `<!DOCTYPE html><html><head><meta charset="utf-8">${FONTS_GF}<style>
 html,body{margin:0;width:180px;height:180px;overflow:hidden;background:#121212}
 .i{width:180px;height:180px;display:grid;place-items:center;font:700 128px/1 'IBM Plex Sans',sans-serif;color:#F2EDE1;letter-spacing:-.04em;position:relative}
 svg{position:absolute;left:18px;right:18px;top:96px;width:144px;height:30px}

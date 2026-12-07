@@ -194,7 +194,7 @@ function storyPage(d, i, all, { SITE, OG_IMAGE, ICONS, FONTS }) {
   const ld = { '@context': 'https://schema.org', '@type': d.shots ? 'CreativeWork' : 'ShortStory', name: d.title, headline: d.title, description: d.teaser, inLanguage: 'he', url,
     author: { '@type': 'Person', name: 'Ori Burstein', alternateName: 'אורי בורשטיין', url: SITE + '/' } };
   if (d.iso) ld.datePublished = d.iso;
-  return `<!doctype html>
+  return `<!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(d.title)} — אורי בורשטיין</title>
 <meta name="description" content="${esc(d.teaser)}">
