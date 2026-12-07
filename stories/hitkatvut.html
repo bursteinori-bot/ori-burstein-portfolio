@@ -3,6 +3,7 @@
 <title>התכתבות ללא נמען — אורי בורשטיין</title>
 <meta name="description" content="אני מבקש להסב את תשומת לבכם לדוור מבוגר, שמבצע מדי בוקר את חלוקת העיתונים, בכניסה לתחנת האוטובוס המרכזית…">
 <link rel="canonical" href="https://oriburstein.com/stories/hitkatvut.html">
+<link rel="alternate" hreflang="he" href="https://oriburstein.com/stories/hitkatvut.html"><link rel="alternate" hreflang="en" href="https://oriburstein.com/en/stories/hitkatvut.html"><link rel="alternate" hreflang="x-default" href="https://oriburstein.com/stories/hitkatvut.html">
 <meta name="theme-color" content="#121212"><meta name="color-scheme" content="dark"><meta name="author" content="Ori Burstein">
 <meta property="og:site_name" content="Ori Burstein"><meta property="og:type" content="article"><meta property="og:locale" content="he_IL">
 <meta property="og:title" content="התכתבות ללא נמען — אורי בורשטיין"><meta property="og:description" content="אני מבקש להסב את תשומת לבכם לדוור מבוגר, שמבצע מדי בוקר את חלוקת העיתונים, בכניסה לתחנת האוטובוס המרכזית…">
@@ -50,7 +51,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 h1{font-size:var(--L);font-weight:700;line-height:1.02;letter-spacing:0;position:relative;width:fit-content;max-width:100%;text-wrap:balance;}
 h1 .ul{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.1em;height:.16em;overflow:visible;transform:scaleX(-1)}
 .meta{color:var(--muted);margin-top:clamp(16px,2.4vh,26px);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-.meta .sep{opacity:.5}
+.meta .sep{opacity:.5;margin:0 .4em}
 .note{color:var(--muted);margin-top:8px}
 .tools{display:flex;gap:6px;align-items:center;margin-inline-start:auto}
 .tools button{font:inherit;color:var(--muted);background:none;border:1px solid var(--rule);min-width:44px;height:44px;padding:0 10px;cursor:pointer;border-radius:2px}
@@ -169,12 +170,24 @@ html.reveal .shot.rv{opacity:1;transform:none}
 html.reveal .shot.rv figure{clip-path:inset(0 0 0 100%);transition:clip-path 1.25s cubic-bezier(.7,0,.2,1)}
 html.reveal .shot.rv.in figure{clip-path:inset(0)}
 html.reveal .shot.rv>div{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) .35s,transform .9s var(--ease) .35s}
-html.reveal .shot.rv.in>div{opacity:1;transform:none}</style></head><body>
+html.reveal .shot.rv.in>div{opacity:1;transform:none}
+.top .lang{color:var(--muted);border-bottom:1px solid var(--rule)}.top .lang:hover{color:var(--ink)}
+[dir=ltr] h1 .ul,[dir=ltr] .next .ul{transform:none}
+[dir=ltr] .progress{transform-origin:left center}
+[dir=ltr] .top .back .arr{transform:rotate(-90deg)}
+[dir=ltr] .next .arr{transform:none}
+[dir=ltr] html.reveal .voices .him.rv,html[dir=ltr].reveal .voices .him.rv{transform:translateX(-32px)}
+html[dir=ltr].reveal .voices .her.rv{transform:translateX(32px)}
+html[dir=ltr].reveal .voices .rv.in{transform:none}
+html[dir=ltr].reveal .meet.rv,html[dir=ltr].reveal .shot.rv figure{clip-path:inset(0 100% 0 0)}
+html[dir=ltr].reveal .meet.rv.in,html[dir=ltr].reveal .shot.rv.in figure{clip-path:inset(0)}
+html[dir=ltr].reveal .letter.rv{transform-origin:left top}
+html[dir=ltr].reveal .letter.rv.in{transform:none}</style></head><body>
 <a class="skip" href="#text">דילוג לטקסט</a>
 <canvas class="ink-bg" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></svg>
 <div class="progress" aria-hidden="true"><svg viewBox="0 0 300 60" preserveAspectRatio="none"><path class="ink" d="M 8.0 29.7 Q 8.0 29.7 15.2 22.2 22.4 14.7 30.7 15.0 39.1 15.4 45.5 15.1 51.9 14.8 59.5 15.4 67.0 16.0 74.0 16.2 81.0 16.5 91.2 16.7 101.4 16.9 111.3 17.1 121.1 17.2 127.4 17.2 133.7 17.3 140.6 17.4 147.4 17.4 154.0 17.2 160.6 17.0 167.4 16.8 174.3 16.6 181.2 16.5 188.0 16.3 197.3 15.9 206.6 15.5 213.6 15.7 220.6 15.8 227.8 16.0 234.9 16.2 245.1 16.2 255.4 16.2 262.2 17.9 269.0 19.5 275.4 22.0 281.9 24.4 285.5 26.6 289.1 28.8 289.1 28.8 289.1 28.8 289.1 28.8 289.1 28.8 282.3 33.2 275.5 37.6 269.4 39.8 263.3 42.0 256.9 43.0 250.4 43.9 242.8 45.2 235.2 46.5 225.1 47.0 215.1 47.4 208.5 47.9 202.0 48.5 194.7 48.7 187.4 48.9 180.7 49.0 174.1 49.2 167.4 49.4 160.8 49.6 153.8 49.8 146.9 50.0 140.2 49.9 133.5 49.8 126.3 49.8 119.1 49.7 112.7 49.6 106.4 49.5 96.3 49.2 86.1 48.9 79.8 48.2 73.5 47.6 63.2 47.5 52.9 47.4 45.6 46.7 38.2 46.0 30.2 45.4 22.1 44.9 15.1 37.3 8.0 29.7 8.0 29.7 Z"/></svg></div>
-<header class="top"><a href="/">אורי בורשטיין</a><a class="back" href="/stories/">כל הסיפורים <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg></a></header>
+<header class="top"><a href="/">אורי בורשטיין</a><a class="lang" href="/en/stories/hitkatvut.html" lang="en" hreflang="en">English</a><a class="back" href="/stories/">כל הסיפורים <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg></a></header>
 <main>
 <section class="head"><p class="slug"><span class="no" aria-hidden="true">סצנה 02</span><span>חוץ. התחנה המרכזית, ירושלים – בוקר</span></p><h1 style="view-transition-name:s-hitkatvut">התכתבות ללא נמען<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="tu" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M8.0 32.0L28.3 32.4L48.6 32.7L68.9 33.5L89.1 33.5L109.4 33.7L129.7 34.1L150.0 33.3L170.3 32.9L190.6 31.4L210.9 30.8L231.1 29.7L251.4 28.7L271.7 26.7L292.0 26.5"/></mask><path class="ink" mask="url(#tu)" d="M 8.0 32.0 Q 8.0 32.0 15.3 26.3 22.5 20.7 30.8 20.3 39.1 19.8 45.8 19.9 52.5 19.9 59.5 19.6 66.4 19.2 72.9 19.0 79.3 18.7 86.5 19.1 93.8 19.4 100.3 18.8 106.9 18.1 117.4 18.1 128.0 18.1 137.7 18.4 147.3 18.7 154.0 18.5 160.7 18.2 170.5 17.5 180.3 16.7 187.3 17.1 194.2 17.5 201.1 16.9 207.9 16.4 214.3 16.7 220.7 17.0 227.1 16.9 233.6 16.8 241.0 16.7 248.5 16.6 254.8 16.9 261.2 17.2 268.4 18.5 275.6 19.9 282.4 23.2 289.1 26.5 289.1 26.5 289.1 26.5 289.1 26.5 289.1 26.5 285.9 28.4 282.7 30.3 276.1 32.8 269.5 35.2 262.9 37.0 256.2 38.9 246.4 40.1 236.5 41.4 229.4 42.6 222.4 43.8 212.4 44.1 202.5 44.3 195.5 45.0 188.6 45.7 182.1 46.6 175.6 47.6 165.3 47.5 155.0 47.5 148.5 47.7 142.0 48.0 131.5 48.6 121.1 49.2 113.7 49.2 106.3 49.2 99.3 48.7 92.3 48.2 86.0 48.1 79.7 48.1 72.6 47.8 65.6 47.6 59.0 46.5 52.4 45.5 45.3 45.3 38.3 45.2 30.1 44.5 22.0 43.9 15.0 37.9 8.0 32.0 8.0 32.0 Z"/></svg></h1>
   <div class="meta"><span>סיפור קצר<span class="sep" aria-hidden="true">·</span>מכתב<span class="sep" aria-hidden="true">·</span>ינואר 2026<span class="sep" aria-hidden="true">·</span>6 דק׳</span><span class="tools" role="group" aria-label="גודל טקסט"><button type="button" data-size="-1">א−<span class="vh"> הקטנת טקסט</span></button><button type="button" data-size="1">א+<span class="vh"> הגדלת טקסט</span></button></span></div>

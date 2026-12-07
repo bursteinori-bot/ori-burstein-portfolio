@@ -45,7 +45,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 h1{font-size:var(--L);font-weight:700;line-height:1.02;letter-spacing:0;position:relative;width:fit-content;max-width:100%;text-wrap:balance;}
 h1 .ul{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.1em;height:.16em;overflow:visible;transform:scaleX(-1)}
 .meta{color:var(--muted);margin-top:clamp(16px,2.4vh,26px);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-.meta .sep{opacity:.5}
+.meta .sep{opacity:.5;margin:0 .4em}
 .note{color:var(--muted);margin-top:8px}
 .tools{display:flex;gap:6px;align-items:center;margin-inline-start:auto}
 .tools button{font:inherit;color:var(--muted);background:none;border:1px solid var(--rule);min-width:44px;height:44px;padding:0 10px;cursor:pointer;border-radius:2px}
@@ -140,12 +140,19 @@ html.reveal .shot.rv.in figure{clip-path:inset(0)}
 html.reveal .shot.rv>div{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) .35s,transform .9s var(--ease) .35s}
 html.reveal .shot.rv.in>div{opacity:1;transform:none}`;
 
-function head(d, seed) {
+const T = {
+  he: { scene: 'סצנה', all: 'כל הסיפורים', next: 'הסיפור הבא', cont: 'המשך קריאה', skip: 'דילוג לטקסט', size: 'גודל טקסט', smaller: 'הקטנת טקסט', bigger: 'הגדלת טקסט', A: 'א',
+    name: 'אורי בורשטיין', who: ['הוא', 'היא'], stamps: ['נתקבל', 'נתקבל · דחוף', 'טופל'], parts: ['א׳', 'ב׳'], shot: 'שוט', other: 'English', otherLang: 'en', locale: 'he_IL' },
+  en: { scene: 'Scene', all: 'All stories', next: 'Next story', cont: 'Keep reading', skip: 'Skip to text', size: 'Text size', smaller: 'Smaller text', bigger: 'Larger text', A: 'A',
+    name: 'Ori Burstein', who: ['him', 'her'], stamps: ['RECEIVED', 'RECEIVED · URGENT', 'DEALT WITH'], parts: ['I', 'II'], shot: 'Shot', other: 'עברית', otherLang: 'he', locale: 'en_US' },
+};
+
+function head(d, seed, t) {
   const meta = [d.cat, d.genre, d.date, d.read].filter(Boolean).map(esc).join('<span class="sep" aria-hidden="true">·</span>');
   const no = String((d.no || 0)).padStart(2, '0');
-  const slug = d.scene ? `<p class="slug"><span class="no" aria-hidden="true">סצנה ${no}</span><span>${esc(d.scene)}</span></p>` : '';
+  const slug = d.scene ? `<p class="slug"><span class="no" aria-hidden="true">${t.scene} ${no}</span><span>${esc(d.scene)}</span></p>` : '';
   return `<section class="head">${slug}<h1 style="view-transition-name:s-${d.id}">${esc(d.title)}${mark(seed, 'ul', 'tu')}</h1>
-  <div class="meta"><span>${meta}</span><span class="tools" role="group" aria-label="גודל טקסט"><button type="button" data-size="-1">א−<span class="vh"> הקטנת טקסט</span></button><button type="button" data-size="1">א+<span class="vh"> הגדלת טקסט</span></button></span></div>
+  <div class="meta"><span>${meta}</span><span class="tools" role="group" aria-label="${t.size}"><button type="button" data-size="-1">${t.A}−<span class="vh"> ${t.smaller}</span></button><button type="button" data-size="1">${t.A}+<span class="vh"> ${t.bigger}</span></button></span></div>
   ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}</section>`;
 }
 function plain(body) {
@@ -153,12 +160,12 @@ function plain(body) {
     : p.startsWith('~') ? `<p class="sig">${esc(p.slice(1))}</p>`
     : p.startsWith('§') ? `<h2>${esc(p.slice(1))}</h2>` : `<p class="rv">${esc(p)}</p>`).join('\n');
 }
-function shaped(d) {
+function shaped(d, t) {
   if (d.id === 'hashmaim') {
     const out = [];
     d.body.forEach((p, i) => {
       if (i === 10) out.push(`<svg class="meet rv" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="ink" d="${brush(41).d}"/></svg>`);
-      if (i < 10) out.push(`<p class="rv ${i % 2 ? 'her' : 'him'}"><span class="who" aria-hidden="true">${i % 2 ? 'היא' : 'הוא'}</span>${esc(p)}</p>`);
+      if (i < 10) out.push(`<p class="rv ${i % 2 ? 'her' : 'him'}"><span class="who" aria-hidden="true">${t.who[i % 2]}</span>${esc(p)}</p>`);
       else out.push(`<p class="rv both">${esc(p)}</p>`);
     });
     return `<div class="voices">${out.join('\n')}</div>`;
@@ -166,64 +173,87 @@ function shaped(d) {
   if (d.id === 'hitkatvut') {
     const letters = []; let cur = null;
     d.body.forEach((p) => { if (p.startsWith('§')) { cur = { head: p.slice(1), lines: [], sig: [] }; letters.push(cur); } else if (p.startsWith('~')) cur.sig.push(p.slice(1)); else cur.lines.push(p); });
-    const stamps = ['נתקבל', 'נתקבל · דחוף', 'טופל'];
     return `<div class="letters">${letters.map((l, i) => {
       const [date, subj] = l.head.split('|').map((s) => s.trim());
-      const to = l.lines[0] === 'לכבוד,' ? l.lines.splice(0, 2) : [];
-      return `<article class="letter rv"><span class="stamp" aria-hidden="true">${stamps[i] || 'נתקבל'}</span><p class="date">${esc(date)}</p><p class="subj">${esc(subj || '')}</p>` +
-        to.map((t) => `<p class="to">${esc(t)}</p>`).join('') + l.lines.map((t) => `<p>${esc(t)}</p>`).join('') +
-        `<div class="sigs">${l.sig.map((s) => `<p>${esc(s)}</p>`).join('')}</div></article>`;
+      const to = l.lines.length > 2 && l.lines[0].length < 22 ? l.lines.splice(0, 2) : [];
+      return `<article class="letter rv"><span class="stamp" aria-hidden="true">${t.stamps[i] || t.stamps[0]}</span><p class="date">${esc(date)}</p><p class="subj">${esc(subj || '')}</p>` +
+        to.map((x) => `<p class="to">${esc(x)}</p>`).join('') + l.lines.map((x) => `<p>${esc(x)}</p>`).join('') +
+        `<div class="sigs">${l.sig.map((x) => `<p>${esc(x)}</p>`).join('')}</div></article>`;
     }).join('\n')}</div>`;
   }
   if (d.id === 'olamot') {
     const parts = []; let cur = null;
     d.body.forEach((p) => { if (p.startsWith('#')) { cur = { h: p.slice(1), ps: [] }; parts.push(cur); } else cur.ps.push(p); });
-    return `<div class="parts">${parts.map((pt, i) => `<section class="part rv"><span class="num" aria-hidden="true">${['א׳', 'ב׳'][i]}</span><h2>${esc(pt.h)}</h2>${pt.ps.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`).join('')}</div>`;
+    return `<div class="parts">${parts.map((pt, i) => `<section class="part rv"><span class="num" aria-hidden="true">${t.parts[i]}</span><h2>${esc(pt.h)}</h2>${pt.ps.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`).join('')}</div>`;
   }
   if (d.shots) {
-    return `<p class="lead">${esc(d.teaser)}</p>${d.credit ? `<p class="credit">${esc(d.credit)}</p>` : ''}<div class="shots">${d.shots.map((sh, i) => `<section class="shot rv"><figure><picture><source type="image/avif" srcset="${d.id}/shot${i + 1}-700.avif 700w, ${d.id}/shot${i + 1}-1400.avif 1400w" sizes="(max-width: 900px) 100vw, 58vw"><source type="image/webp" srcset="${d.id}/shot${i + 1}-700.webp 700w, ${d.id}/shot${i + 1}-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 58vw"><img src="${d.id}/shot${i + 1}.jpg" width="1400" height="933" alt="שוט ${i + 1}, ${esc(sh.title)}: ${esc(sh.text)}" ${i ? 'loading="lazy" ' : 'fetchpriority="high" '}decoding="async"></picture></figure><div><span class="num" aria-hidden="true">${i + 1}</span><span class="angle" lang="en" dir="ltr">${esc(sh.angle)}</span><h2>${esc(sh.title)}</h2><p>${esc(sh.text)}</p></div></section>`).join('\n')}</div>`;
+    const src = (i, w, ext) => `/stories/${d.id}/shot${i + 1}-${w}.${ext}`;
+    return `<p class="lead">${esc(d.teaser)}</p>${d.credit ? `<p class="credit">${esc(d.credit)}</p>` : ''}<div class="shots">${d.shots.map((sh, i) => `<section class="shot rv"><figure><picture><source type="image/avif" srcset="${src(i, 700, 'avif')} 700w, ${src(i, 1400, 'avif')} 1400w" sizes="(max-width: 900px) 100vw, 58vw"><source type="image/webp" srcset="${src(i, 700, 'webp')} 700w, ${src(i, 1400, 'webp')} 1400w" sizes="(max-width: 900px) 100vw, 58vw"><img src="/stories/${d.id}/shot${i + 1}.jpg" width="1400" height="933" alt="${t.shot} ${i + 1}, ${esc(sh.title)}: ${esc(sh.text)}" ${i ? 'loading="lazy" ' : 'fetchpriority="high" '}decoding="async"></picture></figure><div><span class="num" aria-hidden="true">${i + 1}</span><span class="angle" lang="en" dir="ltr">${esc(sh.angle)}</span><h2>${esc(sh.title)}</h2><p>${esc(sh.text)}</p></div></section>`).join('\n')}</div>`;
   }
   return plain(d.body || []);
 }
 
-function storyPage(d, i, all, { SITE, OG_IMAGE, ICONS, FONTS }) {
+// lang: 'he' (stories/<id>.html) or 'en' (en/stories/<id>.html). alt: the same story's page in the other language, if any.
+function storyPage(d, i, all, { SITE, OG_IMAGE, ICONS, FONTS, lang = 'he', alt = null }) {
+  const t = T[lang], he = lang === 'he';
   d.no = i + 1;
   const next = all[(i + 1) % all.length];
-  const url = `${SITE}/stories/${d.id}.html`;
-  const image = `${SITE}/stories/og/${d.id}.png`;
-  const ld = { '@context': 'https://schema.org', '@type': d.shots ? 'CreativeWork' : 'ShortStory', name: d.title, headline: d.title, description: d.teaser, inLanguage: 'he', url,
+  const base = he ? '/stories/' : '/en/stories/';
+  const url = `${SITE}${base}${d.id}.html`;
+  const image = `${SITE}/stories/og/${d.id}${he ? '' : '-en'}.png`;
+  const ld = { '@context': 'https://schema.org', '@type': d.shots ? 'CreativeWork' : 'ShortStory', name: d.title, headline: d.title, description: d.teaser, inLanguage: lang, url,
     author: { '@type': 'Person', name: 'Ori Burstein', alternateName: 'אורי בורשטיין', url: SITE + '/' } };
   if (d.iso) ld.datePublished = d.iso;
+  if (!he) ld.translationOfWork = { '@id': `${SITE}/stories/${d.id}.html` };
+  const heUrl = `${SITE}/stories/${d.id}.html`, enUrl = `${SITE}/en/stories/${d.id}.html`;
+  const alternates = alt ? `<link rel="alternate" hreflang="he" href="${heUrl}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="x-default" href="${heUrl}">` : '';
+  const langLink = alt ? `<a class="lang" href="${he ? '/en/stories/' : '/stories/'}${d.id}.html" lang="${t.otherLang}" hreflang="${t.otherLang}">${t.other}</a>` : '';
   return `<!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(d.title)} — אורי בורשטיין</title>
+<html lang="${lang}" dir="${he ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(d.title)} — ${t.name}</title>
 <meta name="description" content="${esc(d.teaser)}">
 <link rel="canonical" href="${url}">
+${alternates}
 <meta name="theme-color" content="#121212"><meta name="color-scheme" content="dark"><meta name="author" content="Ori Burstein">
-<meta property="og:site_name" content="Ori Burstein"><meta property="og:type" content="article"><meta property="og:locale" content="he_IL">
-<meta property="og:title" content="${esc(d.title)} — אורי בורשטיין"><meta property="og:description" content="${esc(d.teaser)}">
-<meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(d.title)} — אורי בורשטיין"><meta name="twitter:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Ori Burstein"><meta property="og:type" content="article"><meta property="og:locale" content="${t.locale}">
+<meta property="og:title" content="${esc(d.title)} — ${t.name}"><meta property="og:description" content="${esc(d.teaser)}">
+<meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(d.title)} — ${t.name}"><meta name="twitter:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
 ${ICONS}
 <link rel="alternate" type="application/rss+xml" title="סיפורים קצרים — אורי בורשטיין" href="/stories/feed.xml">
 ${FONTS}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>${CSS}${UI_CSS}${CSS_SHAPES}</style></head><body>
-<a class="skip" href="#text">דילוג לטקסט</a>
+<style>${CSS}${UI_CSS}${CSS_SHAPES}${LTR_CSS}</style></head><body>
+<a class="skip" href="#text">${t.skip}</a>
 <canvas class="ink-bg" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></svg>
 <div class="progress" aria-hidden="true"><svg viewBox="0 0 300 60" preserveAspectRatio="none"><path class="ink" d="${brush(13).d}"/></svg></div>
-<header class="top"><a href="/">אורי בורשטיין</a><a class="back" href="/stories/">כל הסיפורים ${ARROW}</a></header>
+<header class="top"><a href="/">${t.name}</a>${langLink}<a class="back" href="${base}">${t.all} ${ARROW}</a></header>
 <main>
-${head(d, 7 + i)}
+${head(d, 7 + i, t)}
 <article class="text" id="text">
-${shaped(d)}
+${shaped(d, t)}
 </article>
-<nav class="end" aria-label="המשך קריאה"><div class="glabel">הסיפור הבא</div>
+<nav class="end" aria-label="${t.cont}"><div class="glabel">${t.next}</div>
 <a class="next" href="${next.id}.html"><span class="t" style="view-transition-name:s-${next.id}">${esc(next.title)}${mark(59 + i, 'ul', 'nu')}</span><span class="d">${esc([next.genre, next.read].filter(Boolean).join(' · '))}</span>${ARROW}</a></nav>
 </main>
-<footer><a href="/stories/">כל הסיפורים</a>${a11yGroup('he')}<span>© ${new Date().getFullYear()}</span></footer>
+<footer><a href="${base}">${t.all}</a>${a11yGroup(lang)}<span>© ${new Date().getFullYear()}</span></footer>
 <script>${FX}</script>
 </body></html>`;
 }
+
+// Left-to-right overrides for the English pages (the shapes were drawn for Hebrew first).
+const LTR_CSS = `
+.top .lang{color:var(--muted);border-bottom:1px solid var(--rule)}.top .lang:hover{color:var(--ink)}
+[dir=ltr] h1 .ul,[dir=ltr] .next .ul{transform:none}
+[dir=ltr] .progress{transform-origin:left center}
+[dir=ltr] .top .back .arr{transform:rotate(-90deg)}
+[dir=ltr] .next .arr{transform:none}
+[dir=ltr] html.reveal .voices .him.rv,html[dir=ltr].reveal .voices .him.rv{transform:translateX(-32px)}
+html[dir=ltr].reveal .voices .her.rv{transform:translateX(32px)}
+html[dir=ltr].reveal .voices .rv.in{transform:none}
+html[dir=ltr].reveal .meet.rv,html[dir=ltr].reveal .shot.rv figure{clip-path:inset(0 100% 0 0)}
+html[dir=ltr].reveal .meet.rv.in,html[dir=ltr].reveal .shot.rv.in figure{clip-path:inset(0)}
+html[dir=ltr].reveal .letter.rv{transform-origin:left top}
+html[dir=ltr].reveal .letter.rv.in{transform:none}`;
 
 module.exports = { storyPage };

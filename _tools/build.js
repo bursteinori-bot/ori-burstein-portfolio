@@ -23,6 +23,7 @@ const FX = fs.readFileSync(path.join(__dirname, 'fx.js'), 'utf8');
 // ── stories ──
 const DATA = require('./stories.js');
 const { storyPage } = require('./reader.js');
+const EN_LIST = fs.existsSync(path.join(__dirname, 'stories-en.js')) ? require('./stories-en.js') : {};
 const HEB_MONTHS = { 'ינואר': '01', 'פברואר': '02', 'מרץ': '03', 'אפריל': '04', 'מאי': '05', 'יוני': '06', 'יולי': '07', 'אוגוסט': '08', 'ספטמבר': '09', 'אוקטובר': '10', 'נובמבר': '11', 'דצמבר': '12' };
 const iso = (heb) => { const m = (heb || '').trim().match(/^(\S+)\s+(\d{4})$/); return m && HEB_MONTHS[m[1]] ? `${m[2]}-${HEB_MONTHS[m[1]]}-01` : null; };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -295,16 +296,17 @@ const home = page({
   <div class="cols" id="links">
     <nav class="g-write" aria-label="Write"><div class="glabel" style="--i:0">Write</div>
       ${row({ i: 1, n: '01', label: 'סיפורים קצרים', he: true, desc: 'Short stories, in Hebrew', href: 'stories/', ext: false, vt: 'stories-title' })}
-      ${row({ i: 2, n: '02', label: 'Screenplays', desc: 'Read on request', href: `mailto:${EMAIL}?subject=Screenplay`, ext: false })}
-      ${row({ i: 3, n: '03', label: 'Instagram', desc: '@ori.burstein', href: 'https://www.instagram.com/ori.burstein/' })}
+      ${Object.keys(EN_LIST).length ? row({ i: 2, n: '02', label: 'Short stories', desc: 'Translated from the Hebrew', href: 'en/stories/', ext: false }) : ''}
+      ${row({ i: 3, n: '03', label: 'Screenplays', desc: 'Read on request', href: `mailto:${EMAIL}?subject=Screenplay`, ext: false })}
+      ${row({ i: 4, n: '04', label: 'Instagram', desc: '@ori.burstein', href: 'https://www.instagram.com/ori.burstein/' })}
     </nav>
-    <nav class="g-build" aria-label="Build"><div class="glabel" style="--i:4">Build</div>
-      ${row({ i: 5, n: '04', label: 'LinkedIn', desc: 'The work, in detail', href: 'https://www.linkedin.com/in/oriburstein' })}
-      ${row({ i: 6, n: '05', label: 'Berger BI Consulting', desc: 'Where I build it', href: 'https://bergerbiconsulting.com' })}
-      ${row({ i: 7, n: '06', label: 'Selected work', desc: 'Three systems that run on their own', href: 'work.html', ext: false, vt: 'work-title' })}
+    <nav class="g-build" aria-label="Build"><div class="glabel" style="--i:5">Build</div>
+      ${row({ i: 6, n: '05', label: 'LinkedIn', desc: 'The work, in detail', href: 'https://www.linkedin.com/in/oriburstein' })}
+      ${row({ i: 7, n: '06', label: 'Berger BI Consulting', desc: 'Where I build it', href: 'https://bergerbiconsulting.com' })}
+      ${row({ i: 8, n: '07', label: 'Selected work', desc: 'Three systems that run on their own', href: 'work.html', ext: false, vt: 'work-title' })}
     </nav>
-    <nav class="g-say" aria-label="Contact"><div class="glabel" style="--i:8">Say hi</div>
-      ${row({ i: 9, n: '07', label: EMAIL, desc: 'Email', href: `mailto:${EMAIL}`, ext: false, cls: 'mail' })}
+    <nav class="g-say" aria-label="Contact"><div class="glabel" style="--i:9">Say hi</div>
+      ${row({ i: 10, n: '08', label: EMAIL, desc: 'Email', href: `mailto:${EMAIL}`, ext: false, cls: 'mail' })}
     </nav>
   </div>
 </main>
@@ -423,7 +425,7 @@ const storiesPage = page({
 <main>
   <section class="hero">
     <h1><span class="w"><span class="clip"><span class="t" style="--d:.05s">סיפורים</span></span></span><span class="w"><span class="clip"><span class="t" style="--d:.16s">קצרים</span></span><svg class="mark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="mk" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="${markBrush.center}"/></mask><path class="ink" mask="url(#mk)" d="${markBrush.d}"/></svg></span></h1>
-    <p class="status">${stories.length} כתבים · <span dir="ltr">${years[0]}–${years[years.length - 1]}</span> · <a class="rss" href="feed.xml">עדכונים ב-RSS</a></p>
+    <p class="status">${stories.length} כתבים · <span dir="ltr">${years[0]}–${years[years.length - 1]}</span> · <a class="rss" href="feed.xml">עדכונים ב-RSS</a>${Object.keys(EN_LIST).length ? ' · <a class="rss" href="/en/stories/" lang="en" hreflang="en">Read in English</a>' : ''}</p>
   </section>
   <nav class="list" id="links" aria-label="סיפורים">
     ${storyRows}
@@ -435,7 +437,72 @@ fs.writeFileSync(path.join(ROOT, 'stories', 'index.html'), storiesPage);
 
 // ── 2b. story pages ──
 stories.forEach((d, i) => { d.iso = iso(d.date); });
-stories.forEach((d, i) => fs.writeFileSync(path.join(ROOT, 'stories', d.id + '.html'), storyPage(d, i, stories, { SITE, OG_IMAGE, ICONS, FONTS: FONTS_HE })));
+// English translations (literary), keyed by story id. Missing ids simply have no English page.
+const EN = fs.existsSync(path.join(__dirname, 'stories-en.js')) ? require('./stories-en.js') : {};
+const MONTHS_EN = { '01': 'January', '02': 'February', '03': 'March', '04': 'April', '05': 'May', '06': 'June', '07': 'July', '08': 'August', '09': 'September', '10': 'October', '11': 'November', '12': 'December' };
+const readEn = (r) => (r || '').replace(/(\d+)\s*דק׳?/, '$1 min').replace(/(\d+)\s*שוטים/, '$1 shots');
+stories.forEach((d, i) => fs.writeFileSync(path.join(ROOT, 'stories', d.id + '.html'), storyPage(d, i, stories, { SITE, OG_IMAGE, ICONS, FONTS: FONTS_HE, lang: 'he', alt: !!EN[d.id] })));
+
+// ── 2c. English: en/stories/<id>.html and en/stories/index.html ──
+const enStories = stories.filter((d) => EN[d.id]).map((d) => {
+  const t = EN[d.id];
+  return { ...d, title: t.title, teaser: t.teaser, scene: t.scene, note: t.note, body: t.body || d.body, shots: t.shots || d.shots, credit: t.credit,
+    cat: t.cat_en, genre: t.genre_en, read: readEn(d.read), date: d.iso ? `${MONTHS_EN[d.iso.slice(5, 7)]} ${d.iso.slice(0, 4)}` : d.date };
+});
+if (enStories.length) {
+  fs.mkdirSync(path.join(ROOT, 'en', 'stories'), { recursive: true });
+  enStories.forEach((d, i) => fs.writeFileSync(path.join(ROOT, 'en', 'stories', d.id + '.html'), storyPage(d, i, enStories, { SITE, OG_IMAGE, ICONS, FONTS: FONTS_HE, lang: 'en', alt: true })));
+  seq = 90;
+  const enRows = enStories.map((d, i) => {
+    const meta = [d.cat, d.genre, d.date, d.read].filter(Boolean).map(esc).join('<span class="sep" aria-hidden="true">·</span>');
+    return `<a class="row" style="--i:${i}" href="${d.id}.html"><span class="n">${String(i + 1).padStart(2, '0')}</span>` +
+      `<span class="lbl" style="view-transition-name:s-${d.id}">${esc(d.title)}${underline(false)}</span><span class="desc">${meta}</span>` +
+      `<span class="teaser">${esc(d.teaser)}</span>${ARROW}</a>`;
+  }).join('\n    ');
+  const enBrush = brush(7);
+  fs.writeFileSync(path.join(ROOT, 'en', 'stories', 'index.html'), page({
+    title: 'Short stories — Ori Burstein', desc: 'Short stories by Ori Burstein, translated from the Hebrew.',
+    canonical: SITE + '/en/stories/', css: storiesCss + '\n.mark{transform:none}\n.status a{border-bottom:1px solid var(--rule)}',
+    head: `<link rel="alternate" hreflang="he" href="${SITE}/stories/"><link rel="alternate" hreflang="en" href="${SITE}/en/stories/"><link rel="alternate" hreflang="x-default" href="${SITE}/stories/">
+<meta property="og:site_name" content="Ori Burstein">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Short stories — Ori Burstein">
+<meta property="og:description" content="Short stories, translated from the Hebrew.">
+<meta property="og:url" content="${SITE}/en/stories/">
+<meta property="og:image" content="${OG_IMAGE}">
+<meta name="twitter:card" content="summary_large_image">
+`,
+    body: `${HEADER_EN}
+<main>
+  <section class="hero">
+    <h1><span class="w"><span class="clip"><span class="t" style="--d:.05s">Short</span></span></span><span class="w"><span class="clip"><span class="t" style="--d:.16s">stories</span></span><svg class="mark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="mk" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="${enBrush.center}"/></mask><path class="ink" mask="url(#mk)" d="${enBrush.d}"/></svg></span></h1>
+    <p class="status">${enStories.length} pieces · ${years[0]}–${years[years.length - 1]} · translated from the Hebrew · <a href="/stories/" lang="he" hreflang="he">לקריאה בעברית</a></p>
+  </section>
+  <nav class="list" id="links" aria-label="Stories">
+    ${enRows}
+  </nav>
+</main>
+<footer><a href="/">Back home</a>${a11yGroup('en')}<span>© ${YEAR}</span></footer>`,
+  }));
+  // English share cards
+  enStories.forEach((d, i) => {
+    const br = brush(SEEDS[(i + 3) % SEEDS.length]);
+    const meta = [d.cat, d.genre, d.read].filter(Boolean).map(esc).join(' · ');
+    fs.writeFileSync(path.join(__dirname, 'og', d.id + '-en.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">${FONTS_GF}<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#121212;color:#F2EDE1;font-family:'IBM Plex Sans',sans-serif}
+.f{position:relative;box-sizing:border-box;width:1200px;height:630px;padding:64px 76px;display:flex;flex-direction:column}
+.slug{font-size:26px;font-weight:500;color:#9A9488;display:flex;gap:18px;letter-spacing:.02em}.slug b{color:#F05F42;font-weight:500}
+h1{margin:auto 0 0;font-size:${d.title.length > 24 ? 92 : 112}px;line-height:1.02;letter-spacing:-.03em;font-weight:700;max-width:1050px;position:relative;width:fit-content}
+h1 svg{position:absolute;left:-1%;width:102%;bottom:-.12em;height:.17em;overflow:visible}
+.foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:58px;font-size:26px;color:#9A9488;font-weight:500}
+.foot .me{color:#F2EDE1;letter-spacing:.12em;text-transform:uppercase;font-size:22px}
+</style></head><body><div class="f">
+<div class="slug"><b>SCENE ${String(i + 1).padStart(2, '0')}</b><span>${esc(d.scene || '')}</span></div>
+<h1>${esc(d.title)}<svg viewBox="0 0 300 60" preserveAspectRatio="none"><path fill="#E2472C" d="${br.d}"/></svg></h1>
+<div class="foot"><span class="me">Ori Burstein</span><span>${meta}</span><span>oriburstein.com</span></div>
+</div></body></html>`);
+  });
+}
 
 // ── 3. 404.html ──
 seq = 40;
@@ -541,7 +608,7 @@ ${byDate.map((d) => `  <item>
 
 // ── 4. sitemap.xml ──
 const today = new Date().toISOString().slice(0, 10);
-const urls = [[SITE + '/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], [SITE + '/work.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)])];
+const urls = [[SITE + '/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], [SITE + '/work.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)]), ...(Object.keys(EN_LIST).length ? [[SITE + '/en/stories/', today]] : []), ...stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/en/stories/${d.id}.html`, iso(d.date)])];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([loc, lm]) => `  <url>\n    <loc>${loc}</loc>\n${lm ? `    <lastmod>${lm}</lastmod>\n` : ''}  </url>`).join('\n')}
