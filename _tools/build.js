@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Builds the one-page site: index.html (links page), stories/index.html, 404.html,
 // sitemap.xml and the sources for the share image and icons (_tools/og.html, _tools/icon.html).
-// Story pages themselves come from generate-stories.js. Run from the repo root:
-//   node generate-stories.js && node _tools/build.js
+// and every story page (stories/<id>.html, via _tools/reader.js). Run from the repo root:
+//   node _tools/build.js
 // Files and folders starting with "_" are not published by GitHub Pages (Jekyll).
 'use strict';
 const fs = require('fs');
@@ -16,11 +16,9 @@ const OG_IMAGE = SITE + '/og-image.png';
 const YEAR = new Date().getFullYear();
 const FX = fs.readFileSync(path.join(__dirname, 'fx.js'), 'utf8');
 
-// ── stories, read from the old app's DATA block ──
-const app = fs.readFileSync(path.join(ROOT, '_app.html'), 'utf8');
-const a = app.indexOf('const S1 = ['), b = app.indexOf('\nconst ALL_CLIPS', a);
-if (a < 0 || b < 0) throw new Error('DATA block not found in _app.html');
-const DATA = new Function(app.slice(a, b) + '\nreturn DATA;')();
+// ── stories ──
+const DATA = require('./stories.js');
+const { storyPage } = require('./reader.js');
 const HEB_MONTHS = { 'ינואר': '01', 'פברואר': '02', 'מרץ': '03', 'אפריל': '04', 'מאי': '05', 'יוני': '06', 'יולי': '07', 'אוגוסט': '08', 'ספטמבר': '09', 'אוקטובר': '10', 'נובמבר': '11', 'דצמבר': '12' };
 const iso = (heb) => { const m = (heb || '').trim().match(/^(\S+)\s+(\d{4})$/); return m && HEB_MONTHS[m[1]] ? `${m[2]}-${HEB_MONTHS[m[1]]}-01` : null; };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -342,6 +340,10 @@ const storiesPage = page({
 });
 fs.writeFileSync(path.join(ROOT, 'stories', 'index.html'), storiesPage);
 
+// ── 2b. story pages ──
+stories.forEach((d, i) => { d.iso = iso(d.date); });
+stories.forEach((d, i) => fs.writeFileSync(path.join(ROOT, 'stories', d.id + '.html'), storyPage(d, i, stories, { SITE, OG_IMAGE, ICONS, FONTS })));
+
 // ── 3. 404.html ──
 seq = 40;
 const nfCss = `
@@ -403,4 +405,4 @@ html,body{margin:0;width:180px;height:180px;overflow:hidden;background:#121212}
 svg{position:absolute;left:18px;right:18px;top:96px;width:144px;height:30px}
 </style></head><body><div class="i">O<svg viewBox="0 0 300 60" preserveAspectRatio="none"><path fill="#E2472C" d="${brush(31).d}"/></svg></div></body></html>`);
 
-console.log('built index.html, stories/index.html, 404.html, sitemap.xml, _tools/og.html, _tools/icon.html');
+console.log('built index.html, stories/index.html, ' + stories.length + ' story pages, 404.html, sitemap.xml, _tools/og.html, _tools/icon.html');

@@ -1,0 +1,213 @@
+// Story reading pages ("the form tells the story"): stories/<id>.html, built by _tools/build.js.
+// Each story's typography follows its structure: two voices, letters, two parts, a shot list.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const brush = require('./brush.js');
+const FX = fs.readFileSync(path.join(__dirname, 'fx.js'), 'utf8');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function mark(seed, cls, id) {
+  const br = brush(seed);
+  return `<svg class="${cls}" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="${id}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="${br.center}"/></mask><path class="ink" mask="url(#${id})" d="${br.d}"/></svg>`;
+}
+const ARROW = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg>';
+
+const CSS = `
+:root{--paper:#121212;--ink:#F2EDE1;--muted:#9A9488;--red:#E2472C;--rule:rgba(242,237,225,.14);
+  --L:min(8.4vw,14vh);--M:clamp(1.125rem,1rem + .38vw,1.3125rem);--S:.9375rem;--pad:clamp(16px,3.6vw,64px);--ease:cubic-bezier(.2,.8,.2,1);--scale:1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{font-family:'IBM Plex Sans Hebrew','IBM Plex Sans',system-ui,sans-serif;color:var(--ink);font-size:var(--S);line-height:1.5;
+  min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--pad)*.7) var(--pad);max-width:1680px;margin:0 auto;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--red);color:var(--ink)}
+canvas.ink-bg{position:fixed;inset:0;width:100vw;height:100lvh;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.8s}
+.has-ink canvas.ink-bg{opacity:.55}
+body>header,body>main,body>footer{position:relative;z-index:1}
+.skip{position:fixed;inset-inline-start:12px;top:-80px;z-index:20;background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:700}
+.skip:focus{top:12px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:500;view-transition-name:top}
+.top .back{display:inline-flex;gap:8px;align-items:center}
+.top .back .arr{width:16px;height:16px;transform:scaleX(-1) rotate(-45deg)}
+.top a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.arr path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ink{fill:var(--red)}
+.draw{fill:none;stroke:#fff;stroke-width:46;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+/* reading progress: a marker line across the top that grows as you read */
+.progress{position:fixed;top:0;inset-inline:0;height:7px;z-index:5;pointer-events:none;transform-origin:right center;transform:scaleX(0)}
+.progress svg{width:100%;height:100%;display:block;overflow:visible}
+@supports (animation-timeline:scroll()){.progress{animation:grow linear both;animation-timeline:scroll(root)}}
+@keyframes grow{to{transform:scaleX(1)}}
+.head{margin-top:clamp(48px,11vh,130px)}
+h1{font-size:var(--L);font-weight:700;line-height:1.02;letter-spacing:0;position:relative;width:fit-content;max-width:100%;text-wrap:balance;view-transition-name:story-title}
+h1 .ul{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.1em;height:.16em;overflow:visible;transform:scaleX(-1)}
+.meta{color:var(--muted);margin-top:clamp(16px,2.4vh,26px);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.meta .sep{opacity:.5}
+.note{color:var(--muted);margin-top:8px}
+.tools{display:flex;gap:6px;align-items:center;margin-inline-start:auto}
+.tools button{font:inherit;color:var(--muted);background:none;border:1px solid var(--rule);min-width:44px;height:44px;padding:0 10px;cursor:pointer;border-radius:2px}
+.tools button:hover{color:var(--ink);border-color:var(--ink)}
+.text{font-size:calc(var(--M) * var(--scale));line-height:1.9;margin-top:clamp(40px,7vh,80px);text-wrap:pretty;hanging-punctuation:first last}
+.text p{margin-bottom:1.15em}
+.text h2{font-size:var(--S);font-weight:700;color:var(--red);margin:2.4em 0 1em}
+.sig{color:var(--muted)}
+.end{margin-top:clamp(56px,10vh,120px);border-top:1px solid var(--ink)}
+.end .glabel{color:var(--muted);padding:10px 0 4px}
+.next{display:grid;grid-template-columns:1fr 24px;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.next .t{font-size:var(--M);font-weight:500;position:relative;justify-self:start}
+.next .d{grid-column:1;color:var(--muted)}
+.next .arr{grid-column:2;grid-row:1 / 3;width:22px;height:22px;transform:scaleX(-1)}
+.next .ul{position:absolute;inset-inline-start:-3%;width:106%;bottom:-.3em;height:.34em;overflow:visible;transform:scaleX(-1)}
+.next .ul .draw{stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--ease)}
+.next:hover .ul .draw,.next:focus-visible .ul .draw{stroke-dashoffset:0}
+.next:hover .arr{color:var(--red)}
+footer{display:flex;justify-content:space-between;gap:16px;color:var(--muted);padding-top:40px;margin-top:auto}
+.motion{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer}
+@media (max-width:900px){h1{font-size:13vw}.head{margin-top:9vh}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@media (prefers-reduced-motion:no-preference){
+  .head{animation:fade .8s var(--ease) both}
+  h1 .ul .draw{animation:draw .7s cubic-bezier(.55,.1,.35,1) .5s both}
+  .text{animation:fade .8s var(--ease) .25s both}
+  @view-transition{navigation:auto}
+}
+html.still *{animation:none!important;transition:none!important}
+@media (prefers-contrast:more){:root{--muted:#CFC9BC}canvas.ink-bg{display:none}}
+@media print{canvas,.progress,.tools,.skip,.motion,.end{display:none!important}html,body{background:#fff;color:#000}.text{font-size:12pt}}`;
+
+// ── B: the form tells the story ──
+const CSS_SHAPES = `
+main{width:100%;max-width:1180px;margin-inline:auto}
+.text{max-width:none}
+/* two voices: him at the start edge, her offset toward the end edge, they meet at the end */
+.voices p{max-width:30em;position:relative}
+.voices .her{margin-inline-start:auto}
+.voices .who{position:absolute;top:.15em;font-size:var(--S);color:var(--red);font-weight:500;white-space:nowrap}
+.voices .him .who{inset-inline-start:calc(-1 * clamp(48px,6vw,90px))}
+.voices .her .who{inset-inline-end:calc(-1 * clamp(48px,6vw,90px))}
+.voices .both{margin-inline:auto;max-width:34em;text-align:center}
+.voices .meet{display:block;width:min(420px,70%);height:22px;margin:2.6em auto 2em;overflow:visible}
+@media (max-width:900px){.voices p{max-width:none}.voices .her{margin-inline-start:12%}.voices .who{position:static;display:block;margin-bottom:.2em}.voices .both{text-align:start}}
+/* letters: three documents */
+.letters{display:grid;gap:clamp(40px,7vh,88px)}
+.letter{position:relative;max-width:36em;padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--ink)}
+.letter:nth-child(2){margin-inline-start:clamp(0px,8vw,140px)}
+.letter:nth-child(3){margin-inline-start:clamp(0px,16vw,280px)}
+.letter .date{font-size:var(--S);color:var(--muted)}
+.letter .subj{font-weight:700;margin:.4em 0 1.1em}
+.letter .to{color:var(--muted);margin-bottom:.1em}
+.letter .sigs{margin-top:1.2em;text-align:end;color:var(--muted)}
+.stamp{position:absolute;inset-inline-end:0;top:-18px;transform:rotate(-8deg);border:2px solid var(--red);color:var(--red);font-size:var(--S);font-weight:700;padding:2px 10px;border-radius:3px;opacity:.85;filter:url(#rough)}
+.letter:nth-child(2) .stamp{transform:rotate(5deg)}
+/* two parts: second voice shifts across the page */
+.parts .part{max-width:32em}
+.parts .part+.part{margin-inline-start:auto;margin-top:2em}
+.parts .num{display:block;font-size:var(--L);font-weight:700;line-height:1;color:var(--red);opacity:.9;margin-bottom:.15em}
+.parts h2{margin-top:0}
+@media (max-width:900px){.letter:nth-child(n){margin-inline-start:0}.parts .part+.part{margin-inline-start:0}}
+/* storyboard: a shot list */
+.lead{max-width:34em}
+.credit{color:var(--muted);font-size:var(--S);margin-top:.6em}
+.shots{display:grid;gap:clamp(56px,10vh,120px);margin-top:clamp(40px,7vh,80px)}
+.shot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3.4vw,56px);align-items:center}
+.shot:nth-child(even) figure{order:2}
+.shot figure{position:relative}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;background:#1b1a18}
+.shot figure::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(242,237,225,.12);pointer-events:none}
+.shot .num{display:block;font-size:var(--L);font-weight:700;line-height:.9;color:var(--red)}
+.shot .angle{display:block;font-size:var(--S);color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin:.9em 0 .3em}
+.shot h2{font-size:calc(var(--M) * var(--scale) * 1.15);color:var(--ink);margin:0 0 .5em}
+.shot p{margin:0}
+@media (max-width:900px){.shot{grid-template-columns:1fr}.shot:nth-child(even) figure{order:0}}`;
+
+function head(d, seed) {
+  const meta = [d.cat, d.genre, d.date, d.read].filter(Boolean).map(esc).join('<span class="sep" aria-hidden="true">·</span>');
+  return `<section class="head"><h1>${esc(d.title)}${mark(seed, 'ul', 'tu')}</h1>
+  <div class="meta"><span>${meta}</span><span class="tools" role="group" aria-label="גודל טקסט"><button type="button" data-size="-1" aria-label="הקטנת טקסט">א−</button><button type="button" data-size="1" aria-label="הגדלת טקסט">א+</button></span></div>
+  ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}</section>`;
+}
+function plain(body) {
+  return body.map((p) => p.startsWith('#') ? `<h2>${esc(p.slice(1))}</h2>`
+    : p.startsWith('~') ? `<p class="sig">${esc(p.slice(1))}</p>`
+    : p.startsWith('§') ? `<h2>${esc(p.slice(1))}</h2>` : `<p>${esc(p)}</p>`).join('\n');
+}
+function shaped(d) {
+  if (d.id === 'hashmaim') {
+    const out = [];
+    d.body.forEach((p, i) => {
+      if (i === 10) out.push(`<svg class="meet" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="ink" d="${brush(41).d}"/></svg>`);
+      if (i < 10) out.push(`<p class="${i % 2 ? 'her' : 'him'}"><span class="who" aria-hidden="true">${i % 2 ? 'היא' : 'הוא'}</span>${esc(p)}</p>`);
+      else out.push(`<p class="both">${esc(p)}</p>`);
+    });
+    return `<div class="voices">${out.join('\n')}</div>`;
+  }
+  if (d.id === 'hitkatvut') {
+    const letters = []; let cur = null;
+    d.body.forEach((p) => { if (p.startsWith('§')) { cur = { head: p.slice(1), lines: [], sig: [] }; letters.push(cur); } else if (p.startsWith('~')) cur.sig.push(p.slice(1)); else cur.lines.push(p); });
+    const stamps = ['נתקבל', 'נתקבל · דחוף', 'טופל'];
+    return `<div class="letters">${letters.map((l, i) => {
+      const [date, subj] = l.head.split('|').map((s) => s.trim());
+      const to = l.lines[0] === 'לכבוד,' ? l.lines.splice(0, 2) : [];
+      return `<article class="letter"><span class="stamp" aria-hidden="true">${stamps[i] || 'נתקבל'}</span><p class="date">${esc(date)}</p><p class="subj">${esc(subj || '')}</p>` +
+        to.map((t) => `<p class="to">${esc(t)}</p>`).join('') + l.lines.map((t) => `<p>${esc(t)}</p>`).join('') +
+        `<div class="sigs">${l.sig.map((s) => `<p>${esc(s)}</p>`).join('')}</div></article>`;
+    }).join('\n')}</div>`;
+  }
+  if (d.id === 'olamot') {
+    const parts = []; let cur = null;
+    d.body.forEach((p) => { if (p.startsWith('#')) { cur = { h: p.slice(1), ps: [] }; parts.push(cur); } else cur.ps.push(p); });
+    return `<div class="parts">${parts.map((pt, i) => `<section class="part"><span class="num" aria-hidden="true">${['א׳', 'ב׳'][i]}</span><h2>${esc(pt.h)}</h2>${pt.ps.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`).join('')}</div>`;
+  }
+  if (d.shots) {
+    return `<p class="lead">${esc(d.teaser)}</p>${d.credit ? `<p class="credit">${esc(d.credit)}</p>` : ''}<div class="shots">${d.shots.map((sh, i) => `<section class="shot"><figure><img src="${d.id}/shot${i + 1}.jpg" width="1400" height="933" alt="שוט ${i + 1}, ${esc(sh.title)}: ${esc(sh.text)}" ${i ? 'loading="lazy" ' : ''}decoding="async"></figure><div><span class="num" aria-hidden="true">${i + 1}</span><span class="angle" lang="en" dir="ltr">${esc(sh.angle)}</span><h2>${esc(sh.title)}</h2><p>${esc(sh.text)}</p></div></section>`).join('\n')}</div>`;
+  }
+  return plain(d.body || []);
+}
+
+const SIZE_JS = `(function(){var k='textScale',s=1;try{s=parseFloat(localStorage.getItem(k))||1}catch(e){}
+function set(v){s=Math.min(1.5,Math.max(.85,Math.round(v*100)/100));document.documentElement.style.setProperty('--scale',s);try{localStorage.setItem(k,s)}catch(e){}}
+set(s);document.querySelectorAll('[data-size]').forEach(function(b){b.addEventListener('click',function(){set(s+.1*b.dataset.size)})});})();`;
+
+function storyPage(d, i, all, { SITE, OG_IMAGE, ICONS, FONTS }) {
+  const next = all[(i + 1) % all.length];
+  const url = `${SITE}/stories/${d.id}.html`;
+  const image = d.shots ? `${SITE}/stories/${d.id}/shot5.jpg` : OG_IMAGE;
+  const ld = { '@context': 'https://schema.org', '@type': d.shots ? 'CreativeWork' : 'ShortStory', name: d.title, headline: d.title, description: d.teaser, inLanguage: 'he', url,
+    author: { '@type': 'Person', name: 'Ori Burstein', alternateName: 'אורי בורשטיין', url: SITE + '/' } };
+  if (d.iso) ld.datePublished = d.iso;
+  return `<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(d.title)} — אורי בורשטיין</title>
+<meta name="description" content="${esc(d.teaser)}">
+<link rel="canonical" href="${url}">
+<meta name="theme-color" content="#121212"><meta name="color-scheme" content="dark"><meta name="author" content="Ori Burstein">
+<meta property="og:site_name" content="Ori Burstein"><meta property="og:type" content="article"><meta property="og:locale" content="he_IL">
+<meta property="og:title" content="${esc(d.title)} — אורי בורשטיין"><meta property="og:description" content="${esc(d.teaser)}">
+<meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
+${ICONS}
+${FONTS}
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<style>${CSS}${CSS_SHAPES}</style></head><body>
+<a class="skip" href="#text">דילוג לטקסט</a>
+<canvas class="ink-bg" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></svg>
+<div class="progress" aria-hidden="true"><svg viewBox="0 0 300 60" preserveAspectRatio="none"><path class="ink" d="${brush(13).d}"/></svg></div>
+<header class="top"><a href="/">אורי בורשטיין</a><a class="back" href="/stories/">כל הסיפורים ${ARROW}</a></header>
+<main>
+${head(d, 7 + i)}
+<article class="text" id="text">
+${shaped(d)}
+</article>
+<nav class="end" aria-label="המשך קריאה"><div class="glabel">הסיפור הבא</div>
+<a class="next" href="${next.id}.html"><span class="t">${esc(next.title)}${mark(59 + i, 'ul', 'nu')}</span><span class="d">${esc([next.genre, next.read].filter(Boolean).join(' · '))}</span>${ARROW}</a></nav>
+</main>
+<footer><a href="/stories/">כל הסיפורים</a><button class="motion" type="button" aria-pressed="true" lang="en">Motion: <span class="state">on</span></button><span>© ${new Date().getFullYear()}</span></footer>
+<script>${SIZE_JS}</script>
+<script>${FX}</script>
+</body></html>`;
+}
+
+module.exports = { storyPage };

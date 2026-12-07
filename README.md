@@ -7,13 +7,15 @@
 ```
 index.html            ← עמוד הבית (נבנה, לא לערוך ידנית)
 stories/index.html    ← רשימת הסיפורים, מימין לשמאל (נבנה)
-stories/<id>.html     ← עמודי הסיפורים (נבנים מ-_app.html)
+stories/<id>.html     ← עמודי הקריאה: הצורה של כל סיפור מספרת אותו (נבנים)
+stories/stoptolook/   ← חמשת השוטים של הסטוריבורד
 404.html              ← "Off script." (נבנה)
 sitemap.xml           ← נבנה
 og-image.png          ← תמונת השיתוף 1200×630
 favicon-32.png, apple-touch-icon.png
-_app.html             ← אפליקציית הקריאה הישנה. מקור לעמודי הסיפורים, לא מתפרסם
-_tools/build.js       ← בונה את index, stories/index, 404, sitemap
+_tools/stories.js     ← הסיפורים עצמם (טקסט, תאריכים, שוטים)
+_tools/build.js       ← בונה את index, stories/, 404, sitemap
+_tools/reader.js      ← תבנית עמוד הקריאה
 _tools/fx.js          ← רקע הדיו (WebGL), עדשת הזכוכית, כפתור התנועה
 _tools/brush.js       ← קווי הטוש המצוירים ביד
 ```
@@ -23,12 +25,12 @@ _tools/brush.js       ← קווי הטוש המצוירים ביד
 ## עריכה ובנייה
 
 - **טקסטים וקישורים של עמוד הבית:** ב-`_tools/build.js`.
-- **סיפורים:** במערך `DATA` בתוך `_app.html`.
+- **סיפורים:** ב-`_tools/stories.js`. בגוף הסיפור, שורה שמתחילה ב-`#` היא כותרת, ב-`~` חתימה, וב-`§` פתיחת מכתב.
 
 אחרי כל שינוי מריצים:
 
 ```bash
-node generate-stories.js && node _tools/build.js
+node _tools/build.js
 ```
 
 **תמונת השיתוף והאייקונים** נוצרים מ-`_tools/og.html` ומ-`_tools/icon.html` בעזרת Chrome headless.
