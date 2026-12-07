@@ -28,12 +28,14 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # LinkedIn and Instagram block automated checks, so they are skipped.
+          # Links to oriburstein.com itself are checked as files in the repo (the live site may not be deployed yet).
           args: >-
             --no-progress
             --root-dir ${{ github.workspace }}
             --index-files index.html
             --exclude 'linkedin\.com'
             --exclude 'instagram\.com'
+            --exclude '^https://oriburstein\.com'
             --exclude-path _tools
             './**/*.html'
           fail: true
