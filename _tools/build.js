@@ -171,6 +171,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}${canonical ? `<lin
 <meta name="color-scheme" content="dark">
 <meta name="author" content="Ori Burstein">
 ${ICONS}
+<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים — אורי בורשטיין" href="/stories/feed.xml">
 ${lang === 'he' ? FONTS_HE : FONTS}
 ${head}<style>${CSS}${UI_CSS}${css}</style>
 </head>
@@ -323,6 +324,8 @@ const storiesCss = `
 .list{margin-top:clamp(36px,6vh,72px);max-width:980px;scroll-margin-top:24px}
 .row{grid-template-columns:2.4rem 1fr 1.6rem}
 .desc .sep{opacity:.5;margin:0 .35em}
+.status .rss{border-bottom:1px solid var(--rule)}
+.status .rss:hover{color:var(--ink)}
 .teaser{grid-column:2;color:var(--muted);max-width:46em;margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:900px){h1{font-size:17vw}.teaser{-webkit-line-clamp:2}}
 @media (prefers-reduced-motion:no-preference){
@@ -355,7 +358,7 @@ const storiesPage = page({
 <main>
   <section class="hero">
     <h1><span class="w"><span class="clip"><span class="t" style="--d:.05s">סיפורים</span></span></span><span class="w"><span class="clip"><span class="t" style="--d:.16s">קצרים</span></span><svg class="mark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="mk" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="${markBrush.center}"/></mask><path class="ink" mask="url(#mk)" d="${markBrush.d}"/></svg></span></h1>
-    <p class="status">${stories.length} כתבים · <span dir="ltr">${years[0]}–${years[years.length - 1]}</span></p>
+    <p class="status">${stories.length} כתבים · <span dir="ltr">${years[0]}–${years[years.length - 1]}</span> · <a class="rss" href="feed.xml">עדכונים ב-RSS</a></p>
   </section>
   <nav class="list" id="links" aria-label="סיפורים">
     ${storyRows}
@@ -448,6 +451,29 @@ const accPage = page({
 });
 fs.writeFileSync(path.join(ROOT, 'accessibility.html'), accPage);
 
+// ── 3c. RSS feed for the stories ──
+const rfc = (isoDate) => new Date(isoDate + 'T09:00:00+02:00').toUTCString();
+const byDate = stories.filter((d) => d.iso).slice().sort((x, y) => y.iso.localeCompare(x.iso));
+fs.writeFileSync(path.join(ROOT, 'stories', 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>סיפורים קצרים — אורי בורשטיין</title>
+  <link>${SITE}/stories/</link>
+  <atom:link href="${SITE}/stories/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>סיפורים קצרים בעברית מאת אורי בורשטיין.</description>
+  <language>he</language>
+  <lastBuildDate>${rfc(byDate[0].iso)}</lastBuildDate>
+${byDate.map((d) => `  <item>
+    <title>${esc(d.title)}</title>
+    <link>${SITE}/stories/${d.id}.html</link>
+    <guid isPermaLink="true">${SITE}/stories/${d.id}.html</guid>
+    <pubDate>${rfc(d.iso)}</pubDate>
+    <description>${esc(d.teaser)}</description>
+  </item>`).join('\n')}
+</channel>
+</rss>
+`);
+
 // ── 4. sitemap.xml ──
 const today = new Date().toISOString().slice(0, 10);
 const urls = [[SITE + '/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)])];
@@ -472,6 +498,26 @@ h1{font-size:160px}
 <h1><span class="w">I write</span><span class="w scripts">scripts.<span class="note n1">${NOTE_TOP}<span>the kind that run on their own</span></span><span class="note n2">${NOTE_BOT}<span>the kind you shoot</span></span></span></h1>
 <div class="foot"><span class="en">Ori Burstein</span><span>oriburstein.com</span></div>
 </div></body></html>`);
+
+// ── 5b. share card per story (render with _tools/render-images.sh → stories/og/<id>.png) ──
+fs.mkdirSync(path.join(__dirname, 'og'), { recursive: true });
+stories.forEach((d, i) => {
+  const br = brush(SEEDS[(i + 3) % SEEDS.length]);
+  const meta = [d.cat, d.genre, d.read].filter(Boolean).map(esc).join(' · ');
+  fs.writeFileSync(path.join(__dirname, 'og', d.id + '.html'), `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">${FONTS_GF}<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#121212;color:#F2EDE1;font-family:'IBM Plex Sans Hebrew','IBM Plex Sans',sans-serif}
+.f{position:relative;box-sizing:border-box;width:1200px;height:630px;padding:64px 76px;display:flex;flex-direction:column}
+.slug{font-size:26px;font-weight:500;color:#9A9488;display:flex;gap:18px}.slug b{color:#F05F42;font-weight:500}
+h1{margin:auto 0 0;font-size:${d.title.length > 14 ? 104 : 124}px;line-height:1.04;font-weight:700;max-width:1040px;position:relative;width:fit-content}
+h1 svg{position:absolute;right:-1%;width:102%;bottom:-.12em;height:.17em;overflow:visible;transform:scaleX(-1)}
+.foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:58px;font-size:26px;color:#9A9488;font-weight:500}
+.foot .me{color:#F2EDE1}.foot .url{direction:ltr}
+</style></head><body><div class="f">
+<div class="slug"><b>סצנה ${String(i + 1).padStart(2, '0')}</b><span>${esc(d.scene || '')}</span></div>
+<h1>${esc(d.title)}<svg viewBox="0 0 300 60" preserveAspectRatio="none"><path fill="#E2472C" d="${br.d}"/></svg></h1>
+<div class="foot"><span class="me">אורי בורשטיין</span><span>${meta}</span><span class="url">oriburstein.com</span></div>
+</div></body></html>`);
+});
 
 // ── 6. icon source (render to favicon-32.png and apple-touch-icon.png) ──
 fs.writeFileSync(path.join(__dirname, 'icon.html'), `<!DOCTYPE html><html><head><meta charset="utf-8">${FONTS_GF}<style>

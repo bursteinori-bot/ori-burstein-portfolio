@@ -181,7 +181,7 @@ function shaped(d) {
     return `<div class="parts">${parts.map((pt, i) => `<section class="part rv"><span class="num" aria-hidden="true">${['א׳', 'ב׳'][i]}</span><h2>${esc(pt.h)}</h2>${pt.ps.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`).join('')}</div>`;
   }
   if (d.shots) {
-    return `<p class="lead">${esc(d.teaser)}</p>${d.credit ? `<p class="credit">${esc(d.credit)}</p>` : ''}<div class="shots">${d.shots.map((sh, i) => `<section class="shot rv"><figure><img src="${d.id}/shot${i + 1}.jpg" width="1400" height="933" alt="שוט ${i + 1}, ${esc(sh.title)}: ${esc(sh.text)}" ${i ? 'loading="lazy" ' : ''}decoding="async"></figure><div><span class="num" aria-hidden="true">${i + 1}</span><span class="angle" lang="en" dir="ltr">${esc(sh.angle)}</span><h2>${esc(sh.title)}</h2><p>${esc(sh.text)}</p></div></section>`).join('\n')}</div>`;
+    return `<p class="lead">${esc(d.teaser)}</p>${d.credit ? `<p class="credit">${esc(d.credit)}</p>` : ''}<div class="shots">${d.shots.map((sh, i) => `<section class="shot rv"><figure><picture><source type="image/avif" srcset="${d.id}/shot${i + 1}-700.avif 700w, ${d.id}/shot${i + 1}-1400.avif 1400w" sizes="(max-width: 900px) 100vw, 58vw"><source type="image/webp" srcset="${d.id}/shot${i + 1}-700.webp 700w, ${d.id}/shot${i + 1}-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 58vw"><img src="${d.id}/shot${i + 1}.jpg" width="1400" height="933" alt="שוט ${i + 1}, ${esc(sh.title)}: ${esc(sh.text)}" ${i ? 'loading="lazy" ' : 'fetchpriority="high" '}decoding="async"></picture></figure><div><span class="num" aria-hidden="true">${i + 1}</span><span class="angle" lang="en" dir="ltr">${esc(sh.angle)}</span><h2>${esc(sh.title)}</h2><p>${esc(sh.text)}</p></div></section>`).join('\n')}</div>`;
   }
   return plain(d.body || []);
 }
@@ -190,7 +190,7 @@ function storyPage(d, i, all, { SITE, OG_IMAGE, ICONS, FONTS }) {
   d.no = i + 1;
   const next = all[(i + 1) % all.length];
   const url = `${SITE}/stories/${d.id}.html`;
-  const image = d.shots ? `${SITE}/stories/${d.id}/shot5.jpg` : OG_IMAGE;
+  const image = `${SITE}/stories/og/${d.id}.png`;
   const ld = { '@context': 'https://schema.org', '@type': d.shots ? 'CreativeWork' : 'ShortStory', name: d.title, headline: d.title, description: d.teaser, inLanguage: 'he', url,
     author: { '@type': 'Person', name: 'Ori Burstein', alternateName: 'אורי בורשטיין', url: SITE + '/' } };
   if (d.iso) ld.datePublished = d.iso;
@@ -202,8 +202,9 @@ function storyPage(d, i, all, { SITE, OG_IMAGE, ICONS, FONTS }) {
 <meta name="theme-color" content="#121212"><meta name="color-scheme" content="dark"><meta name="author" content="Ori Burstein">
 <meta property="og:site_name" content="Ori Burstein"><meta property="og:type" content="article"><meta property="og:locale" content="he_IL">
 <meta property="og:title" content="${esc(d.title)} — אורי בורשטיין"><meta property="og:description" content="${esc(d.teaser)}">
-<meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(d.title)} — אורי בורשטיין"><meta name="twitter:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
 ${ICONS}
+<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים — אורי בורשטיין" href="/stories/feed.xml">
 ${FONTS}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>${CSS}${UI_CSS}${CSS_SHAPES}</style></head><body>

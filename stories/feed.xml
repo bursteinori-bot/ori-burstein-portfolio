@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>סיפורים קצרים — אורי בורשטיין</title>
+  <link>https://oriburstein.com/stories/</link>
+  <atom:link href="https://oriburstein.com/stories/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>סיפורים קצרים בעברית מאת אורי בורשטיין.</description>
+  <language>he</language>
+  <lastBuildDate>Thu, 01 Jan 2026 07:00:00 GMT</lastBuildDate>
+  <item>
+    <title>הקו הלבן הפועם</title>
+    <link>https://oriburstein.com/stories/hakav.html</link>
+    <guid isPermaLink="true">https://oriburstein.com/stories/hakav.html</guid>
+    <pubDate>Thu, 01 Jan 2026 07:00:00 GMT</pubDate>
+    <description>חיפשתי מקום שקט להיפרד, רק המהום המקרר הפר את השלווה…</description>
+  </item>
+  <item>
+    <title>התכתבות ללא נמען</title>
+    <link>https://oriburstein.com/stories/hitkatvut.html</link>
+    <guid isPermaLink="true">https://oriburstein.com/stories/hitkatvut.html</guid>
+    <pubDate>Thu, 01 Jan 2026 07:00:00 GMT</pubDate>
+    <description>אני מבקש להסב את תשומת לבכם לדוור מבוגר, שמבצע מדי בוקר את חלוקת העיתונים, בכניסה לתחנת האוטובוס המרכזית…</description>
+  </item>
+  <item>
+    <title>לעצור להסתכל</title>
+    <link>https://oriburstein.com/stories/stoptolook.html</link>
+    <guid isPermaLink="true">https://oriburstein.com/stories/stoptolook.html</guid>
+    <pubDate>Sat, 01 Mar 2025 07:00:00 GMT</pubDate>
+    <description>סיפור בחמישה שוטים על נער שקוע בטלפון — ומה קורה כשהוא סוף סוף מרים את הראש.</description>
+  </item>
+  <item>
+    <title>עולמות נחרבים ונבנים ברגע</title>
+    <link>https://oriburstein.com/stories/olamot.html</link>
+    <guid isPermaLink="true">https://oriburstein.com/stories/olamot.html</guid>
+    <pubDate>Wed, 01 Jan 2025 07:00:00 GMT</pubDate>
+    <description>אני לוקח עוד לגימה. הוויסקי שורף, אבל זה בדיוק הגועל בגוף שרציתי להרגיש.</description>
+  </item>
+  <item>
+    <title>השמיים כרגע כחולים</title>
+    <link>https://oriburstein.com/stories/hashmaim.html</link>
+    <guid isPermaLink="true">https://oriburstein.com/stories/hashmaim.html</guid>
+    <pubDate>Thu, 01 Aug 2024 07:00:00 GMT</pubDate>
+    <description>נדמה לו שהוא יודע בדיוק מה היא חושבת, ולכן לא טורח לשאול.</description>
+  </item>
+</channel>
+</rss>

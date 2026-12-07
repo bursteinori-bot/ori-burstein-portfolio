@@ -3,6 +3,7 @@
   "private": true,
   "description": "Build tools for oriburstein.com (not published)",
   "dependencies": {
-    "perfect-freehand": "^1.2.3"
+    "perfect-freehand": "^1.2.3",
+    "sharp": "^0.35.6"
   }
 }
