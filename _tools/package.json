@@ -1,0 +1,8 @@
+{
+  "name": "oriburstein-site-tools",
+  "private": true,
+  "description": "Build tools for oriburstein.com (not published)",
+  "dependencies": {
+    "perfect-freehand": "^1.2.3"
+  }
+}

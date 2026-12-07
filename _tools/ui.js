@@ -32,6 +32,17 @@ html.hc canvas.ink-bg,html.hc .lens{display:none!important}
 html.hc a:not(.row):not(.next):not(.skip){text-decoration:underline;text-underline-offset:.2em}
 /* reveal on scroll: only hidden once fx.js has said it will reveal them */
 html.reveal .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
-html.reveal .rv.in{opacity:1;transform:none}`;
+html.reveal .rv.in{opacity:1;transform:none}
+/* ── cinema layer ── */
+/* shutter: the page blinks shut and open between pages (named titles still morph) */
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:shut-out .3s cubic-bezier(.7,0,.3,1) both}
+  ::view-transition-new(root){animation:shut-in .45s cubic-bezier(.2,.8,.2,1) .1s both}
+}
+@keyframes shut-out{to{clip-path:inset(50% 0 50% 0)}}
+@keyframes shut-in{from{clip-path:inset(50% 0 50% 0)}}
+/* scene heading (story pages) */
+.slug{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;color:var(--muted);font-weight:500;margin-bottom:clamp(14px,2.4vh,24px)}
+.slug .no{color:var(--red-text);font-variant-numeric:tabular-nums;letter-spacing:.06em}`;
 
 module.exports = { a11yGroup, UI_CSS };

@@ -142,7 +142,9 @@ html.reveal .shot.rv.in>div{opacity:1;transform:none}`;
 
 function head(d, seed) {
   const meta = [d.cat, d.genre, d.date, d.read].filter(Boolean).map(esc).join('<span class="sep" aria-hidden="true">·</span>');
-  return `<section class="head"><h1 style="view-transition-name:s-${d.id}">${esc(d.title)}${mark(seed, 'ul', 'tu')}</h1>
+  const no = String((d.no || 0)).padStart(2, '0');
+  const slug = d.scene ? `<p class="slug"><span class="no" aria-hidden="true">סצנה ${no}</span><span>${esc(d.scene)}</span></p>` : '';
+  return `<section class="head">${slug}<h1 style="view-transition-name:s-${d.id}">${esc(d.title)}${mark(seed, 'ul', 'tu')}</h1>
   <div class="meta"><span>${meta}</span><span class="tools" role="group" aria-label="גודל טקסט"><button type="button" data-size="-1">א−<span class="vh"> הקטנת טקסט</span></button><button type="button" data-size="1">א+<span class="vh"> הגדלת טקסט</span></button></span></div>
   ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}</section>`;
 }
@@ -185,6 +187,7 @@ function shaped(d) {
 }
 
 function storyPage(d, i, all, { SITE, OG_IMAGE, ICONS, FONTS }) {
+  d.no = i + 1;
   const next = all[(i + 1) % all.length];
   const url = `${SITE}/stories/${d.id}.html`;
   const image = d.shots ? `${SITE}/stories/${d.id}/shot5.jpg` : OG_IMAGE;
