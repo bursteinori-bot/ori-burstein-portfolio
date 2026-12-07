@@ -9,6 +9,9 @@ const fs = require('fs');
 const path = require('path');
 const brush = require('./brush.js');
 const { a11yGroup, UI_CSS } = require('./ui.js');
+// Home entrance: the headline types itself ('type') or no entrance ('none'). Preview with ?intro=type|none.
+// Plays once per visit; skipped when motion is off.
+const INTRO = 'type';
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://oriburstein.com';
@@ -186,7 +189,10 @@ const MOTION_BTN = `<button class="motion" type="button" aria-pressed="true" lan
 
 // ── 1. home: "I write scripts." ──
 seq = 0;
-const homeHead = `<meta property="og:site_name" content="Ori Burstein">
+const homeHead = `<script>(function(){try{var d=document.documentElement,s=location.search,q=s.match(/[?&]intro=(type|none)\\b/),m=q?q[1]:'${INTRO}',mo=localStorage.getItem('motion');
+if(!q&&sessionStorage.getItem('introSeen'))m='none';if(/[?&]still\\b/.test(s)||mo==='off'||(!mo&&matchMedia('(prefers-reduced-motion: reduce)').matches))m='none';
+if(m!=='none')d.classList.add('intro-'+m);}catch(e){}})();</script>
+<meta property="og:site_name" content="Ori Burstein">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Ori Burstein — I write scripts.">
 <meta property="og:description" content="The kind that run on their own, and the kind you shoot. Screenwriter. Automation & AI Developer at Berger BI Consulting.">
@@ -255,6 +261,18 @@ html.refract .lens{-webkit-backdrop-filter:url(#liquid) brightness(1.08) saturat
   body:has(.g-build:hover) .n2,body:has(.g-write:hover) .n1{opacity:.25}
   .note:hover .hand{animation:redraw .55s cubic-bezier(.45,.1,.3,1) both}
 }
+/* ── entrance A: the headline types itself ── */
+.caret{display:inline-block;width:.075em;height:.74em;background:var(--red);margin-inline-start:.04em;vertical-align:baseline;transform:translateY(.02em)}
+html.intro-type .hero h1 .t{animation:none!important;visibility:hidden}
+html.intro-type .hero h1 .t.on{visibility:visible}
+html.intro-type .hero h1 .clip{overflow:visible}
+.caret.blink{animation:blink 1s steps(2,start) 3 forwards}
+.caret.gone{opacity:0;transition:opacity .4s}
+@keyframes blink{50%{opacity:0}}
+html.intro-type{--base:3.5s}
+html.intro-type .n1 .hand{animation-delay:2.45s!important} html.intro-type .n2 .hand{animation-delay:2.9s!important}
+html.intro-type .n1>span{animation-delay:2.7s!important} html.intro-type .n2>span{animation-delay:3.15s!important}
+html.intro-type .hero .status{animation-delay:3.35s!important}
 @media (prefers-reduced-motion:no-preference){
   .note .hand{animation:draw .5s cubic-bezier(.45,.1,.3,1) both}
   .n1 .hand{animation-delay:1.05s} .n2 .hand{animation-delay:1.5s}

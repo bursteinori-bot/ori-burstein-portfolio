@@ -333,6 +333,36 @@ html.reveal .rv.in{opacity:1;transform:none}
     document.querySelectorAll('.row').forEach(function (r) { io.observe(r); });
   }
 
+  /* ── home entrance (decided by the head script before first paint) ── */
+  var skipIntro = null;
+  (function () {
+    var isType = doc.classList.contains('intro-type');
+    if (!isType) return;
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+    var timers = [], done = false;
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function caret() { var c = document.createElement('span'); c.className = 'caret'; c.setAttribute('aria-hidden', 'true'); return c; }
+    var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    if (isType) {
+      var letters = Array.prototype.slice.call(document.querySelectorAll('.hero h1 .t'));
+      var c = caret(), t = 380;
+      letters[0].parentNode.insertBefore(c, letters[0]);
+      letters.forEach(function (el, i) {
+        t += el.classList.contains('sp') ? 170 : 55 + rnd() * 75;
+        if (i === 7) t += 260; // a breath before "scripts."
+        later(function () { el.classList.add('on'); el.parentNode.insertBefore(c, el.nextSibling); }, t);
+      });
+      later(function () { c.classList.add('blink'); }, t + 120);
+      later(function () { c.classList.add('gone'); }, t + 3300);
+      skipIntro = function () {
+        if (done) return; done = true; timers.forEach(clearTimeout);
+        letters.forEach(function (el) { el.classList.add('on'); }); c.remove();
+      };
+    }
+    ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { addEventListener(ev, function () { if (skipIntro) skipIntro(); }, { once: true, passive: true }); });
+    listeners.push(function (on) { if (!on && skipIntro) skipIntro(); });
+  })();
+
   /* ── for whoever opens the console ── */
   try {
     console.log('%cI write scripts.%c\nYou are looking at the kind that run on their own.\nSay hi → bursteinori@gmail.com',
