@@ -8,6 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const brush = require('./brush.js');
+const { a11yGroup, UI_CSS } = require('./ui.js');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://oriburstein.com';
@@ -74,8 +75,7 @@ const ICONS = `<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image
 const CSS = `
 :root{--paper:#121212;--ink:#F2EDE1;--muted:#9A9488;--red:#E2472C;--rule:rgba(242,237,225,.14);
   --M:clamp(1.25rem,.95rem + .9vw,1.875rem);--S:.9375rem;--pad:clamp(16px,3.6vw,64px);--ease:cubic-bezier(.2,.8,.2,1);
-  --spring:cubic-bezier(.2,1.3,.3,1);
-  --spring:linear(0,.009,.035 2.1%,.141 4.4%,.281 6.7%,.723 12.9%,.938 16.7%,1.017 19.4%,1.077 22.4%,1.121 26%,1.149 30.3%,1.159 34.6%,1.154 38%,1.129 42.4%,1.051 52.5%,1.017 58.2%,.991 65.6%,.977 74.4%,.975 79.8%,.98 87.5%,1)}
+    --spring:linear(0,.009,.035 2.1%,.141 4.4%,.281 6.7%,.723 12.9%,.938 16.7%,1.017 19.4%,1.077 22.4%,1.121 26%,1.149 30.3%,1.159 34.6%,1.154 38%,1.129 42.4%,1.051 52.5%,1.017 58.2%,.991 65.6%,.977 74.4%,.975 79.8%,.98 87.5%,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--paper);-webkit-text-size-adjust:100%;color-scheme:dark}
 body{font-family:'IBM Plex Sans','IBM Plex Sans Hebrew',system-ui,sans-serif;color:var(--ink);background:transparent;font-size:var(--S);line-height:1.5;
@@ -116,14 +116,14 @@ h1{font-size:var(--L);font-weight:700;letter-spacing:-.04em;line-height:.9}
 .ul .draw{stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--ease)}
 .row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .row:focus-visible .ul .draw,.row.active .ul .draw{stroke-dashoffset:0}
-.row.active .arr,.row.active .n{color:var(--red)}
+.row.active .arr,.row.active .n{color:var(--red-text)}
 @media (hover:hover) and (pointer:fine){
   .row:hover .ul .draw{stroke-dashoffset:0}
   .row:hover .lbl{transform:translateX(8px)}
   [dir=rtl] .row:hover .lbl{transform:translateX(-8px)}
-  .row:hover .arr{transform:translate(4px,-4px);color:var(--red)}
+  .row:hover .arr{transform:translate(4px,-4px);color:var(--red-text)}
   [dir=rtl] .row:hover .arr{transform:scaleX(-1) translate(4px,-4px)}
-  .row:hover .n{color:var(--red)}
+  .row:hover .n{color:var(--red-text)}
 }
 .mail .lbl{font-weight:700}
 footer{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--muted);padding-top:32px;margin-top:auto}
@@ -162,7 +162,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}${canonical ? `<lin
 <meta name="author" content="Ori Burstein">
 ${ICONS}
 ${FONTS}
-${head}<style>${CSS}${css}</style>
+${head}<style>${CSS}${UI_CSS}${css}</style>
 </head>
 <body>
 <a class="skip" href="#links">${skip}</a>
@@ -218,7 +218,7 @@ const homeCss = `
 :root{--L:min(12vw,19vh)}
 .hero{margin-top:clamp(40px,9vh,110px)}
 .scripts{position:relative}
-.note{position:absolute;left:calc(100% + .35em);display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:var(--M);font-weight:500;font-style:italic;letter-spacing:-.01em;line-height:1.15;color:var(--red);transition:opacity .35s ease}
+.note{position:absolute;left:calc(100% + .35em);display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:var(--M);font-weight:500;font-style:italic;letter-spacing:-.01em;line-height:1.15;color:var(--red-text);transition:opacity .35s ease}
 .note .na{width:clamp(56px,5.6vw,92px);height:auto;flex:none;overflow:visible}
 .n1{top:-.02em}
 .n2{bottom:.12em}
@@ -281,7 +281,7 @@ const home = page({
     </nav>
   </div>
 </main>
-<footer><span>© ${YEAR}</span>${MOTION_BTN}<span>oriburstein.com</span></footer>`,
+<footer><span>© ${YEAR}</span>${a11yGroup('en')}<span>oriburstein.com</span></footer>`,
 });
 fs.writeFileSync(path.join(ROOT, 'index.html'), home);
 
@@ -308,7 +308,7 @@ const markBrush = brush(7);
 const storyRows = stories.map((d, i) => {
   const meta = [d.cat, d.genre, d.date, d.read].filter(Boolean).map(esc).join('<span class="sep" aria-hidden="true">·</span>');
   return `<a class="row" style="--i:${i}" href="${d.id}.html"><span class="n">${String(i + 1).padStart(2, '0')}</span>` +
-    `<span class="lbl">${esc(d.title)}${underline(true)}</span><span class="desc">${meta}</span>` +
+    `<span class="lbl" style="view-transition-name:s-${d.id}">${esc(d.title)}${underline(true)}</span><span class="desc">${meta}</span>` +
     `<span class="teaser">${esc(d.teaser)}</span>${ARROW}</a>`;
 }).join('\n    ');
 const storiesPage = page({
@@ -336,7 +336,7 @@ const storiesPage = page({
     ${storyRows}
   </nav>
 </main>
-<footer><a href="/">חזרה לעמוד הראשי</a>${MOTION_BTN}<span>© ${YEAR}</span></footer>`,
+<footer><a href="/">חזרה לעמוד הראשי</a>${a11yGroup('he')}<span>© ${YEAR}</span></footer>`,
 });
 fs.writeFileSync(path.join(ROOT, 'stories', 'index.html'), storiesPage);
 
@@ -365,7 +365,7 @@ const nf = page({
     ${row({ i: 1, n: '02', label: 'סיפורים קצרים', he: true, desc: 'Short stories, in Hebrew', href: '/stories/', ext: false })}
   </nav>
 </main>
-<footer><span>404</span>${MOTION_BTN}<span>oriburstein.com</span></footer>
+<footer><span>404</span>${a11yGroup('en')}<span>oriburstein.com</span></footer>
 <script>
 // Old links without ".html" (e.g. /stories/hakav) land here: send them to the real page.
 (function(){var m=location.pathname.match(/^\\/stories\\/([a-z0-9_-]+)\\/?$/i);if(m)location.replace('/stories/'+m[1]+'.html');})();
@@ -373,9 +373,59 @@ const nf = page({
 });
 fs.writeFileSync(path.join(ROOT, '404.html'), nf);
 
+// ── 3b. accessibility statement (Hebrew, with a short English summary) ──
+seq = 60;
+const accCss = `
+:root{--L:min(9vw,15vh)}
+.hero{margin-top:clamp(40px,9vh,110px)}
+.doc{max-width:40em;margin-top:clamp(32px,6vh,64px);font-size:var(--M);line-height:1.75}
+.doc h2{font-size:var(--S);font-weight:700;color:var(--red-text);margin:2.2em 0 .7em}
+.doc p,.doc li{margin-bottom:.6em}
+.doc ul{padding-inline-start:1.2em}
+.doc a{border-bottom:1px solid var(--red)}
+.doc .en{margin-top:3em;padding-top:1.5em;border-top:1px solid var(--rule);font-size:var(--S)}
+.updated{color:var(--muted);margin-top:2em;font-size:var(--S)}`;
+const accPage = page({
+  lang: 'he', dir: 'rtl', skip: 'דילוג לתוכן',
+  title: 'הצהרת נגישות — אורי בורשטיין', desc: 'הצהרת הנגישות והפרטיות של oriburstein.com.',
+  canonical: SITE + '/accessibility.html', css: accCss,
+  body: `<header class="top"><a href="/">אורי בורשטיין</a><span class="en" lang="en" dir="ltr">Ori Burstein</span></header>
+<main id="links">
+  <section class="hero"><h1><span class="w"><span class="clip"><span class="t">הצהרת נגישות</span></span></span></h1></section>
+  <div class="doc">
+    <p>האתר הזה נבנה כדי שכל אחד יוכל לקרוא ולהשתמש בו, גם עם מקלדת בלבד, עם קורא מסך, עם הגדלת טקסט או בלי תנועה על המסך. היעד הוא רמה AA של הנחיות WCAG 2.2, ברוח התקן הישראלי ת״י 5568.</p>
+    <h2>מה יש באתר</h2>
+    <ul>
+      <li>ניווט מלא במקלדת, קישור "דילוג" בראש כל עמוד, וסימון ברור של המיקום (פוקוס).</li>
+      <li>טקסט אמיתי ולא תמונות של טקסט, ושפת כל קטע מסומנת (עברית ואנגלית).</li>
+      <li>ניגודיות צבעים שנבדקה: לפחות 4.5:1 לטקסט רגיל.</li>
+      <li>כפתור "תנועה" שעוצר כל אנימציה. מי שהגדיר במכשיר "הפחתת תנועה" מקבל אתר שקט מראש.</li>
+      <li>מצב ניגודיות גבוהה ושינוי גודל טקסט, בתחתית כל עמוד. הבחירות נשמרות לביקורים הבאים.</li>
+      <li>תיאור טקסטואלי לכל תמונה שנושאת תוכן.</li>
+      <li>התאמה לטלפון, להגדלת מסך עד 400%, למצב צבעים מאולצים ולהדפסה.</li>
+    </ul>
+    <h2>מגבלות ידועות</h2>
+    <ul>
+      <li>רקע הדיו ועדשת הזכוכית הם קישוט בלבד ואינם נושאים מידע. הם נכבים במצב ניגודיות גבוהה, כשהתנועה כבויה, ובמסכי מגע (העדשה).</li>
+      <li>החותמות בסיפור "התכתבות ללא נמען" והתוויות "הוא" ו"היא" בסיפור "השמיים כרגע כחולים" הן עיטור, ולכן אינן מוקראות בקורא מסך.</li>
+    </ul>
+    <h2>נתקלת בבעיה?</h2>
+    <p>אם משהו באתר לא נגיש לך, אשמח לשמוע ולתקן: <a href="mailto:${EMAIL}?subject=${encodeURIComponent('נגישות באתר')}">${EMAIL}</a>.</p>
+    <h2>פרטיות</h2>
+    <p>האתר לא משתמש בעוגיות, לא אוסף מידע אישי ולא מפעיל כלי מעקב או אנליטיקה. ההעדפות שלך (תנועה, ניגודיות וגודל טקסט) נשמרות רק בדפדפן שלך. הגופנים נטענים מ-Google Fonts.</p>
+    <p class="updated">עודכן לאחרונה: ${new Date().toLocaleDateString('he-IL', { month: 'long', year: 'numeric' })}</p>
+    <div class="en" lang="en" dir="ltr">
+      <p><strong>Accessibility statement.</strong> This site aims for WCAG 2.2 level AA: full keyboard use, a skip link, visible focus, checked contrast, a motion switch that respects reduced-motion, high-contrast and text-size options, and text alternatives for images. The ink background and glass lens are decorative. No cookies, no tracking. Problems? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+    </div>
+  </div>
+</main>
+<footer><a href="/">חזרה לעמוד הראשי</a>${a11yGroup('he')}<span>© ${YEAR}</span></footer>`,
+});
+fs.writeFileSync(path.join(ROOT, 'accessibility.html'), accPage);
+
 // ── 4. sitemap.xml ──
 const today = new Date().toISOString().slice(0, 10);
-const urls = [[SITE + '/', today], [SITE + '/stories/', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)])];
+const urls = [[SITE + '/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)])];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([loc, lm]) => `  <url>\n    <loc>${loc}</loc>\n${lm ? `    <lastmod>${lm}</lastmod>\n` : ''}  </url>`).join('\n')}
@@ -388,7 +438,7 @@ html,body{width:1200px;height:630px;overflow:hidden;padding:0;margin:0;display:b
 .frame{position:relative;width:1200px;height:630px;padding:80px 72px}
 h1{font-size:160px}
 .scripts{position:relative}
-.note{position:absolute;left:calc(100% + .3em);display:flex;align-items:center;gap:14px;white-space:nowrap;font-size:32px;font-weight:500;font-style:italic;letter-spacing:-.01em;color:var(--red)}
+.note{position:absolute;left:calc(100% + .3em);display:flex;align-items:center;gap:14px;white-space:nowrap;font-size:32px;font-weight:500;font-style:italic;letter-spacing:-.01em;color:var(--red-text)}
 .note .na{width:70px;height:auto;overflow:visible}
 .n1{top:0}.n2{bottom:.14em}
 .foot{position:absolute;left:72px;right:72px;bottom:52px;display:flex;justify-content:space-between;font-size:22px;color:var(--muted);font-weight:500}

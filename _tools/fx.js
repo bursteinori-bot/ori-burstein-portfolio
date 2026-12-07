@@ -20,13 +20,45 @@
     doc.classList.toggle('still', !on);
     if (save) { try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch (e) {} }
     var b = document.querySelector('.motion');
-    if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('.state').textContent = on ? 'on' : 'off'; }
+    if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('.state').textContent = on ? (b.dataset.on || 'on') : (b.dataset.off || 'off'); }
     listeners.forEach(function (fn) { fn(on); });
   }
   var btn = document.querySelector('.motion');
   if (btn) btn.addEventListener('click', function () { setMotion(!motion, true); });
   if (!stored && reduce.addEventListener) reduce.addEventListener('change', function (e) { setMotion(!e.matches, false); });
   setMotion(motion, false);
+
+  /* ── contrast and text size, remembered ── */
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var hc = load('contrast') === 'high';
+  var cBtn = document.querySelector('.contrast');
+  function setContrast(on) {
+    hc = on; doc.classList.toggle('hc', on);
+    if (cBtn) { cBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); cBtn.querySelector('.state').textContent = on ? cBtn.dataset.on : cBtn.dataset.off; }
+  }
+  if (cBtn) cBtn.addEventListener('click', function () { setContrast(!hc); save('contrast', hc ? 'high' : 'normal'); });
+  setContrast(hc);
+  var scale = parseFloat(load('textScale')) || 1;
+  function setScale(v) { scale = Math.min(1.6, Math.max(0.85, Math.round(v * 100) / 100)); doc.style.setProperty('--scale', scale); }
+  setScale(scale);
+  document.querySelectorAll('[data-size]').forEach(function (b) {
+    b.addEventListener('click', function () { setScale(scale + 0.1 * b.dataset.size); save('textScale', scale); });
+  });
+
+  /* ── reveal on scroll (story pages): only when motion is on ── */
+  var rv = document.querySelectorAll('.rv');
+  if (rv.length && 'IntersectionObserver' in window) {
+    var showAll = function () { rv.forEach(function (el) { el.classList.add('in'); }); };
+    if (motion) {
+      doc.classList.add('reveal');
+      var ro = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      rv.forEach(function (el) { ro.observe(el); });
+    } else showAll();
+    listeners.push(function (on) { if (!on) showAll(); });
+  }
 
   /* ── ink in water ── */
   var canvas = document.querySelector('canvas.ink-bg');

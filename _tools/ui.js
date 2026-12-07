@@ -1,0 +1,36 @@
+// Shared bits of markup and CSS for every page: the display-options group and the reveal-on-scroll styles.
+'use strict';
+
+// Display options (WCAG 2.2.2 pause, 1.4.4 resize text, contrast). fx.js wires them up and remembers them.
+function a11yGroup(lang) {
+  const he = lang === 'he';
+  const t = he
+    ? { group: 'אפשרויות תצוגה', motion: 'תנועה', on: 'פועלת', off: 'כבויה', contrast: 'ניגודיות', cOn: 'גבוהה', cOff: 'רגילה', smaller: 'הקטנת טקסט', bigger: 'הגדלת טקסט', a11y: 'הצהרת נגישות' }
+    : { group: 'Display options', motion: 'Motion', on: 'on', off: 'off', contrast: 'Contrast', cOn: 'high', cOff: 'normal', smaller: 'Smaller text', bigger: 'Larger text', a11y: 'Accessibility' };
+  return `<div class="a11y" role="group" aria-label="${t.group}">` +
+    `<button class="motion" type="button" aria-pressed="true" data-on="${t.on}" data-off="${t.off}">${t.motion}: <span class="state">${t.on}</span></button>` +
+    `<button class="contrast" type="button" aria-pressed="false" data-on="${t.cOn}" data-off="${t.cOff}">${t.contrast}: <span class="state">${t.cOff}</span></button>` +
+    `<span class="size"><button type="button" data-size="-1" aria-label="${t.smaller}">${he ? 'א−' : 'A−'}</button><button type="button" data-size="1" aria-label="${t.bigger}">${he ? 'א+' : 'A+'}</button></span>` +
+    `<a href="/accessibility.html"${he ? '' : ' lang="he" hreflang="he"'}>${he ? t.a11y : 'נגישות · Accessibility'}</a></div>`;
+}
+
+const UI_CSS = `
+:root{--red-text:#F05F42}
+html{font-size:calc(100% * var(--scale,1))}
+footer{flex-wrap:wrap;row-gap:14px}
+.a11y{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.a11y button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer;padding:6px 0;min-height:44px}
+.a11y .size{display:inline-flex;gap:4px}
+.a11y .size button{min-width:44px;border:1px solid var(--rule);border-radius:2px;padding:0 8px}
+.a11y button:hover,.a11y a:hover{color:var(--ink)}
+.a11y a{border-bottom:1px solid var(--rule);padding:6px 0}
+.a11y button:focus-visible,.a11y a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+::selection{background:#9E2F1B;color:#F2EDE1}
+html.hc{--muted:#CFC9BC;--rule:rgba(242,237,225,.5)}
+html.hc canvas.ink-bg,html.hc .lens{display:none!important}
+html.hc a:not(.row):not(.next):not(.skip){text-decoration:underline;text-underline-offset:.2em}
+/* reveal on scroll: only hidden once fx.js has said it will reveal them */
+html.reveal .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+html.reveal .rv.in{opacity:1;transform:none}`;
+
+module.exports = { a11yGroup, UI_CSS };

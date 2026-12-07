@@ -15,7 +15,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ShortStory","name":"התכתבות ללא נמען","headline":"התכתבות ללא נמען","description":"אני מבקש להסב את תשומת לבכם לדוור מבוגר, שמבצע מדי בוקר את חלוקת העיתונים, בכניסה לתחנת האוטובוס המרכזית…","inLanguage":"he","url":"https://oriburstein.com/stories/hitkatvut.html","author":{"@type":"Person","name":"Ori Burstein","alternateName":"אורי בורשטיין","url":"https://oriburstein.com/"},"datePublished":"2026-01-01"}</script>
 <style>
 :root{--paper:#121212;--ink:#F2EDE1;--muted:#9A9488;--red:#E2472C;--rule:rgba(242,237,225,.14);
-  --L:min(8.4vw,14vh);--M:clamp(1.125rem,1rem + .38vw,1.3125rem);--S:.9375rem;--pad:clamp(16px,3.6vw,64px);--ease:cubic-bezier(.2,.8,.2,1);--scale:1}
+  --L:min(8.4vw,14vh);--M:clamp(1.125rem,1rem + .38vw,1.3125rem);--S:.9375rem;--pad:clamp(16px,3.6vw,64px);--ease:cubic-bezier(.2,.8,.2,1);--spring:linear(0,.009,.035 2.1%,.141 4.4%,.281 6.7%,.723 12.9%,.938 16.7%,1.017 19.4%,1.077 22.4%,1.121 26%,1.149 30.3%,1.159 34.6%,1.154 38%,1.129 42.4%,1.051 52.5%,1.017 58.2%,.991 65.6%,.977 74.4%,.975 79.8%,.98 87.5%,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--paper);color-scheme:dark;-webkit-text-size-adjust:100%}
 body{font-family:'IBM Plex Sans Hebrew','IBM Plex Sans',system-ui,sans-serif;color:var(--ink);font-size:var(--S);line-height:1.5;
@@ -30,7 +30,7 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:500;view-transition-name:top}
 .top .back{display:inline-flex;gap:8px;align-items:center}
 .top .back .arr{width:16px;height:16px;transform:scaleX(-1) rotate(-45deg)}
-.top a:hover{color:var(--red)}
+.top a:hover{color:var(--red-text)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .arr path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ink{fill:var(--red)}
@@ -41,7 +41,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 @supports (animation-timeline:scroll()){.progress{animation:grow linear both;animation-timeline:scroll(root)}}
 @keyframes grow{to{transform:scaleX(1)}}
 .head{margin-top:clamp(48px,11vh,130px)}
-h1{font-size:var(--L);font-weight:700;line-height:1.02;letter-spacing:0;position:relative;width:fit-content;max-width:100%;text-wrap:balance;view-transition-name:story-title}
+h1{font-size:var(--L);font-weight:700;line-height:1.02;letter-spacing:0;position:relative;width:fit-content;max-width:100%;text-wrap:balance;}
 h1 .ul{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.1em;height:.16em;overflow:visible;transform:scaleX(-1)}
 .meta{color:var(--muted);margin-top:clamp(16px,2.4vh,26px);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .meta .sep{opacity:.5}
@@ -49,9 +49,9 @@ h1 .ul{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.1em;height:.
 .tools{display:flex;gap:6px;align-items:center;margin-inline-start:auto}
 .tools button{font:inherit;color:var(--muted);background:none;border:1px solid var(--rule);min-width:44px;height:44px;padding:0 10px;cursor:pointer;border-radius:2px}
 .tools button:hover{color:var(--ink);border-color:var(--ink)}
-.text{font-size:calc(var(--M) * var(--scale));line-height:1.9;margin-top:clamp(40px,7vh,80px);text-wrap:pretty;hanging-punctuation:first last}
+.text{font-size:var(--M);line-height:1.9;margin-top:clamp(40px,7vh,80px);text-wrap:pretty;hanging-punctuation:first last}
 .text p{margin-bottom:1.15em}
-.text h2{font-size:var(--S);font-weight:700;color:var(--red);margin:2.4em 0 1em}
+.text h2{font-size:var(--S);font-weight:700;color:var(--red-text);margin:2.4em 0 1em}
 .sig{color:var(--muted)}
 .end{margin-top:clamp(56px,10vh,120px);border-top:1px solid var(--ink)}
 .end .glabel{color:var(--muted);padding:10px 0 4px}
@@ -62,7 +62,7 @@ h1 .ul{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.1em;height:.
 .next .ul{position:absolute;inset-inline-start:-3%;width:106%;bottom:-.3em;height:.34em;overflow:visible;transform:scaleX(-1)}
 .next .ul .draw{stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--ease)}
 .next:hover .ul .draw,.next:focus-visible .ul .draw{stroke-dashoffset:0}
-.next:hover .arr{color:var(--red)}
+.next:hover .arr{color:var(--red-text)}
 footer{display:flex;justify-content:space-between;gap:16px;color:var(--muted);padding-top:40px;margin-top:auto}
 .motion{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer}
 @media (max-width:900px){h1{font-size:13vw}.head{margin-top:9vh}}
@@ -77,12 +77,29 @@ footer{display:flex;justify-content:space-between;gap:16px;color:var(--muted);pa
 html.still *{animation:none!important;transition:none!important}
 @media (prefers-contrast:more){:root{--muted:#CFC9BC}canvas.ink-bg{display:none}}
 @media print{canvas,.progress,.tools,.skip,.motion,.end{display:none!important}html,body{background:#fff;color:#000}.text{font-size:12pt}}
+:root{--red-text:#F05F42}
+html{font-size:calc(100% * var(--scale,1))}
+footer{flex-wrap:wrap;row-gap:14px}
+.a11y{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.a11y button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer;padding:6px 0;min-height:44px}
+.a11y .size{display:inline-flex;gap:4px}
+.a11y .size button{min-width:44px;border:1px solid var(--rule);border-radius:2px;padding:0 8px}
+.a11y button:hover,.a11y a:hover{color:var(--ink)}
+.a11y a{border-bottom:1px solid var(--rule);padding:6px 0}
+.a11y button:focus-visible,.a11y a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+::selection{background:#9E2F1B;color:#F2EDE1}
+html.hc{--muted:#CFC9BC;--rule:rgba(242,237,225,.5)}
+html.hc canvas.ink-bg,html.hc .lens{display:none!important}
+html.hc a:not(.row):not(.next):not(.skip){text-decoration:underline;text-underline-offset:.2em}
+/* reveal on scroll: only hidden once fx.js has said it will reveal them */
+html.reveal .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+html.reveal .rv.in{opacity:1;transform:none}
 main{width:100%;max-width:1180px;margin-inline:auto}
 .text{max-width:none}
 /* two voices: him at the start edge, her offset toward the end edge, they meet at the end */
 .voices p{max-width:30em;position:relative}
 .voices .her{margin-inline-start:auto}
-.voices .who{position:absolute;top:.15em;font-size:var(--S);color:var(--red);font-weight:500;white-space:nowrap}
+.voices .who{position:absolute;top:.15em;font-size:var(--S);color:var(--red-text);font-weight:500;white-space:nowrap}
 .voices .him .who{inset-inline-start:calc(-1 * clamp(48px,6vw,90px))}
 .voices .her .who{inset-inline-end:calc(-1 * clamp(48px,6vw,90px))}
 .voices .both{margin-inline:auto;max-width:34em;text-align:center}
@@ -97,12 +114,12 @@ main{width:100%;max-width:1180px;margin-inline:auto}
 .letter .subj{font-weight:700;margin:.4em 0 1.1em}
 .letter .to{color:var(--muted);margin-bottom:.1em}
 .letter .sigs{margin-top:1.2em;text-align:end;color:var(--muted)}
-.stamp{position:absolute;inset-inline-end:0;top:-18px;transform:rotate(-8deg);border:2px solid var(--red);color:var(--red);font-size:var(--S);font-weight:700;padding:2px 10px;border-radius:3px;opacity:.85;filter:url(#rough)}
+.stamp{position:absolute;inset-inline-end:0;top:-18px;transform:rotate(-8deg);border:2px solid var(--red);color:var(--red-text);font-size:var(--S);font-weight:700;padding:2px 10px;border-radius:3px;opacity:.85;filter:url(#rough)}
 .letter:nth-child(2) .stamp{transform:rotate(5deg)}
 /* two parts: second voice shifts across the page */
 .parts .part{max-width:32em}
 .parts .part+.part{margin-inline-start:auto;margin-top:2em}
-.parts .num{display:block;font-size:var(--L);font-weight:700;line-height:1;color:var(--red);opacity:.9;margin-bottom:.15em}
+.parts .num{display:block;font-size:var(--L);font-weight:700;line-height:1;color:var(--red-text);opacity:.9;margin-bottom:.15em}
 .parts h2{margin-top:0}
 @media (max-width:900px){.letter:nth-child(n){margin-inline-start:0}.parts .part+.part{margin-inline-start:0}}
 /* storyboard: a shot list */
@@ -114,32 +131,45 @@ main{width:100%;max-width:1180px;margin-inline:auto}
 .shot figure{position:relative}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;background:#1b1a18}
 .shot figure::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(242,237,225,.12);pointer-events:none}
-.shot .num{display:block;font-size:var(--L);font-weight:700;line-height:.9;color:var(--red)}
+.shot .num{display:block;font-size:var(--L);font-weight:700;line-height:.9;color:var(--red-text)}
 .shot .angle{display:block;font-size:var(--S);color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin:.9em 0 .3em}
-.shot h2{font-size:calc(var(--M) * var(--scale) * 1.15);color:var(--ink);margin:0 0 .5em}
+.shot h2{font-size:calc(var(--M) * 1.15);color:var(--ink);margin:0 0 .5em}
 .shot p{margin:0}
-@media (max-width:900px){.shot{grid-template-columns:1fr}.shot:nth-child(even) figure{order:0}}</style></head><body>
+@media (max-width:900px){.shot{grid-template-columns:1fr}.shot:nth-child(even) figure{order:0}}
+/* each story moves the way it is built */
+html.reveal .voices .him.rv{transform:translateX(32px)}
+html.reveal .voices .her.rv{transform:translateX(-32px)}
+html.reveal .voices .rv.in{transform:none}
+html.reveal .meet.rv{opacity:1;transform:none;clip-path:inset(0 0 0 100%);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+html.reveal .meet.rv.in{clip-path:inset(0)}
+html.reveal .letter.rv{transform:translateY(36px) rotate(-1.4deg);transform-origin:right top}
+html.reveal .letter.rv.in{transform:none}
+html.reveal .letter.rv .stamp{opacity:0;transform:scale(1.9) rotate(-24deg);transition:transform .55s var(--spring) .55s,opacity .15s linear .55s}
+html.reveal .letter.rv.in .stamp{opacity:.85;transform:rotate(-8deg)}
+html.reveal .letter.rv.in:nth-child(2) .stamp{transform:rotate(5deg)}
+html.reveal .shot.rv{opacity:1;transform:none}
+html.reveal .shot.rv figure{clip-path:inset(0 0 0 100%);transition:clip-path 1.25s cubic-bezier(.7,0,.2,1)}
+html.reveal .shot.rv.in figure{clip-path:inset(0)}
+html.reveal .shot.rv>div{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) .35s,transform .9s var(--ease) .35s}
+html.reveal .shot.rv.in>div{opacity:1;transform:none}</style></head><body>
 <a class="skip" href="#text">דילוג לטקסט</a>
 <canvas class="ink-bg" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></svg>
 <div class="progress" aria-hidden="true"><svg viewBox="0 0 300 60" preserveAspectRatio="none"><path class="ink" d="M6.0 25.5L14.0 23.7L22.0 21.5L30.0 22.9L38.0 22.3L46.0 22.5L54.0 21.8L62.0 23.1L70.0 22.3L78.0 21.5L86.0 23.1L94.0 21.1L102.0 21.9L110.0 22.8L118.0 22.2L126.0 22.1L134.0 22.8L142.0 21.5L150.0 22.5L158.0 21.5L166.0 21.7L174.0 21.6L182.0 21.9L190.0 22.1L198.0 23.3L206.0 21.5L214.0 22.9L222.0 21.7L230.0 22.2L238.0 22.4L246.0 23.0L254.0 22.7L262.0 22.6L270.0 21.2L278.0 22.7L286.0 24.5L294.0 26.9L294.0 31.8L286.0 33.9L278.0 36.0L270.0 37.6L262.0 37.1L254.0 38.7L246.0 38.7L238.0 40.1L230.0 41.1L222.0 40.8L214.0 41.1L206.0 41.5L198.0 42.7L190.0 43.2L182.0 42.9L174.0 44.3L166.0 44.2L158.0 44.1L150.0 45.2L142.0 44.5L134.0 44.1L126.0 44.4L118.0 45.3L110.0 43.3L102.0 43.3L94.0 43.2L86.0 42.6L78.0 43.1L70.0 43.3L62.0 41.2L54.0 41.8L46.0 40.6L38.0 40.6L30.0 38.8L22.0 38.8L14.0 36.7L6.0 33.7Z"/></svg></div>
 <header class="top"><a href="/">אורי בורשטיין</a><a class="back" href="/stories/">כל הסיפורים <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg></a></header>
 <main>
-<section class="head"><h1>התכתבות ללא נמען<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="tu" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M6.0 31.2L30.0 32.5L54.0 33.2L78.0 33.5L102.0 34.3L126.0 33.2L150.0 33.9L174.0 32.1L198.0 30.9L222.0 30.7L246.0 28.3L270.0 27.5L294.0 25.8"/></mask><path class="ink" mask="url(#tu)" d="M6.0 27.3L14.0 25.3L22.0 24.1L30.0 24.0L38.0 23.9L46.0 24.5L54.0 24.1L62.0 24.2L70.0 23.0L78.0 23.4L86.0 23.8L94.0 24.2L102.0 24.0L110.0 22.7L118.0 23.3L126.0 22.4L134.0 23.0L142.0 22.6L150.0 22.3L158.0 22.3L166.0 23.1L174.0 21.3L182.0 21.7L190.0 21.1L198.0 20.4L206.0 22.2L214.0 21.8L222.0 21.9L230.0 20.4L238.0 20.9L246.0 19.8L254.0 20.1L262.0 19.3L270.0 19.9L278.0 20.8L286.0 22.0L294.0 23.0L294.0 28.6L286.0 30.4L278.0 31.8L270.0 35.2L262.0 35.4L254.0 37.6L246.0 36.8L238.0 36.9L230.0 38.4L222.0 39.6L214.0 40.5L206.0 41.0L198.0 41.5L190.0 41.7L182.0 41.4L174.0 42.9L166.0 43.3L158.0 45.2L150.0 45.5L142.0 43.2L134.0 45.4L126.0 44.0L118.0 43.9L110.0 44.7L102.0 44.6L94.0 44.4L86.0 44.4L78.0 43.7L70.0 43.0L62.0 42.3L54.0 42.2L46.0 42.0L38.0 40.5L30.0 40.9L22.0 40.2L14.0 38.1L6.0 35.0Z"/></svg></h1>
+<section class="head"><h1 style="view-transition-name:s-hitkatvut">התכתבות ללא נמען<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="tu" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M6.0 31.2L30.0 32.5L54.0 33.2L78.0 33.5L102.0 34.3L126.0 33.2L150.0 33.9L174.0 32.1L198.0 30.9L222.0 30.7L246.0 28.3L270.0 27.5L294.0 25.8"/></mask><path class="ink" mask="url(#tu)" d="M6.0 27.3L14.0 25.3L22.0 24.1L30.0 24.0L38.0 23.9L46.0 24.5L54.0 24.1L62.0 24.2L70.0 23.0L78.0 23.4L86.0 23.8L94.0 24.2L102.0 24.0L110.0 22.7L118.0 23.3L126.0 22.4L134.0 23.0L142.0 22.6L150.0 22.3L158.0 22.3L166.0 23.1L174.0 21.3L182.0 21.7L190.0 21.1L198.0 20.4L206.0 22.2L214.0 21.8L222.0 21.9L230.0 20.4L238.0 20.9L246.0 19.8L254.0 20.1L262.0 19.3L270.0 19.9L278.0 20.8L286.0 22.0L294.0 23.0L294.0 28.6L286.0 30.4L278.0 31.8L270.0 35.2L262.0 35.4L254.0 37.6L246.0 36.8L238.0 36.9L230.0 38.4L222.0 39.6L214.0 40.5L206.0 41.0L198.0 41.5L190.0 41.7L182.0 41.4L174.0 42.9L166.0 43.3L158.0 45.2L150.0 45.5L142.0 43.2L134.0 45.4L126.0 44.0L118.0 43.9L110.0 44.7L102.0 44.6L94.0 44.4L86.0 44.4L78.0 43.7L70.0 43.0L62.0 42.3L54.0 42.2L46.0 42.0L38.0 40.5L30.0 40.9L22.0 40.2L14.0 38.1L6.0 35.0Z"/></svg></h1>
   <div class="meta"><span>סיפור קצר<span class="sep" aria-hidden="true">·</span>מכתב<span class="sep" aria-hidden="true">·</span>ינואר 2026<span class="sep" aria-hidden="true">·</span>6 דק׳</span><span class="tools" role="group" aria-label="גודל טקסט"><button type="button" data-size="-1" aria-label="הקטנת טקסט">א−</button><button type="button" data-size="1" aria-label="הגדלת טקסט">א+</button></span></div>
   </section>
 <article class="text" id="text">
-<div class="letters"><article class="letter"><span class="stamp" aria-hidden="true">נתקבל</span><p class="date">4 בספטמבר 2025</p><p class="subj">הנדון: דוור בסמוך לכניסת התחנה המרכזית מהווה מטרד תברואתי</p><p class="to">לכבוד,</p><p class="to">עיריית ירושלים - אגף התברואה והבריאות העירונית</p><p>אני מבקש להסב את תשומת לבכם לדוור מבוגר, שמבצע מדי בוקר את חלוקת העיתונים, בכניסה לתחנת האוטובוס המרכזית. האיש, ששמו לדעתי מר שלמה ברגר, נראה כבר תקופה ארוכה כשהוא סובל מנזלת קשה ומתמשכת, עד כי טיפות רבות נוטפות ממנו בכל רגע. בין אם מחמת הקור הירושלמי ובין אם מחלת חורף מתקרבת שאין הוא מצליח לעצור, העיתונים, שמהווים מזון רוחני לכל תושב ואזרח בעיר, נהפכים למרבה הצער למוקד ממשי לחשש מפני הדבקה וזאת בתקופה שבה אנו מצפים להשאיר את ימי הקורונה מאחור. מעבר לכך שהמחזה עצמו אינו נעים לעין ולעיתים מלווה ברעשים לא נעימים, אין זה מתקבל על הדעת שנאלץ לקבל את ידיעות היום כשהן מוכתמות במימיה הבלתי פוסקת של נזלתו. כמי שגר בעיר למעלה מעשרים שנה ושעובר בתחנה מדי יום בדרכי לעבודה, מצאתי לנכון להביא את העניין בפני העירייה ולבקש כי תיבחן דרכי פעולה נאותות.</p><div class="sigs"><p>בברכה,</p><p>א’ שטרוקנר</p></div></article>
-<article class="letter"><span class="stamp" aria-hidden="true">נתקבל · דחוף</span><p class="date">24 בנובמבר 2025</p><p class="subj">הנדון: דוור בתחנה המרכזית - סכנה ממשית לבריאות הציבור!!</p><p>בהמשך למכתבי, אשר טרם נענה, נאלץ אני לפנות שוב. כשהפעם תחושתי קשה בהרבה. מצב הנזלת של הדוור, מר שלמה ברגר החמיר. הנזלת הכבדה והסמיכה הניגרת מפניו יוצרת שכבה עכורה ודביקה על עורו. מראהו מזעזע ומעורר דחייה, וקשה להבין כיצד אדם במצב הזנחה כזה הורשה לעמוד במקום ציבורי ולבוא במגע עם העוברים והשבים. בעודי עומד בתחנה בשבוע שעבר, הבחנתי בו מחלק עיתון לנערה צעירה, ובאותו רגע ממש טיפה נפלה מאפו אל גב העיתון. הנערה, שלא הבחינה בכך, נטלה את העיתון והוסיפה בהליכתה הנמרצת. לא אוכל להדגיש די הצורך עד כמה מעשה זה חמור. אין מדובר באדם העובד בחנות צדדית או במשרד סגור, אלא במי שמגיע במגע פיזי עם ציבור רחב פי כמה וכמה מאדם מן השורה.</p><p>בתחתית המכתב מצורפת תמונתו של מר ברגר, כפי שצולמה ביום שני האחרון, בדיוק בין הרגע שבו הנערה מיהרה לעבר התחנה לבין הרגע שלאחריו, שבו ניגב בתנועה חפוזה ושגורה היטב את זרם הנזלת שזלג על פניו. לצערי לא הספקתי לתעד את אחד מרגעים אלו, ואין באפשרותי לצרף סרטון, אך אני יכול להעיד על עצמי כי אני תושב אגון וישר, ואין סיבה להניח כי אמציא דבר. במידה ולא יינתן מענה בנושא, אאלץ לפעול בעצמי כדי להביא לסיומו. עדיין אינני יודע מהו הצעד המדויק שאנקוט, אך ייתכן שאפנה לאיסוף חתימות וארגון מחאה מסודרת, או למהלך אחר שיביא לכך שמר ברגר לא יוכל להמשיך ולשהות במקום במצבו הנוכחי. אני מבקש מכם, בכל לשון, לפעול. הפעם ללא דיחוי ויפה שעה אחת קודם.</p><div class="sigs"><p>בכבוד רב אך בתחושת החמרה,</p><p>א’ שטרונקר</p></div></article>
-<article class="letter"><span class="stamp" aria-hidden="true">טופל</span><p class="date">9 בינואר 2026</p><p class="subj">הנדון: תודה על הטיפול בעניין הדוור בתחנה המרכזית</p><p>הריני מבקש להודות על כך שטיפלתם, בדרככם, במקרה של הדוור מר שלמה ברגר, אשר שירת את אזרחי העיר בעקביות. מאז פנייתי האחרונה אליכם, ניכר כי לא עוד חולקו העיתונים על ידיו באזור התחנה המרכזית, והמעבר בכניסה נעשה נקי ושקט בהרבה. איני יודע בדיוק מה היה טיב הטיפול, אך ברור כי העניין “הוסדר”, שכן מזה כחודש אינני רואה את מר ברגר במקומו הקבוע. חבילת העיתונים מושארת כעת על עמדת החלוקה שליד התחנה. אך העובדה שלא שב לקחת את מעילו, התלוי על גדר הכניסה ממתכת, מעוררת בי מחשבה כי אולי הטיפול היה חד יותר מכפי שהתכוונתי. איני מבקש חלילה לבקר, רק לציין שהכוונה היתה לטפל במפגע. לא באדם. בכל אופן, חשוב כי יהיה דוור נוכח במקום שיבצע את חלוקת העיתונים כסדרה, שכן בהיעדרו ישנם אנשים הנוטלים יותר מעיתון אחד והדבר גורם לאי סדר. אעריך את טיפולכם בנושא.</p><div class="sigs"><p>בכבוד,</p><p>א’ שטרונקר</p></div></article></div>
+<div class="letters"><article class="letter rv"><span class="stamp" aria-hidden="true">נתקבל</span><p class="date">4 בספטמבר 2025</p><p class="subj">הנדון: דוור בסמוך לכניסת התחנה המרכזית מהווה מטרד תברואתי</p><p class="to">לכבוד,</p><p class="to">עיריית ירושלים - אגף התברואה והבריאות העירונית</p><p>אני מבקש להסב את תשומת לבכם לדוור מבוגר, שמבצע מדי בוקר את חלוקת העיתונים, בכניסה לתחנת האוטובוס המרכזית. האיש, ששמו לדעתי מר שלמה ברגר, נראה כבר תקופה ארוכה כשהוא סובל מנזלת קשה ומתמשכת, עד כי טיפות רבות נוטפות ממנו בכל רגע. בין אם מחמת הקור הירושלמי ובין אם מחלת חורף מתקרבת שאין הוא מצליח לעצור, העיתונים, שמהווים מזון רוחני לכל תושב ואזרח בעיר, נהפכים למרבה הצער למוקד ממשי לחשש מפני הדבקה וזאת בתקופה שבה אנו מצפים להשאיר את ימי הקורונה מאחור. מעבר לכך שהמחזה עצמו אינו נעים לעין ולעיתים מלווה ברעשים לא נעימים, אין זה מתקבל על הדעת שנאלץ לקבל את ידיעות היום כשהן מוכתמות במימיה הבלתי פוסקת של נזלתו. כמי שגר בעיר למעלה מעשרים שנה ושעובר בתחנה מדי יום בדרכי לעבודה, מצאתי לנכון להביא את העניין בפני העירייה ולבקש כי תיבחן דרכי פעולה נאותות.</p><div class="sigs"><p>בברכה,</p><p>א’ שטרוקנר</p></div></article>
+<article class="letter rv"><span class="stamp" aria-hidden="true">נתקבל · דחוף</span><p class="date">24 בנובמבר 2025</p><p class="subj">הנדון: דוור בתחנה המרכזית - סכנה ממשית לבריאות הציבור!!</p><p>בהמשך למכתבי, אשר טרם נענה, נאלץ אני לפנות שוב. כשהפעם תחושתי קשה בהרבה. מצב הנזלת של הדוור, מר שלמה ברגר החמיר. הנזלת הכבדה והסמיכה הניגרת מפניו יוצרת שכבה עכורה ודביקה על עורו. מראהו מזעזע ומעורר דחייה, וקשה להבין כיצד אדם במצב הזנחה כזה הורשה לעמוד במקום ציבורי ולבוא במגע עם העוברים והשבים. בעודי עומד בתחנה בשבוע שעבר, הבחנתי בו מחלק עיתון לנערה צעירה, ובאותו רגע ממש טיפה נפלה מאפו אל גב העיתון. הנערה, שלא הבחינה בכך, נטלה את העיתון והוסיפה בהליכתה הנמרצת. לא אוכל להדגיש די הצורך עד כמה מעשה זה חמור. אין מדובר באדם העובד בחנות צדדית או במשרד סגור, אלא במי שמגיע במגע פיזי עם ציבור רחב פי כמה וכמה מאדם מן השורה.</p><p>בתחתית המכתב מצורפת תמונתו של מר ברגר, כפי שצולמה ביום שני האחרון, בדיוק בין הרגע שבו הנערה מיהרה לעבר התחנה לבין הרגע שלאחריו, שבו ניגב בתנועה חפוזה ושגורה היטב את זרם הנזלת שזלג על פניו. לצערי לא הספקתי לתעד את אחד מרגעים אלו, ואין באפשרותי לצרף סרטון, אך אני יכול להעיד על עצמי כי אני תושב אגון וישר, ואין סיבה להניח כי אמציא דבר. במידה ולא יינתן מענה בנושא, אאלץ לפעול בעצמי כדי להביא לסיומו. עדיין אינני יודע מהו הצעד המדויק שאנקוט, אך ייתכן שאפנה לאיסוף חתימות וארגון מחאה מסודרת, או למהלך אחר שיביא לכך שמר ברגר לא יוכל להמשיך ולשהות במקום במצבו הנוכחי. אני מבקש מכם, בכל לשון, לפעול. הפעם ללא דיחוי ויפה שעה אחת קודם.</p><div class="sigs"><p>בכבוד רב אך בתחושת החמרה,</p><p>א’ שטרונקר</p></div></article>
+<article class="letter rv"><span class="stamp" aria-hidden="true">טופל</span><p class="date">9 בינואר 2026</p><p class="subj">הנדון: תודה על הטיפול בעניין הדוור בתחנה המרכזית</p><p>הריני מבקש להודות על כך שטיפלתם, בדרככם, במקרה של הדוור מר שלמה ברגר, אשר שירת את אזרחי העיר בעקביות. מאז פנייתי האחרונה אליכם, ניכר כי לא עוד חולקו העיתונים על ידיו באזור התחנה המרכזית, והמעבר בכניסה נעשה נקי ושקט בהרבה. איני יודע בדיוק מה היה טיב הטיפול, אך ברור כי העניין “הוסדר”, שכן מזה כחודש אינני רואה את מר ברגר במקומו הקבוע. חבילת העיתונים מושארת כעת על עמדת החלוקה שליד התחנה. אך העובדה שלא שב לקחת את מעילו, התלוי על גדר הכניסה ממתכת, מעוררת בי מחשבה כי אולי הטיפול היה חד יותר מכפי שהתכוונתי. איני מבקש חלילה לבקר, רק לציין שהכוונה היתה לטפל במפגע. לא באדם. בכל אופן, חשוב כי יהיה דוור נוכח במקום שיבצע את חלוקת העיתונים כסדרה, שכן בהיעדרו ישנם אנשים הנוטלים יותר מעיתון אחד והדבר גורם לאי סדר. אעריך את טיפולכם בנושא.</p><div class="sigs"><p>בכבוד,</p><p>א’ שטרונקר</p></div></article></div>
 </article>
 <nav class="end" aria-label="המשך קריאה"><div class="glabel">הסיפור הבא</div>
-<a class="next" href="stoptolook.html"><span class="t">לעצור להסתכל<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="nu" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M6.0 28.2L30.0 30.1L54.0 30.6L78.0 31.4L102.0 32.8L126.0 33.6L150.0 33.3L174.0 32.5L198.0 33.3L222.0 31.4L246.0 31.7L270.0 30.7L294.0 29.9"/></mask><path class="ink" mask="url(#nu)" d="M6.0 24.4L14.0 23.9L22.0 21.3L30.0 22.3L38.0 21.2L46.0 22.6L54.0 20.8L62.0 21.4L70.0 21.8L78.0 21.7L86.0 21.3L94.0 22.2L102.0 22.5L110.0 23.5L118.0 22.0L126.0 22.1L134.0 21.5L142.0 23.2L150.0 21.7L158.0 22.2L166.0 22.7L174.0 22.1L182.0 23.6L190.0 22.7L198.0 22.9L206.0 22.2L214.0 21.9L222.0 21.6L230.0 22.4L238.0 22.6L246.0 23.8L254.0 22.1L262.0 23.5L270.0 23.3L278.0 23.8L286.0 25.2L294.0 27.0L294.0 32.8L286.0 34.6L278.0 34.8L270.0 38.1L262.0 38.8L254.0 38.6L246.0 39.6L238.0 39.4L230.0 40.9L222.0 41.3L214.0 42.5L206.0 41.9L198.0 43.6L190.0 42.4L182.0 43.4L174.0 43.0L166.0 43.3L158.0 45.3L150.0 44.9L142.0 44.8L134.0 44.1L126.0 45.1L118.0 44.6L110.0 43.8L102.0 43.1L94.0 43.7L86.0 43.0L78.0 41.1L70.0 40.2L62.0 40.7L54.0 40.4L46.0 39.6L38.0 37.8L30.0 38.0L22.0 38.3L14.0 35.2L6.0 32.0Z"/></svg></span><span class="d">סטוריבורד · 5 שוטים</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg></a></nav>
+<a class="next" href="stoptolook.html"><span class="t" style="view-transition-name:s-stoptolook">לעצור להסתכל<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="nu" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M6.0 28.2L30.0 30.1L54.0 30.6L78.0 31.4L102.0 32.8L126.0 33.6L150.0 33.3L174.0 32.5L198.0 33.3L222.0 31.4L246.0 31.7L270.0 30.7L294.0 29.9"/></mask><path class="ink" mask="url(#nu)" d="M6.0 24.4L14.0 23.9L22.0 21.3L30.0 22.3L38.0 21.2L46.0 22.6L54.0 20.8L62.0 21.4L70.0 21.8L78.0 21.7L86.0 21.3L94.0 22.2L102.0 22.5L110.0 23.5L118.0 22.0L126.0 22.1L134.0 21.5L142.0 23.2L150.0 21.7L158.0 22.2L166.0 22.7L174.0 22.1L182.0 23.6L190.0 22.7L198.0 22.9L206.0 22.2L214.0 21.9L222.0 21.6L230.0 22.4L238.0 22.6L246.0 23.8L254.0 22.1L262.0 23.5L270.0 23.3L278.0 23.8L286.0 25.2L294.0 27.0L294.0 32.8L286.0 34.6L278.0 34.8L270.0 38.1L262.0 38.8L254.0 38.6L246.0 39.6L238.0 39.4L230.0 40.9L222.0 41.3L214.0 42.5L206.0 41.9L198.0 43.6L190.0 42.4L182.0 43.4L174.0 43.0L166.0 43.3L158.0 45.3L150.0 44.9L142.0 44.8L134.0 44.1L126.0 45.1L118.0 44.6L110.0 43.8L102.0 43.1L94.0 43.7L86.0 43.0L78.0 41.1L70.0 40.2L62.0 40.7L54.0 40.4L46.0 39.6L38.0 37.8L30.0 38.0L22.0 38.3L14.0 35.2L6.0 32.0Z"/></svg></span><span class="d">סטוריבורד · 5 שוטים</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg></a></nav>
 </main>
-<footer><a href="/stories/">כל הסיפורים</a><button class="motion" type="button" aria-pressed="true" lang="en">Motion: <span class="state">on</span></button><span>© 2026</span></footer>
-<script>(function(){var k='textScale',s=1;try{s=parseFloat(localStorage.getItem(k))||1}catch(e){}
-function set(v){s=Math.min(1.5,Math.max(.85,Math.round(v*100)/100));document.documentElement.style.setProperty('--scale',s);try{localStorage.setItem(k,s)}catch(e){}}
-set(s);document.querySelectorAll('[data-size]').forEach(function(b){b.addEventListener('click',function(){set(s+.1*b.dataset.size)})});})();</script>
+<footer><a href="/stories/">כל הסיפורים</a><div class="a11y" role="group" aria-label="אפשרויות תצוגה"><button class="motion" type="button" aria-pressed="true" data-on="פועלת" data-off="כבויה">תנועה: <span class="state">פועלת</span></button><button class="contrast" type="button" aria-pressed="false" data-on="גבוהה" data-off="רגילה">ניגודיות: <span class="state">רגילה</span></button><span class="size"><button type="button" data-size="-1" aria-label="הקטנת טקסט">א−</button><button type="button" data-size="1" aria-label="הגדלת טקסט">א+</button></span><a href="/accessibility.html">הצהרת נגישות</a></div><span>© 2026</span></footer>
 <script>/* Page effects, inlined into every page by _tools/build.js.
    - "ink in water": a slow WebGL field behind the text (decorative, paused when hidden / motion off)
    - liquid-glass lens that follows the pointer and refracts the type (home only, data-lens)
@@ -162,13 +192,45 @@ set(s);document.querySelectorAll('[data-size]').forEach(function(b){b.addEventLi
     doc.classList.toggle('still', !on);
     if (save) { try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch (e) {} }
     var b = document.querySelector('.motion');
-    if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('.state').textContent = on ? 'on' : 'off'; }
+    if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('.state').textContent = on ? (b.dataset.on || 'on') : (b.dataset.off || 'off'); }
     listeners.forEach(function (fn) { fn(on); });
   }
   var btn = document.querySelector('.motion');
   if (btn) btn.addEventListener('click', function () { setMotion(!motion, true); });
   if (!stored && reduce.addEventListener) reduce.addEventListener('change', function (e) { setMotion(!e.matches, false); });
   setMotion(motion, false);
+
+  /* ── contrast and text size, remembered ── */
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var hc = load('contrast') === 'high';
+  var cBtn = document.querySelector('.contrast');
+  function setContrast(on) {
+    hc = on; doc.classList.toggle('hc', on);
+    if (cBtn) { cBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); cBtn.querySelector('.state').textContent = on ? cBtn.dataset.on : cBtn.dataset.off; }
+  }
+  if (cBtn) cBtn.addEventListener('click', function () { setContrast(!hc); save('contrast', hc ? 'high' : 'normal'); });
+  setContrast(hc);
+  var scale = parseFloat(load('textScale')) || 1;
+  function setScale(v) { scale = Math.min(1.6, Math.max(0.85, Math.round(v * 100) / 100)); doc.style.setProperty('--scale', scale); }
+  setScale(scale);
+  document.querySelectorAll('[data-size]').forEach(function (b) {
+    b.addEventListener('click', function () { setScale(scale + 0.1 * b.dataset.size); save('textScale', scale); });
+  });
+
+  /* ── reveal on scroll (story pages): only when motion is on ── */
+  var rv = document.querySelectorAll('.rv');
+  if (rv.length && 'IntersectionObserver' in window) {
+    var showAll = function () { rv.forEach(function (el) { el.classList.add('in'); }); };
+    if (motion) {
+      doc.classList.add('reveal');
+      var ro = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      rv.forEach(function (el) { ro.observe(el); });
+    } else showAll();
+    listeners.push(function (on) { if (!on) showAll(); });
+  }
 
   /* ── ink in water ── */
   var canvas = document.querySelector('canvas.ink-bg');

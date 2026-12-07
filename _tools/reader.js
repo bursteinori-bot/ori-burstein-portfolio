@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const brush = require('./brush.js');
+const { a11yGroup, UI_CSS } = require('./ui.js');
 const FX = fs.readFileSync(path.join(__dirname, 'fx.js'), 'utf8');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -15,7 +16,7 @@ const ARROW = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="
 
 const CSS = `
 :root{--paper:#121212;--ink:#F2EDE1;--muted:#9A9488;--red:#E2472C;--rule:rgba(242,237,225,.14);
-  --L:min(8.4vw,14vh);--M:clamp(1.125rem,1rem + .38vw,1.3125rem);--S:.9375rem;--pad:clamp(16px,3.6vw,64px);--ease:cubic-bezier(.2,.8,.2,1);--scale:1}
+  --L:min(8.4vw,14vh);--M:clamp(1.125rem,1rem + .38vw,1.3125rem);--S:.9375rem;--pad:clamp(16px,3.6vw,64px);--ease:cubic-bezier(.2,.8,.2,1);--spring:linear(0,.009,.035 2.1%,.141 4.4%,.281 6.7%,.723 12.9%,.938 16.7%,1.017 19.4%,1.077 22.4%,1.121 26%,1.149 30.3%,1.159 34.6%,1.154 38%,1.129 42.4%,1.051 52.5%,1.017 58.2%,.991 65.6%,.977 74.4%,.975 79.8%,.98 87.5%,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--paper);color-scheme:dark;-webkit-text-size-adjust:100%}
 body{font-family:'IBM Plex Sans Hebrew','IBM Plex Sans',system-ui,sans-serif;color:var(--ink);font-size:var(--S);line-height:1.5;
@@ -30,7 +31,7 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:500;view-transition-name:top}
 .top .back{display:inline-flex;gap:8px;align-items:center}
 .top .back .arr{width:16px;height:16px;transform:scaleX(-1) rotate(-45deg)}
-.top a:hover{color:var(--red)}
+.top a:hover{color:var(--red-text)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .arr path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ink{fill:var(--red)}
@@ -41,7 +42,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 @supports (animation-timeline:scroll()){.progress{animation:grow linear both;animation-timeline:scroll(root)}}
 @keyframes grow{to{transform:scaleX(1)}}
 .head{margin-top:clamp(48px,11vh,130px)}
-h1{font-size:var(--L);font-weight:700;line-height:1.02;letter-spacing:0;position:relative;width:fit-content;max-width:100%;text-wrap:balance;view-transition-name:story-title}
+h1{font-size:var(--L);font-weight:700;line-height:1.02;letter-spacing:0;position:relative;width:fit-content;max-width:100%;text-wrap:balance;}
 h1 .ul{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.1em;height:.16em;overflow:visible;transform:scaleX(-1)}
 .meta{color:var(--muted);margin-top:clamp(16px,2.4vh,26px);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .meta .sep{opacity:.5}
@@ -49,9 +50,9 @@ h1 .ul{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.1em;height:.
 .tools{display:flex;gap:6px;align-items:center;margin-inline-start:auto}
 .tools button{font:inherit;color:var(--muted);background:none;border:1px solid var(--rule);min-width:44px;height:44px;padding:0 10px;cursor:pointer;border-radius:2px}
 .tools button:hover{color:var(--ink);border-color:var(--ink)}
-.text{font-size:calc(var(--M) * var(--scale));line-height:1.9;margin-top:clamp(40px,7vh,80px);text-wrap:pretty;hanging-punctuation:first last}
+.text{font-size:var(--M);line-height:1.9;margin-top:clamp(40px,7vh,80px);text-wrap:pretty;hanging-punctuation:first last}
 .text p{margin-bottom:1.15em}
-.text h2{font-size:var(--S);font-weight:700;color:var(--red);margin:2.4em 0 1em}
+.text h2{font-size:var(--S);font-weight:700;color:var(--red-text);margin:2.4em 0 1em}
 .sig{color:var(--muted)}
 .end{margin-top:clamp(56px,10vh,120px);border-top:1px solid var(--ink)}
 .end .glabel{color:var(--muted);padding:10px 0 4px}
@@ -62,7 +63,7 @@ h1 .ul{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.1em;height:.
 .next .ul{position:absolute;inset-inline-start:-3%;width:106%;bottom:-.3em;height:.34em;overflow:visible;transform:scaleX(-1)}
 .next .ul .draw{stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--ease)}
 .next:hover .ul .draw,.next:focus-visible .ul .draw{stroke-dashoffset:0}
-.next:hover .arr{color:var(--red)}
+.next:hover .arr{color:var(--red-text)}
 footer{display:flex;justify-content:space-between;gap:16px;color:var(--muted);padding-top:40px;margin-top:auto}
 .motion{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer}
 @media (max-width:900px){h1{font-size:13vw}.head{margin-top:9vh}}
@@ -85,7 +86,7 @@ main{width:100%;max-width:1180px;margin-inline:auto}
 /* two voices: him at the start edge, her offset toward the end edge, they meet at the end */
 .voices p{max-width:30em;position:relative}
 .voices .her{margin-inline-start:auto}
-.voices .who{position:absolute;top:.15em;font-size:var(--S);color:var(--red);font-weight:500;white-space:nowrap}
+.voices .who{position:absolute;top:.15em;font-size:var(--S);color:var(--red-text);font-weight:500;white-space:nowrap}
 .voices .him .who{inset-inline-start:calc(-1 * clamp(48px,6vw,90px))}
 .voices .her .who{inset-inline-end:calc(-1 * clamp(48px,6vw,90px))}
 .voices .both{margin-inline:auto;max-width:34em;text-align:center}
@@ -100,12 +101,12 @@ main{width:100%;max-width:1180px;margin-inline:auto}
 .letter .subj{font-weight:700;margin:.4em 0 1.1em}
 .letter .to{color:var(--muted);margin-bottom:.1em}
 .letter .sigs{margin-top:1.2em;text-align:end;color:var(--muted)}
-.stamp{position:absolute;inset-inline-end:0;top:-18px;transform:rotate(-8deg);border:2px solid var(--red);color:var(--red);font-size:var(--S);font-weight:700;padding:2px 10px;border-radius:3px;opacity:.85;filter:url(#rough)}
+.stamp{position:absolute;inset-inline-end:0;top:-18px;transform:rotate(-8deg);border:2px solid var(--red);color:var(--red-text);font-size:var(--S);font-weight:700;padding:2px 10px;border-radius:3px;opacity:.85;filter:url(#rough)}
 .letter:nth-child(2) .stamp{transform:rotate(5deg)}
 /* two parts: second voice shifts across the page */
 .parts .part{max-width:32em}
 .parts .part+.part{margin-inline-start:auto;margin-top:2em}
-.parts .num{display:block;font-size:var(--L);font-weight:700;line-height:1;color:var(--red);opacity:.9;margin-bottom:.15em}
+.parts .num{display:block;font-size:var(--L);font-weight:700;line-height:1;color:var(--red-text);opacity:.9;margin-bottom:.15em}
 .parts h2{margin-top:0}
 @media (max-width:900px){.letter:nth-child(n){margin-inline-start:0}.parts .part+.part{margin-inline-start:0}}
 /* storyboard: a shot list */
@@ -117,30 +118,46 @@ main{width:100%;max-width:1180px;margin-inline:auto}
 .shot figure{position:relative}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;background:#1b1a18}
 .shot figure::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(242,237,225,.12);pointer-events:none}
-.shot .num{display:block;font-size:var(--L);font-weight:700;line-height:.9;color:var(--red)}
+.shot .num{display:block;font-size:var(--L);font-weight:700;line-height:.9;color:var(--red-text)}
 .shot .angle{display:block;font-size:var(--S);color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin:.9em 0 .3em}
-.shot h2{font-size:calc(var(--M) * var(--scale) * 1.15);color:var(--ink);margin:0 0 .5em}
+.shot h2{font-size:calc(var(--M) * 1.15);color:var(--ink);margin:0 0 .5em}
 .shot p{margin:0}
-@media (max-width:900px){.shot{grid-template-columns:1fr}.shot:nth-child(even) figure{order:0}}`;
+@media (max-width:900px){.shot{grid-template-columns:1fr}.shot:nth-child(even) figure{order:0}}
+/* each story moves the way it is built */
+html.reveal .voices .him.rv{transform:translateX(32px)}
+html.reveal .voices .her.rv{transform:translateX(-32px)}
+html.reveal .voices .rv.in{transform:none}
+html.reveal .meet.rv{opacity:1;transform:none;clip-path:inset(0 0 0 100%);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+html.reveal .meet.rv.in{clip-path:inset(0)}
+html.reveal .letter.rv{transform:translateY(36px) rotate(-1.4deg);transform-origin:right top}
+html.reveal .letter.rv.in{transform:none}
+html.reveal .letter.rv .stamp{opacity:0;transform:scale(1.9) rotate(-24deg);transition:transform .55s var(--spring) .55s,opacity .15s linear .55s}
+html.reveal .letter.rv.in .stamp{opacity:.85;transform:rotate(-8deg)}
+html.reveal .letter.rv.in:nth-child(2) .stamp{transform:rotate(5deg)}
+html.reveal .shot.rv{opacity:1;transform:none}
+html.reveal .shot.rv figure{clip-path:inset(0 0 0 100%);transition:clip-path 1.25s cubic-bezier(.7,0,.2,1)}
+html.reveal .shot.rv.in figure{clip-path:inset(0)}
+html.reveal .shot.rv>div{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) .35s,transform .9s var(--ease) .35s}
+html.reveal .shot.rv.in>div{opacity:1;transform:none}`;
 
 function head(d, seed) {
   const meta = [d.cat, d.genre, d.date, d.read].filter(Boolean).map(esc).join('<span class="sep" aria-hidden="true">·</span>');
-  return `<section class="head"><h1>${esc(d.title)}${mark(seed, 'ul', 'tu')}</h1>
+  return `<section class="head"><h1 style="view-transition-name:s-${d.id}">${esc(d.title)}${mark(seed, 'ul', 'tu')}</h1>
   <div class="meta"><span>${meta}</span><span class="tools" role="group" aria-label="גודל טקסט"><button type="button" data-size="-1" aria-label="הקטנת טקסט">א−</button><button type="button" data-size="1" aria-label="הגדלת טקסט">א+</button></span></div>
   ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}</section>`;
 }
 function plain(body) {
   return body.map((p) => p.startsWith('#') ? `<h2>${esc(p.slice(1))}</h2>`
     : p.startsWith('~') ? `<p class="sig">${esc(p.slice(1))}</p>`
-    : p.startsWith('§') ? `<h2>${esc(p.slice(1))}</h2>` : `<p>${esc(p)}</p>`).join('\n');
+    : p.startsWith('§') ? `<h2>${esc(p.slice(1))}</h2>` : `<p class="rv">${esc(p)}</p>`).join('\n');
 }
 function shaped(d) {
   if (d.id === 'hashmaim') {
     const out = [];
     d.body.forEach((p, i) => {
-      if (i === 10) out.push(`<svg class="meet" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="ink" d="${brush(41).d}"/></svg>`);
-      if (i < 10) out.push(`<p class="${i % 2 ? 'her' : 'him'}"><span class="who" aria-hidden="true">${i % 2 ? 'היא' : 'הוא'}</span>${esc(p)}</p>`);
-      else out.push(`<p class="both">${esc(p)}</p>`);
+      if (i === 10) out.push(`<svg class="meet rv" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="ink" d="${brush(41).d}"/></svg>`);
+      if (i < 10) out.push(`<p class="rv ${i % 2 ? 'her' : 'him'}"><span class="who" aria-hidden="true">${i % 2 ? 'היא' : 'הוא'}</span>${esc(p)}</p>`);
+      else out.push(`<p class="rv both">${esc(p)}</p>`);
     });
     return `<div class="voices">${out.join('\n')}</div>`;
   }
@@ -151,7 +168,7 @@ function shaped(d) {
     return `<div class="letters">${letters.map((l, i) => {
       const [date, subj] = l.head.split('|').map((s) => s.trim());
       const to = l.lines[0] === 'לכבוד,' ? l.lines.splice(0, 2) : [];
-      return `<article class="letter"><span class="stamp" aria-hidden="true">${stamps[i] || 'נתקבל'}</span><p class="date">${esc(date)}</p><p class="subj">${esc(subj || '')}</p>` +
+      return `<article class="letter rv"><span class="stamp" aria-hidden="true">${stamps[i] || 'נתקבל'}</span><p class="date">${esc(date)}</p><p class="subj">${esc(subj || '')}</p>` +
         to.map((t) => `<p class="to">${esc(t)}</p>`).join('') + l.lines.map((t) => `<p>${esc(t)}</p>`).join('') +
         `<div class="sigs">${l.sig.map((s) => `<p>${esc(s)}</p>`).join('')}</div></article>`;
     }).join('\n')}</div>`;
@@ -159,17 +176,13 @@ function shaped(d) {
   if (d.id === 'olamot') {
     const parts = []; let cur = null;
     d.body.forEach((p) => { if (p.startsWith('#')) { cur = { h: p.slice(1), ps: [] }; parts.push(cur); } else cur.ps.push(p); });
-    return `<div class="parts">${parts.map((pt, i) => `<section class="part"><span class="num" aria-hidden="true">${['א׳', 'ב׳'][i]}</span><h2>${esc(pt.h)}</h2>${pt.ps.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`).join('')}</div>`;
+    return `<div class="parts">${parts.map((pt, i) => `<section class="part rv"><span class="num" aria-hidden="true">${['א׳', 'ב׳'][i]}</span><h2>${esc(pt.h)}</h2>${pt.ps.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`).join('')}</div>`;
   }
   if (d.shots) {
-    return `<p class="lead">${esc(d.teaser)}</p>${d.credit ? `<p class="credit">${esc(d.credit)}</p>` : ''}<div class="shots">${d.shots.map((sh, i) => `<section class="shot"><figure><img src="${d.id}/shot${i + 1}.jpg" width="1400" height="933" alt="שוט ${i + 1}, ${esc(sh.title)}: ${esc(sh.text)}" ${i ? 'loading="lazy" ' : ''}decoding="async"></figure><div><span class="num" aria-hidden="true">${i + 1}</span><span class="angle" lang="en" dir="ltr">${esc(sh.angle)}</span><h2>${esc(sh.title)}</h2><p>${esc(sh.text)}</p></div></section>`).join('\n')}</div>`;
+    return `<p class="lead">${esc(d.teaser)}</p>${d.credit ? `<p class="credit">${esc(d.credit)}</p>` : ''}<div class="shots">${d.shots.map((sh, i) => `<section class="shot rv"><figure><img src="${d.id}/shot${i + 1}.jpg" width="1400" height="933" alt="שוט ${i + 1}, ${esc(sh.title)}: ${esc(sh.text)}" ${i ? 'loading="lazy" ' : ''}decoding="async"></figure><div><span class="num" aria-hidden="true">${i + 1}</span><span class="angle" lang="en" dir="ltr">${esc(sh.angle)}</span><h2>${esc(sh.title)}</h2><p>${esc(sh.text)}</p></div></section>`).join('\n')}</div>`;
   }
   return plain(d.body || []);
 }
-
-const SIZE_JS = `(function(){var k='textScale',s=1;try{s=parseFloat(localStorage.getItem(k))||1}catch(e){}
-function set(v){s=Math.min(1.5,Math.max(.85,Math.round(v*100)/100));document.documentElement.style.setProperty('--scale',s);try{localStorage.setItem(k,s)}catch(e){}}
-set(s);document.querySelectorAll('[data-size]').forEach(function(b){b.addEventListener('click',function(){set(s+.1*b.dataset.size)})});})();`;
 
 function storyPage(d, i, all, { SITE, OG_IMAGE, ICONS, FONTS }) {
   const next = all[(i + 1) % all.length];
@@ -190,7 +203,7 @@ function storyPage(d, i, all, { SITE, OG_IMAGE, ICONS, FONTS }) {
 ${ICONS}
 ${FONTS}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>${CSS}${CSS_SHAPES}</style></head><body>
+<style>${CSS}${UI_CSS}${CSS_SHAPES}</style></head><body>
 <a class="skip" href="#text">דילוג לטקסט</a>
 <canvas class="ink-bg" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></svg>
@@ -202,10 +215,9 @@ ${head(d, 7 + i)}
 ${shaped(d)}
 </article>
 <nav class="end" aria-label="המשך קריאה"><div class="glabel">הסיפור הבא</div>
-<a class="next" href="${next.id}.html"><span class="t">${esc(next.title)}${mark(59 + i, 'ul', 'nu')}</span><span class="d">${esc([next.genre, next.read].filter(Boolean).join(' · '))}</span>${ARROW}</a></nav>
+<a class="next" href="${next.id}.html"><span class="t" style="view-transition-name:s-${next.id}">${esc(next.title)}${mark(59 + i, 'ul', 'nu')}</span><span class="d">${esc([next.genre, next.read].filter(Boolean).join(' · '))}</span>${ARROW}</a></nav>
 </main>
-<footer><a href="/stories/">כל הסיפורים</a><button class="motion" type="button" aria-pressed="true" lang="en">Motion: <span class="state">on</span></button><span>© ${new Date().getFullYear()}</span></footer>
-<script>${SIZE_JS}</script>
+<footer><a href="/stories/">כל הסיפורים</a>${a11yGroup('he')}<span>© ${new Date().getFullYear()}</span></footer>
 <script>${FX}</script>
 </body></html>`;
 }
