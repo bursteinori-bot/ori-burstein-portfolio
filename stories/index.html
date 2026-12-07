@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>סיפורים קצרים — אורי בורשטיין</title>
+<meta name="description" content="סיפורים קצרים בעברית מאת אורי בורשטיין: דרמה, מכתב, סיפור דו־קולי וסטוריבורד.">
+<link rel="canonical" href="https://oriburstein.com/stories/">
+<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="Ori Burstein">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,700;1,500&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
+<meta property="og:site_name" content="Ori Burstein">
+<meta property="og:type" content="website">
+<meta property="og:title" content="סיפורים קצרים — אורי בורשטיין">
+<meta property="og:description" content="סיפורים קצרים בעברית.">
+<meta property="og:url" content="https://oriburstein.com/stories/">
+<meta property="og:image" content="https://oriburstein.com/og-image.png">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--paper:#121212;--ink:#F2EDE1;--muted:#9A9488;--red:#E2472C;--rule:rgba(242,237,225,.14);
+  --M:clamp(1.25rem,.95rem + .9vw,1.875rem);--S:.9375rem;--pad:clamp(16px,3.6vw,64px);--ease:cubic-bezier(.2,.8,.2,1);
+  --spring:cubic-bezier(.2,1.3,.3,1);
+  --spring:linear(0,.009,.035 2.1%,.141 4.4%,.281 6.7%,.723 12.9%,.938 16.7%,1.017 19.4%,1.077 22.4%,1.121 26%,1.149 30.3%,1.159 34.6%,1.154 38%,1.129 42.4%,1.051 52.5%,1.017 58.2%,.991 65.6%,.977 74.4%,.975 79.8%,.98 87.5%,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%;color-scheme:dark}
+body{font-family:'IBM Plex Sans','IBM Plex Sans Hebrew',system-ui,sans-serif;color:var(--ink);background:transparent;font-size:var(--S);line-height:1.5;
+  min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--pad) * .7) var(--pad);max-width:1680px;margin:0 auto;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--red);color:var(--ink)}
+canvas.ink-bg{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:0;display:block;pointer-events:none;opacity:0;transition:opacity 1.8s ease}
+.has-ink canvas.ink-bg{opacity:1}
+body>header,body>main,body>footer{position:relative;z-index:1}
+.skip{position:fixed;inset-inline-start:12px;top:-80px;z-index:20;background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:700}
+.skip:focus{top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:500;view-transition-name:top}
+.top .en{letter-spacing:.14em;text-transform:uppercase}
+.top a:focus-visible,footer a:focus-visible,.motion:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+h1{font-size:var(--L);font-weight:700;letter-spacing:-.04em;line-height:.9}
+[lang=he] h1,h1[lang=he]{letter-spacing:0;line-height:1}
+.w{position:relative;display:block;width:max-content;max-width:100%}
+.clip{display:inline-block;overflow:hidden;padding:.16em .04em .16em;margin:-.16em -.04em -.16em;vertical-align:bottom}
+.t{display:inline-block}
+.sp{white-space:pre}
+.ink{fill:var(--red)}
+.draw{fill:none;stroke:#fff;stroke-width:46;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.hand{fill:none;stroke:var(--red);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.status{color:var(--muted);text-wrap:balance}
+.glabel{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+[lang=he] .glabel{letter-spacing:0}
+.row{position:relative;display:grid;grid-template-columns:2.4rem 1fr 1.6rem;grid-template-rows:auto auto;align-items:center;column-gap:14px;min-height:72px;padding:12px 0;border-bottom:1px solid var(--rule);scroll-margin:30vh}
+.n{grid-row:1 / 3;color:var(--muted);font-variant-numeric:tabular-nums;transition:color .2s}
+.lbl{grid-column:2;position:relative;font-size:var(--M);font-weight:500;letter-spacing:-.01em;line-height:1.2;justify-self:start;transition:transform .45s var(--ease)}
+[lang=he] .lbl,.lbl[lang=he]{letter-spacing:0}
+.desc{grid-column:2;color:var(--muted)}
+.arr{grid-column:3;grid-row:1 / 3;width:22px;height:22px;justify-self:end;transition:transform .45s var(--spring),color .2s}
+[dir=rtl] .arr{transform:scaleX(-1)}
+.arr path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ul{position:absolute;inset-inline-start:-3%;width:106%;bottom:-.3em;height:.34em;overflow:visible;pointer-events:none}
+.ul .draw{stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--ease)}
+.row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.row:focus-visible .ul .draw,.row.active .ul .draw{stroke-dashoffset:0}
+.row.active .arr,.row.active .n{color:var(--red)}
+@media (hover:hover) and (pointer:fine){
+  .row:hover .ul .draw{stroke-dashoffset:0}
+  .row:hover .lbl{transform:translateX(8px)}
+  [dir=rtl] .row:hover .lbl{transform:translateX(-8px)}
+  .row:hover .arr{transform:translate(4px,-4px);color:var(--red)}
+  [dir=rtl] .row:hover .arr{transform:scaleX(-1) translate(4px,-4px)}
+  .row:hover .n{color:var(--red)}
+}
+.mail .lbl{font-weight:700}
+footer{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--muted);padding-top:32px;margin-top:auto}
+footer a{border-bottom:1px solid var(--rule)}
+footer a:hover{color:var(--ink)}
+.motion{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer;padding:0}
+.motion:hover{color:var(--ink)}
+@keyframes rise{from{transform:translateY(110%)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes redraw{from{stroke-dashoffset:1}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:no-preference){
+  .t{animation:rise .9s var(--spring) both;animation-delay:var(--d,0s)}
+  .top{animation:fade .7s var(--ease) both}
+  .glabel,.row{animation:fade .6s var(--ease) backwards;animation-delay:calc(var(--base,1s) + var(--i,0) * 60ms)}
+  @view-transition{navigation:auto}
+}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
+html.still::view-transition-group(*),html.still::view-transition-old(*),html.still::view-transition-new(*){animation:none!important}
+@media (prefers-contrast:more){:root{--muted:#CFC9BC;--rule:rgba(242,237,225,.45)}canvas.ink-bg,.lens{display:none}}
+@media (prefers-reduced-transparency:reduce){.lens{display:none}}
+@media (forced-colors:active){canvas.ink-bg,.lens{display:none}.ink{fill:CanvasText}.hand{stroke:CanvasText}}
+@media print{canvas,.lens,.skip,.motion,.ul{display:none!important}html,body{background:#fff;color:#000}.desc,.status,.glabel{color:#444}}
+:root{--L:min(9.6vw,16vh);--base:.9s}
+.hero{margin-top:clamp(40px,9vh,110px)}
+.hero h1{view-transition-name:stories-title;width:max-content;max-width:100%}
+.hero .status{margin-top:clamp(16px,2.6vh,28px)}
+.mark{position:absolute;inset-inline-start:-3%;width:106%;bottom:-.06em;height:.2em;overflow:visible;pointer-events:none;transform:scaleX(-1)}
+.list{margin-top:clamp(36px,6vh,72px);max-width:980px;scroll-margin-top:24px}
+.row{grid-template-columns:2.4rem 1fr 1.6rem}
+.desc .sep{opacity:.5;margin:0 .35em}
+.teaser{grid-column:2;color:var(--muted);max-width:46em;margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:900px){h1{font-size:17vw}.teaser{-webkit-line-clamp:2}}
+@media (prefers-reduced-motion:no-preference){
+  .mark .draw{animation:draw .6s cubic-bezier(.55,.1,.35,1) both;animation-delay:.7s}
+  .hero .status{animation:fade .7s var(--ease) both;animation-delay:.85s}
+}</style>
+</head>
+<body>
+<a class="skip" href="#links">דילוג לרשימת הסיפורים</a>
+<canvas class="ink-bg" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-30%" width="110%" height="160%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035 0.5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>
+<header class="top"><a href="/">אורי בורשטיין</a><span class="en" lang="en" dir="ltr">Ori Burstein</span></header>
+<main>
+  <section class="hero">
+    <h1><span class="w"><span class="clip"><span class="t" style="--d:.05s">סיפורים</span></span></span><span class="w"><span class="clip"><span class="t" style="--d:.16s">קצרים</span></span><svg class="mark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="mk" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M6.0 28.0L30.0 30.0L54.0 30.8L78.0 32.6L102.0 33.0L126.0 33.7L150.0 33.9L174.0 33.2L198.0 32.4L222.0 31.8L246.0 31.3L270.0 30.5L294.0 29.9"/></mask><path class="ink" mask="url(#mk)" d="M6.0 24.5L14.0 23.0L22.0 20.4L30.0 21.5L38.0 21.4L46.0 22.2L54.0 21.0L62.0 22.6L70.0 22.0L78.0 22.0L86.0 21.4L94.0 22.3L102.0 22.2L110.0 22.1L118.0 22.3L126.0 23.0L134.0 22.1L142.0 22.5L150.0 22.9L158.0 22.2L166.0 22.2L174.0 22.5L182.0 22.8L190.0 23.7L198.0 22.6L206.0 22.1L214.0 23.1L222.0 22.8L230.0 22.6L238.0 22.4L246.0 23.3L254.0 23.4L262.0 23.1L270.0 23.0L278.0 23.8L286.0 26.2L294.0 27.4L294.0 32.5L286.0 34.7L278.0 36.3L270.0 38.0L262.0 39.0L254.0 39.4L246.0 39.3L238.0 39.9L230.0 40.4L222.0 40.8L214.0 41.3L206.0 43.1L198.0 42.3L190.0 43.0L182.0 42.9L174.0 43.9L166.0 43.0L158.0 45.1L150.0 45.0L142.0 43.9L134.0 43.5L126.0 44.4L118.0 43.6L110.0 45.0L102.0 43.8L94.0 44.0L86.0 42.1L78.0 43.2L70.0 41.8L62.0 40.6L54.0 40.5L46.0 39.7L38.0 39.4L30.0 38.6L22.0 37.5L14.0 35.2L6.0 31.6Z"/></svg></span></h1>
+    <p class="status">5 כתבים · <span dir="ltr">2024–2026</span></p>
+  </section>
+  <nav class="list" id="links" aria-label="סיפורים">
+    <a class="row" style="--i:0" href="hakav.html"><span class="n">01</span><span class="lbl">הקו הלבן הפועם<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><mask id="u20" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M6.0 31.1L30.0 31.9L54.0 31.9L78.0 32.5L102.0 33.9L126.0 33.9L150.0 33.5L174.0 33.1L198.0 31.8L222.0 31.5L246.0 29.2L270.0 29.1L294.0 27.8"/></mask><path class="ink" mask="url(#u20)" d="M6.0 27.1L14.0 24.6L22.0 23.0L30.0 23.7L38.0 23.6L46.0 22.5L54.0 22.2L62.0 23.2L70.0 22.9L78.0 22.9L86.0 22.9L94.0 22.9L102.0 22.7L110.0 21.7L118.0 22.8L126.0 22.3L134.0 22.1L142.0 23.8L150.0 21.8L158.0 22.1L166.0 21.8L174.0 21.7L182.0 22.9L190.0 20.9L198.0 21.6L206.0 22.4L214.0 21.5L222.0 21.7L230.0 21.2L238.0 20.5L246.0 21.5L254.0 21.5L262.0 21.4L270.0 22.3L278.0 21.9L286.0 23.3L294.0 25.4L294.0 30.3L286.0 32.0L278.0 34.6L270.0 35.8L262.0 37.6L254.0 37.0L246.0 37.0L238.0 38.5L230.0 39.2L222.0 41.3L214.0 41.6L206.0 41.5L198.0 42.0L190.0 42.7L182.0 43.2L174.0 44.4L166.0 44.5L158.0 43.2L150.0 45.2L142.0 44.3L134.0 44.0L126.0 45.6L118.0 43.9L110.0 44.1L102.0 45.0L94.0 44.3L86.0 42.6L78.0 42.2L70.0 43.4L62.0 42.0L54.0 41.6L46.0 40.5L38.0 40.6L30.0 40.2L22.0 40.4L14.0 37.9L6.0 35.1Z"/></svg></span><span class="desc">סיפור קצר<span class="sep" aria-hidden="true">·</span>דרמה<span class="sep" aria-hidden="true">·</span>ינואר 2026<span class="sep" aria-hidden="true">·</span>4 דק׳</span><span class="teaser">חיפשתי מקום שקט להיפרד, רק המהום המקרר הפר את השלווה…</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg></a>
+    <a class="row" style="--i:1" href="hitkatvut.html"><span class="n">02</span><span class="lbl">התכתבות ללא נמען<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><mask id="u21" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M6.0 29.1L30.0 30.9L54.0 32.4L78.0 32.6L102.0 33.5L126.0 33.0L150.0 33.1L174.0 33.0L198.0 32.8L222.0 31.3L246.0 30.5L270.0 28.8L294.0 28.6"/></mask><path class="ink" mask="url(#u21)" d="M6.0 25.4L14.0 23.9L22.0 22.0L30.0 22.8L38.0 22.4L46.0 22.5L54.0 22.7L62.0 23.0L70.0 22.6L78.0 23.0L86.0 22.5L94.0 22.9L102.0 22.4L110.0 22.8L118.0 22.2L126.0 22.0L134.0 22.1L142.0 22.4L150.0 21.9L158.0 21.3L166.0 21.9L174.0 22.6L182.0 21.5L190.0 22.2L198.0 22.2L206.0 22.5L214.0 22.1L222.0 21.9L230.0 21.9L238.0 20.7L246.0 22.4L254.0 21.8L262.0 21.6L270.0 21.5L278.0 23.5L286.0 23.7L294.0 25.7L294.0 31.5L286.0 32.8L278.0 34.5L270.0 36.1L262.0 37.4L254.0 36.7L246.0 38.6L238.0 39.2L230.0 39.7L222.0 40.7L214.0 40.3L206.0 40.9L198.0 43.5L190.0 43.9L182.0 42.8L174.0 43.3L166.0 45.0L158.0 43.8L150.0 44.3L142.0 43.5L134.0 45.5L126.0 43.9L118.0 44.4L110.0 43.5L102.0 44.5L94.0 43.9L86.0 44.5L78.0 42.2L70.0 43.6L62.0 42.6L54.0 42.0L46.0 40.8L38.0 41.2L30.0 39.0L22.0 38.5L14.0 37.2L6.0 32.9Z"/></svg></span><span class="desc">סיפור קצר<span class="sep" aria-hidden="true">·</span>מכתב<span class="sep" aria-hidden="true">·</span>ינואר 2026<span class="sep" aria-hidden="true">·</span>6 דק׳</span><span class="teaser">אני מבקש להסב את תשומת לבכם לדוור מבוגר, שמבצע מדי בוקר את חלוקת העיתונים, בכניסה לתחנת האוטובוס המרכזית…</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg></a>
+    <a class="row" style="--i:2" href="stoptolook.html"><span class="n">03</span><span class="lbl">לעצור להסתכל<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><mask id="u22" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M6.0 28.0L30.0 30.0L54.0 30.5L78.0 31.5L102.0 33.4L126.0 33.4L150.0 33.5L174.0 32.9L198.0 32.9L222.0 31.7L246.0 31.6L270.0 29.6L294.0 30.1"/></mask><path class="ink" mask="url(#u22)" d="M6.0 24.4L14.0 23.4L22.0 20.7L30.0 22.0L38.0 22.2L46.0 22.0L54.0 20.4L62.0 22.1L70.0 23.0L78.0 21.0L86.0 22.6L94.0 22.4L102.0 22.3L110.0 22.1L118.0 22.8L126.0 23.0L134.0 21.7L142.0 22.8L150.0 23.1L158.0 22.3L166.0 21.5L174.0 21.5L182.0 22.1L190.0 21.4L198.0 23.3L206.0 23.0L214.0 22.6L222.0 22.3L230.0 22.7L238.0 23.1L246.0 23.7L254.0 23.1L262.0 21.9L270.0 22.6L278.0 24.6L286.0 25.3L294.0 27.6L294.0 32.6L286.0 34.9L278.0 35.4L270.0 36.5L262.0 38.0L254.0 39.6L246.0 39.5L238.0 39.6L230.0 39.7L222.0 41.1L214.0 40.8L206.0 42.7L198.0 42.4L190.0 43.2L182.0 43.4L174.0 44.3L166.0 43.8L158.0 43.7L150.0 44.0L142.0 44.0L134.0 43.9L126.0 43.9L118.0 43.4L110.0 44.9L102.0 44.5L94.0 43.7L86.0 43.4L78.0 41.9L70.0 41.7L62.0 40.4L54.0 40.6L46.0 39.4L38.0 39.6L30.0 37.9L22.0 37.1L14.0 34.5L6.0 31.6Z"/></svg></span><span class="desc">פרויקט<span class="sep" aria-hidden="true">·</span>סטוריבורד<span class="sep" aria-hidden="true">·</span>מרץ 2025<span class="sep" aria-hidden="true">·</span>5 שוטים</span><span class="teaser">סיפור בחמישה שוטים על נער שקוע בטלפון — ומה קורה כשהוא סוף סוף מרים את הראש.</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg></a>
+    <a class="row" style="--i:3" href="olamot.html"><span class="n">04</span><span class="lbl">עולמות נחרבים ונבנים ברגע<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><mask id="u23" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M6.0 31.1L30.0 31.7L54.0 33.1L78.0 32.9L102.0 33.5L126.0 33.3L150.0 32.9L174.0 32.8L198.0 31.7L222.0 30.9L246.0 29.5L270.0 28.0L294.0 26.5"/></mask><path class="ink" mask="url(#u23)" d="M6.0 27.5L14.0 24.8L22.0 24.1L30.0 24.0L38.0 23.6L46.0 22.8L54.0 23.9L62.0 23.5L70.0 23.4L78.0 22.5L86.0 23.4L94.0 22.5L102.0 23.3L110.0 23.3L118.0 22.1L126.0 22.4L134.0 22.9L142.0 23.0L150.0 21.7L158.0 21.7L166.0 21.9L174.0 22.2L182.0 22.7L190.0 20.8L198.0 22.2L206.0 20.8L214.0 21.8L222.0 21.3L230.0 22.2L238.0 20.3L246.0 21.1L254.0 20.7L262.0 21.8L270.0 20.2L278.0 21.6L286.0 21.8L294.0 23.9L294.0 29.2L286.0 31.2L278.0 33.6L270.0 35.7L262.0 36.0L254.0 36.2L246.0 37.8L238.0 37.5L230.0 39.0L222.0 40.4L214.0 39.9L206.0 41.2L198.0 41.1L190.0 42.5L182.0 42.4L174.0 43.4L166.0 44.7L158.0 43.6L150.0 44.2L142.0 45.1L134.0 44.3L126.0 44.2L118.0 44.5L110.0 45.1L102.0 43.6L94.0 44.6L86.0 43.1L78.0 43.3L70.0 42.7L62.0 43.0L54.0 42.4L46.0 42.2L38.0 40.8L30.0 39.5L22.0 39.3L14.0 37.1L6.0 34.7Z"/></svg></span><span class="desc">סיפור קצר<span class="sep" aria-hidden="true">·</span>דו-קולי<span class="sep" aria-hidden="true">·</span>ינואר 2025<span class="sep" aria-hidden="true">·</span>7 דק׳</span><span class="teaser">אני לוקח עוד לגימה. הוויסקי שורף, אבל זה בדיוק הגועל בגוף שרציתי להרגיש.</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg></a>
+    <a class="row" style="--i:4" href="hashmaim.html"><span class="n">05</span><span class="lbl">השמיים כרגע כחולים<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><mask id="u24" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M6.0 28.0L30.0 30.0L54.0 30.8L78.0 32.6L102.0 33.0L126.0 33.7L150.0 33.9L174.0 33.2L198.0 32.4L222.0 31.8L246.0 31.3L270.0 30.5L294.0 29.9"/></mask><path class="ink" mask="url(#u24)" d="M6.0 24.5L14.0 23.0L22.0 20.4L30.0 21.5L38.0 21.4L46.0 22.2L54.0 21.0L62.0 22.6L70.0 22.0L78.0 22.0L86.0 21.4L94.0 22.3L102.0 22.2L110.0 22.1L118.0 22.3L126.0 23.0L134.0 22.1L142.0 22.5L150.0 22.9L158.0 22.2L166.0 22.2L174.0 22.5L182.0 22.8L190.0 23.7L198.0 22.6L206.0 22.1L214.0 23.1L222.0 22.8L230.0 22.6L238.0 22.4L246.0 23.3L254.0 23.4L262.0 23.1L270.0 23.0L278.0 23.8L286.0 26.2L294.0 27.4L294.0 32.5L286.0 34.7L278.0 36.3L270.0 38.0L262.0 39.0L254.0 39.4L246.0 39.3L238.0 39.9L230.0 40.4L222.0 40.8L214.0 41.3L206.0 43.1L198.0 42.3L190.0 43.0L182.0 42.9L174.0 43.9L166.0 43.0L158.0 45.1L150.0 45.0L142.0 43.9L134.0 43.5L126.0 44.4L118.0 43.6L110.0 45.0L102.0 43.8L94.0 44.0L86.0 42.1L78.0 43.2L70.0 41.8L62.0 40.6L54.0 40.5L46.0 39.7L38.0 39.4L30.0 38.6L22.0 37.5L14.0 35.2L6.0 31.6Z"/></svg></span><span class="desc">סיפור קצר<span class="sep" aria-hidden="true">·</span>דרמה קאמרית<span class="sep" aria-hidden="true">·</span>אוגוסט 2024<span class="sep" aria-hidden="true">·</span>4 דק׳</span><span class="teaser">נדמה לו שהוא יודע בדיוק מה היא חושבת, ולכן לא טורח לשאול.</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg></a>
+  </nav>
+</main>
+<footer><a href="/">חזרה לעמוד הראשי</a><button class="motion" type="button" aria-pressed="true" lang="en">Motion: <span class="state">on</span></button><span>© 2026</span></footer>
+<script>/* Page effects, inlined into every page by _tools/build.js.
+   - "ink in water": a slow WebGL field behind the text (decorative, paused when hidden / motion off)
+   - liquid-glass lens that follows the pointer and refracts the type (home only, data-lens)
+   - phone: the row crossing the middle of the screen gets its hand-drawn underline
+   - motion switch (WCAG 2.2.2) remembered per visitor; reduced-motion respected
+   Everything here is an enhancement: with JS off the page is complete and static. */
+(function () {
+  'use strict';
+  var doc = document.documentElement;
+  var body = document.body;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var stored = null;
+  try { stored = localStorage.getItem('motion'); } catch (e) {}
+  var motion = stored ? stored === 'on' : !reduce.matches;
+  if (/[?&]still\b/.test(location.search)) { stored = 'off'; motion = false; } // for screenshots
+  var listeners = [];
+  function setMotion(on, save) {
+    motion = on;
+    doc.classList.toggle('still', !on);
+    if (save) { try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch (e) {} }
+    var b = document.querySelector('.motion');
+    if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('.state').textContent = on ? 'on' : 'off'; }
+    listeners.forEach(function (fn) { fn(on); });
+  }
+  var btn = document.querySelector('.motion');
+  if (btn) btn.addEventListener('click', function () { setMotion(!motion, true); });
+  if (!stored && reduce.addEventListener) reduce.addEventListener('change', function (e) { setMotion(!e.matches, false); });
+  setMotion(motion, false);
+
+  /* ── ink in water ── */
+  var canvas = document.querySelector('canvas.ink-bg');
+  var gl = canvas && (canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false, powerPreference: 'low-power' }));
+  var mouse = [0.62, 0.55], mouseT = [0.62, 0.55];
+  if (gl) {
+    var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    var fs = [
+      'precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;',
+      'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}',
+      'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
+      'void main(){vec2 uv=gl_FragCoord.xy/r.y;float s=t*.022;',
+      'vec2 d=uv-m*vec2(r.x/r.y,1.);float pull=exp(-dot(d,d)*7.)*.55;',
+      'vec2 q=vec2(fbm(uv*1.3+s),fbm(uv*1.3-s+5.2));',
+      'vec2 w=vec2(fbm(uv*1.3+2.2*q+vec2(1.7,9.2)+.13*s+pull),fbm(uv*1.3+2.2*q+vec2(8.3,2.8)-.11*s-pull));',
+      'float f=fbm(uv*1.15+2.6*w);',
+      'vec3 c=vec3(.071);',
+      'c=mix(c,vec3(.135,.125,.115),smoothstep(.42,.98,f)*.85);',
+      'c=mix(c,vec3(.886,.278,.173),smoothstep(.62,.95,f*length(w))*.085);',
+      'c+=(h(gl_FragCoord.xy+fract(t*.37))-.5)*.022;',
+      'gl_FragColor=vec4(c,1.);}'
+    ].join('\n');
+    function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl = null; }
+  }
+  if (gl) {
+    gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm');
+    var scale = 0.5, t0 = performance.now() - 40000 * Math.random(), last = 0, raf = 0, tFrozen = 18;
+    function size() {
+      var w = Math.ceil(innerWidth * scale), hgt = Math.ceil(innerHeight * scale);
+      if (canvas.width !== w || canvas.height !== hgt) { canvas.width = w; canvas.height = hgt; gl.viewport(0, 0, w, hgt); }
+      gl.uniform2f(uR, w, hgt);
+    }
+    function draw(t) {
+      mouse[0] += (mouseT[0] - mouse[0]) * 0.04; mouse[1] += (mouseT[1] - mouse[1]) * 0.04;
+      gl.uniform1f(uT, t); gl.uniform2f(uM, mouse[0], mouse[1]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function frame(now) {
+      raf = 0;
+      if (!motion || document.hidden) return;
+      raf = requestAnimationFrame(frame);
+      if (now - last < 33) return; // ~30fps is plenty for ink
+      last = now; draw((now - t0) / 1000);
+    }
+    function start() { size(); if (motion && !raf) raf = requestAnimationFrame(frame); if (!motion) draw(tFrozen); }
+    addEventListener('resize', function () { size(); if (!motion) draw(tFrozen); });
+    document.addEventListener('visibilitychange', start);
+    listeners.push(start);
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); doc.classList.remove('has-ink'); });
+    canvas.addEventListener('webglcontextrestored', function () { location.reload(); });
+    start();
+    doc.classList.add('has-ink');
+  }
+
+  /* ── pointer ── */
+  var px = innerWidth * 0.6, py = innerHeight * 0.45, seen = false;
+  addEventListener('pointermove', function (e) {
+    px = e.clientX; py = e.clientY; seen = true;
+    mouseT[0] = e.clientX / innerWidth; mouseT[1] = 1 - e.clientY / innerHeight;
+    doc.style.setProperty('--px', e.clientX + 'px'); doc.style.setProperty('--py', e.clientY + 'px');
+  }, { passive: true });
+
+  /* ── liquid-glass lens (home) ── */
+  var lens = document.querySelector('.lens');
+  if (lens && !fine.matches) { lens.remove(); lens = null; } // touch screens: no lens (cost, and no refraction on iOS)
+  if (lens) {
+    var S = 240, map = document.createElement('canvas'); map.width = map.height = S;
+    var c2 = map.getContext('2d'), img = c2.createImageData(S, S);
+    for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) {
+      var nx = (x - S / 2) / (S / 2), ny = (y - S / 2) / (S / 2), rr = Math.sqrt(nx * nx + ny * ny), i = (y * S + x) * 4;
+      // convex lens: pull samples toward the centre, strongest near the rim (squircle-ish falloff)
+      var k = rr < 1 ? Math.pow(rr, 2.6) * (1 - Math.pow(rr, 14)) : 0;
+      img.data[i] = 128 + nx * k * 127; img.data[i + 1] = 128 + ny * k * 127; img.data[i + 2] = 128; img.data[i + 3] = 255;
+    }
+    c2.putImageData(img, 0, 0);
+    var fe = document.getElementById('lens-map');
+    function fit() { var W = lens.offsetWidth; if (fe) { fe.setAttribute('width', W); fe.setAttribute('height', W); } }
+    if (fe) { fe.setAttribute('href', map.toDataURL()); fit(); addEventListener('resize', fit); }
+    if (/[?&]bg=ink\b/.test(location.search)) { lens.remove(); lens = null; }
+    // Chromium is the only engine that refracts with an SVG backdrop filter; others get frosted glass.
+  }
+  if (lens) {
+    if (window.chrome && CSS.supports('backdrop-filter', 'url(#a)')) doc.classList.add('refract');
+    var lx = px, ly = py, home = document.querySelector('.scripts .clip'), hover = 1, hoverT = 1, born = performance.now();
+    document.querySelectorAll('a, button').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { hoverT = 0.62; });
+      a.addEventListener('pointerleave', function () { hoverT = 1; });
+    });
+    document.addEventListener('pointerleave', function () { seen = false; });
+    function rest() { var b = home.getBoundingClientRect(); return [b.left + b.width * 0.52, b.top + b.height * 0.46]; }
+    function tick(now) {
+      requestAnimationFrame(tick);
+      var target;
+      if (fine.matches && seen) target = [px, py];
+      else {
+        var b = rest(), tt = (now - born) / 1000;
+        target = motion ? [b[0] + Math.sin(tt * 0.35) * b[0] * 0.28, b[1] + Math.sin(tt * 0.5 + 1) * 18] : b;
+      }
+      var ease = motion ? 0.12 : 1;
+      lx += (target[0] - lx) * ease; ly += (target[1] - ly) * ease; hover += (hoverT - hover) * (motion ? 0.15 : 1);
+      lens.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + hover.toFixed(3) + ')';
+    }
+    requestAnimationFrame(tick);
+    setTimeout(function () { lens.classList.add('on'); }, motion ? 2300 : 0);
+  }
+
+  /* ── phone: the row in the middle of the screen is "active" ── */
+  if (!fine.matches && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('active', e.isIntersecting); });
+    }, { rootMargin: '-46% 0px -46% 0px' });
+    document.querySelectorAll('.row').forEach(function (r) { io.observe(r); });
+  }
+
+  /* ── for whoever opens the console ── */
+  try {
+    console.log('%cI write scripts.%c\nYou are looking at the kind that run on their own.\nSay hi → bursteinori@gmail.com',
+      'font:700 28px "IBM Plex Sans",sans-serif;color:#F2EDE1;background:#121212;padding:8px 14px', 'font:500 13px "IBM Plex Sans",sans-serif;color:#E2472C');
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

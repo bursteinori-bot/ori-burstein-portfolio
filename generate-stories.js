@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // Generates static, crawlable stories/<id>.html pages from the DATA array
-// embedded in index.html. Each page is a full clone of index.html (so the
+// embedded in _app.html (the old reading app). Each page is a full clone of index.html (so the
 // SPA boots and opens the story normally for JS users) with story-specific
 // <head> meta/OG/JSON-LD and a <noscript> readable fallback injected.
-// Re-run this after editing DATA in index.html.
+// Re-run this after editing DATA in _app.html.
 'use strict';
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
-const indexPath = path.join(ROOT, 'index.html');
+const indexPath = path.join(ROOT, '_app.html'); // the old reading app; source for the story pages
 const src = fs.readFileSync(indexPath, 'utf8');
 
 const startMarker = 'const S1 = [';
@@ -58,7 +58,7 @@ function buildNoscript(d) {
   return [
     '<noscript>',
     '<div style="max-width:640px;margin:40px auto;padding:0 20px;font-family:Georgia,serif;line-height:1.8;color:#241D12;background:#FAF3D2">',
-    '<p><a href="/">מושב אחד</a> · <a href="/">כל הכתבים</a></p>',
+    '<p><a href="/">אורי בורשטיין</a> · <a href="/stories/">כל הסיפורים</a></p>',
     '<h1>' + escHtml(d.title) + '</h1>',
     '<p style="color:#666;font-size:14px">' + escHtml(d.cat) + ' · ' + escHtml(d.genre || '') + (d.date ? ' · ' + escHtml(d.date) : '') + (iso ? ' <time datetime="' + iso + '"></time>' : '') + '</p>',
     '<p><em>' + escHtml(d.teaser) + '</em></p>',
@@ -93,11 +93,10 @@ function replaceOrWarn(html, re, replacement, label) {
   return html.replace(re, replacement);
 }
 
-let sitemapEntries = [];
 
 for (const d of DATA) {
   const url = SITE + '/stories/' + d.id + '.html';
-  const title = d.title + ' — מושב אחד';
+  const title = d.title + ' — אורי בורשטיין';
   const desc = d.teaser;
   let html = src;
 
@@ -125,28 +124,7 @@ for (const d of DATA) {
   fs.writeFileSync(outPath, html, 'utf8');
   console.log('wrote', path.relative(ROOT, outPath));
 
-  sitemapEntries.push({ loc: url, lastmod: toIsoDate(d.date) });
 }
 
-// ── sitemap.xml ──
-const sitemapPath = path.join(ROOT, 'sitemap.xml');
-let sitemap = fs.readFileSync(sitemapPath, 'utf8');
-const urlsetClose = '</urlset>';
-if (!sitemap.includes(urlsetClose)) throw new Error('sitemap.xml missing </urlset>');
-const existingLocs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
-let added = 0;
-let newEntries = '';
-for (const e of sitemapEntries) {
-  if (existingLocs.has(e.loc)) continue;
-  newEntries += '  <url>\n    <loc>' + e.loc + '</loc>\n' +
-    (e.lastmod ? '    <lastmod>' + e.lastmod + '</lastmod>\n' : '') +
-    '  </url>\n';
-  added++;
-}
-if (added) {
-  sitemap = sitemap.replace(urlsetClose, newEntries + urlsetClose);
-  fs.writeFileSync(sitemapPath, sitemap, 'utf8');
-  console.log('sitemap.xml: added', added, 'new url(s)');
-} else {
-  console.log('sitemap.xml: all story urls already present');
-}
+// sitemap.xml, the home page, stories/index.html and 404.html are built by _tools/build.js.
+// Run `node generate-stories.js && node _tools/build.js` after editing DATA in _app.html.

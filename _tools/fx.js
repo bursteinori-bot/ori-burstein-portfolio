@@ -1,0 +1,158 @@
+/* Page effects, inlined into every page by _tools/build.js.
+   - "ink in water": a slow WebGL field behind the text (decorative, paused when hidden / motion off)
+   - liquid-glass lens that follows the pointer and refracts the type (home only, data-lens)
+   - phone: the row crossing the middle of the screen gets its hand-drawn underline
+   - motion switch (WCAG 2.2.2) remembered per visitor; reduced-motion respected
+   Everything here is an enhancement: with JS off the page is complete and static. */
+(function () {
+  'use strict';
+  var doc = document.documentElement;
+  var body = document.body;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var stored = null;
+  try { stored = localStorage.getItem('motion'); } catch (e) {}
+  var motion = stored ? stored === 'on' : !reduce.matches;
+  if (/[?&]still\b/.test(location.search)) { stored = 'off'; motion = false; } // for screenshots
+  var listeners = [];
+  function setMotion(on, save) {
+    motion = on;
+    doc.classList.toggle('still', !on);
+    if (save) { try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch (e) {} }
+    var b = document.querySelector('.motion');
+    if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('.state').textContent = on ? 'on' : 'off'; }
+    listeners.forEach(function (fn) { fn(on); });
+  }
+  var btn = document.querySelector('.motion');
+  if (btn) btn.addEventListener('click', function () { setMotion(!motion, true); });
+  if (!stored && reduce.addEventListener) reduce.addEventListener('change', function (e) { setMotion(!e.matches, false); });
+  setMotion(motion, false);
+
+  /* ── ink in water ── */
+  var canvas = document.querySelector('canvas.ink-bg');
+  var gl = canvas && (canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false, powerPreference: 'low-power' }));
+  var mouse = [0.62, 0.55], mouseT = [0.62, 0.55];
+  if (gl) {
+    var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    var fs = [
+      'precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;',
+      'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}',
+      'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
+      'void main(){vec2 uv=gl_FragCoord.xy/r.y;float s=t*.022;',
+      'vec2 d=uv-m*vec2(r.x/r.y,1.);float pull=exp(-dot(d,d)*7.)*.55;',
+      'vec2 q=vec2(fbm(uv*1.3+s),fbm(uv*1.3-s+5.2));',
+      'vec2 w=vec2(fbm(uv*1.3+2.2*q+vec2(1.7,9.2)+.13*s+pull),fbm(uv*1.3+2.2*q+vec2(8.3,2.8)-.11*s-pull));',
+      'float f=fbm(uv*1.15+2.6*w);',
+      'vec3 c=vec3(.071);',
+      'c=mix(c,vec3(.135,.125,.115),smoothstep(.42,.98,f)*.85);',
+      'c=mix(c,vec3(.886,.278,.173),smoothstep(.62,.95,f*length(w))*.085);',
+      'c+=(h(gl_FragCoord.xy+fract(t*.37))-.5)*.022;',
+      'gl_FragColor=vec4(c,1.);}'
+    ].join('\n');
+    function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl = null; }
+  }
+  if (gl) {
+    gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm');
+    var scale = 0.5, t0 = performance.now() - 40000 * Math.random(), last = 0, raf = 0, tFrozen = 18;
+    function size() {
+      var w = Math.ceil(innerWidth * scale), hgt = Math.ceil(innerHeight * scale);
+      if (canvas.width !== w || canvas.height !== hgt) { canvas.width = w; canvas.height = hgt; gl.viewport(0, 0, w, hgt); }
+      gl.uniform2f(uR, w, hgt);
+    }
+    function draw(t) {
+      mouse[0] += (mouseT[0] - mouse[0]) * 0.04; mouse[1] += (mouseT[1] - mouse[1]) * 0.04;
+      gl.uniform1f(uT, t); gl.uniform2f(uM, mouse[0], mouse[1]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function frame(now) {
+      raf = 0;
+      if (!motion || document.hidden) return;
+      raf = requestAnimationFrame(frame);
+      if (now - last < 33) return; // ~30fps is plenty for ink
+      last = now; draw((now - t0) / 1000);
+    }
+    function start() { size(); if (motion && !raf) raf = requestAnimationFrame(frame); if (!motion) draw(tFrozen); }
+    addEventListener('resize', function () { size(); if (!motion) draw(tFrozen); });
+    document.addEventListener('visibilitychange', start);
+    listeners.push(start);
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); doc.classList.remove('has-ink'); });
+    canvas.addEventListener('webglcontextrestored', function () { location.reload(); });
+    start();
+    doc.classList.add('has-ink');
+  }
+
+  /* ── pointer ── */
+  var px = innerWidth * 0.6, py = innerHeight * 0.45, seen = false;
+  addEventListener('pointermove', function (e) {
+    px = e.clientX; py = e.clientY; seen = true;
+    mouseT[0] = e.clientX / innerWidth; mouseT[1] = 1 - e.clientY / innerHeight;
+    doc.style.setProperty('--px', e.clientX + 'px'); doc.style.setProperty('--py', e.clientY + 'px');
+  }, { passive: true });
+
+  /* ── liquid-glass lens (home) ── */
+  var lens = document.querySelector('.lens');
+  if (lens && !fine.matches) { lens.remove(); lens = null; } // touch screens: no lens (cost, and no refraction on iOS)
+  if (lens) {
+    var S = 240, map = document.createElement('canvas'); map.width = map.height = S;
+    var c2 = map.getContext('2d'), img = c2.createImageData(S, S);
+    for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) {
+      var nx = (x - S / 2) / (S / 2), ny = (y - S / 2) / (S / 2), rr = Math.sqrt(nx * nx + ny * ny), i = (y * S + x) * 4;
+      // convex lens: pull samples toward the centre, strongest near the rim (squircle-ish falloff)
+      var k = rr < 1 ? Math.pow(rr, 2.6) * (1 - Math.pow(rr, 14)) : 0;
+      img.data[i] = 128 + nx * k * 127; img.data[i + 1] = 128 + ny * k * 127; img.data[i + 2] = 128; img.data[i + 3] = 255;
+    }
+    c2.putImageData(img, 0, 0);
+    var fe = document.getElementById('lens-map');
+    function fit() { var W = lens.offsetWidth; if (fe) { fe.setAttribute('width', W); fe.setAttribute('height', W); } }
+    if (fe) { fe.setAttribute('href', map.toDataURL()); fit(); addEventListener('resize', fit); }
+    if (/[?&]bg=ink\b/.test(location.search)) { lens.remove(); lens = null; }
+    // Chromium is the only engine that refracts with an SVG backdrop filter; others get frosted glass.
+  }
+  if (lens) {
+    if (window.chrome && CSS.supports('backdrop-filter', 'url(#a)')) doc.classList.add('refract');
+    var lx = px, ly = py, home = document.querySelector('.scripts .clip'), hover = 1, hoverT = 1, born = performance.now();
+    document.querySelectorAll('a, button').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { hoverT = 0.62; });
+      a.addEventListener('pointerleave', function () { hoverT = 1; });
+    });
+    document.addEventListener('pointerleave', function () { seen = false; });
+    function rest() { var b = home.getBoundingClientRect(); return [b.left + b.width * 0.52, b.top + b.height * 0.46]; }
+    function tick(now) {
+      requestAnimationFrame(tick);
+      var target;
+      if (fine.matches && seen) target = [px, py];
+      else {
+        var b = rest(), tt = (now - born) / 1000;
+        target = motion ? [b[0] + Math.sin(tt * 0.35) * b[0] * 0.28, b[1] + Math.sin(tt * 0.5 + 1) * 18] : b;
+      }
+      var ease = motion ? 0.12 : 1;
+      lx += (target[0] - lx) * ease; ly += (target[1] - ly) * ease; hover += (hoverT - hover) * (motion ? 0.15 : 1);
+      lens.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + hover.toFixed(3) + ')';
+    }
+    requestAnimationFrame(tick);
+    setTimeout(function () { lens.classList.add('on'); }, motion ? 2300 : 0);
+  }
+
+  /* ── phone: the row in the middle of the screen is "active" ── */
+  if (!fine.matches && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('active', e.isIntersecting); });
+    }, { rootMargin: '-46% 0px -46% 0px' });
+    document.querySelectorAll('.row').forEach(function (r) { io.observe(r); });
+  }
+
+  /* ── for whoever opens the console ── */
+  try {
+    console.log('%cI write scripts.%c\nYou are looking at the kind that run on their own.\nSay hi → bursteinori@gmail.com',
+      'font:700 28px "IBM Plex Sans",sans-serif;color:#F2EDE1;background:#121212;padding:8px 14px', 'font:500 13px "IBM Plex Sans",sans-serif;color:#E2472C');
+  } catch (e) {}
+})();
