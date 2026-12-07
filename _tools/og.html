@@ -1,6 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,700;1,500&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,700;1,500&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet"><style>
 :root{--paper:#121212;--ink:#F2EDE1;--muted:#9A9488;--red:#E2472C;--rule:rgba(242,237,225,.14);
   --M:clamp(1.25rem,.95rem + .9vw,1.875rem);--S:.9375rem;--pad:clamp(16px,3.6vw,64px);--ease:cubic-bezier(.2,.8,.2,1);
     --spring:linear(0,.009,.035 2.1%,.141 4.4%,.281 6.7%,.723 12.9%,.938 16.7%,1.017 19.4%,1.077 22.4%,1.121 26%,1.149 30.3%,1.159 34.6%,1.154 38%,1.129 42.4%,1.051 52.5%,1.017 58.2%,.991 65.6%,.977 74.4%,.975 79.8%,.98 87.5%,1)}
@@ -63,10 +61,11 @@ footer a:hover{color:var(--ink)}
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes redraw{from{stroke-dashoffset:1}}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0);transform:translateY(12px)}}
 @media (prefers-reduced-motion:no-preference){
   .t{animation:rise .9s var(--spring) both;animation-delay:var(--d,0s)}
   .top{animation:fade .7s var(--ease) both}
-  .glabel,.row{animation:fade .6s var(--ease) backwards;animation-delay:calc(var(--base,1s) + var(--i,0) * 60ms)}
+  .glabel,.row{animation:wipe .7s var(--ease) backwards;animation-delay:calc(var(--base,1s) + var(--i,0) * 60ms)}
   @view-transition{navigation:auto}
 }
 ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}

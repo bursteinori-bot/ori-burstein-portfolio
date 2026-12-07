@@ -67,9 +67,15 @@ function row({ i, n, label, desc, href, ext = true, he = false, cls = '', vt = '
 }
 
 // ── shared look: one family (IBM Plex Sans + Plex Sans Hebrew), three sizes L / M / S ──
-const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,700;1,500&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">`;
+// Fonts are self-hosted (fonts/): Plex Sans as one variable file + italic, Plex Sans Hebrew per weight.
+const FONT_FACES = fs.readFileSync(path.join(__dirname, 'fonts.css'), 'utf8').trim();
+const FONTS = `<link rel="preload" href="/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>${FONT_FACES}</style>`;
+const FONTS_HE = `<link rel="preload" href="/fonts/plex-sans-hebrew-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-sans-hebrew-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+` + FONTS;
+// Only for the local share-image / icon renders (opened from file://)
+const FONTS_GF = `<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,700;1,500&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">`;
 const ICONS = `<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">`;
 const CSS = `
@@ -135,10 +141,11 @@ footer a:hover{color:var(--ink)}
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes redraw{from{stroke-dashoffset:1}}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0);transform:translateY(12px)}}
 @media (prefers-reduced-motion:no-preference){
   .t{animation:rise .9s var(--spring) both;animation-delay:var(--d,0s)}
   .top{animation:fade .7s var(--ease) both}
-  .glabel,.row{animation:fade .6s var(--ease) backwards;animation-delay:calc(var(--base,1s) + var(--i,0) * 60ms)}
+  .glabel,.row{animation:wipe .7s var(--ease) backwards;animation-delay:calc(var(--base,1s) + var(--i,0) * 60ms)}
   @view-transition{navigation:auto}
 }
 ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -161,7 +168,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}${canonical ? `<lin
 <meta name="color-scheme" content="dark">
 <meta name="author" content="Ori Burstein">
 ${ICONS}
-${FONTS}
+${lang === 'he' ? FONTS_HE : FONTS}
 ${head}<style>${CSS}${UI_CSS}${css}</style>
 </head>
 <body>
@@ -342,7 +349,7 @@ fs.writeFileSync(path.join(ROOT, 'stories', 'index.html'), storiesPage);
 
 // ── 2b. story pages ──
 stories.forEach((d, i) => { d.iso = iso(d.date); });
-stories.forEach((d, i) => fs.writeFileSync(path.join(ROOT, 'stories', d.id + '.html'), storyPage(d, i, stories, { SITE, OG_IMAGE, ICONS, FONTS })));
+stories.forEach((d, i) => fs.writeFileSync(path.join(ROOT, 'stories', d.id + '.html'), storyPage(d, i, stories, { SITE, OG_IMAGE, ICONS, FONTS: FONTS_HE })));
 
 // ── 3. 404.html ──
 seq = 40;
@@ -412,7 +419,7 @@ const accPage = page({
     <h2>נתקלת בבעיה?</h2>
     <p>אם משהו באתר לא נגיש לך, אשמח לשמוע ולתקן: <a href="mailto:${EMAIL}?subject=${encodeURIComponent('נגישות באתר')}">${EMAIL}</a>.</p>
     <h2>פרטיות</h2>
-    <p>האתר לא משתמש בעוגיות, לא אוסף מידע אישי ולא מפעיל כלי מעקב או אנליטיקה. ההעדפות שלך (תנועה, ניגודיות וגודל טקסט) נשמרות רק בדפדפן שלך. הגופנים נטענים מ-Google Fonts.</p>
+    <p>האתר לא משתמש בעוגיות, לא אוסף מידע אישי ולא מפעיל כלי מעקב או אנליטיקה. ההעדפות שלך (תנועה, ניגודיות וגודל טקסט) נשמרות רק בדפדפן שלך. כל הקבצים, כולל הגופנים, מוגשים מהאתר עצמו ולא משירותים חיצוניים.</p>
     <p class="updated">עודכן לאחרונה: ${new Date().toLocaleDateString('he-IL', { month: 'long', year: 'numeric' })}</p>
     <div class="en" lang="en" dir="ltr">
       <p><strong>Accessibility statement.</strong> This site aims for WCAG 2.2 level AA: full keyboard use, a skip link, visible focus, checked contrast, a motion switch that respects reduced-motion, high-contrast and text-size options, and text alternatives for images. The ink background and glass lens are decorative. No cookies, no tracking. Problems? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
@@ -433,7 +440,7 @@ ${urls.map(([loc, lm]) => `  <url>\n    <loc>${loc}</loc>\n${lm ? `    <lastmod>
 `);
 
 // ── 5. share image source (render with headless Chrome at 1200x630 → og-image.png) ──
-fs.writeFileSync(path.join(__dirname, 'og.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8">${FONTS}<style>${CSS}
+fs.writeFileSync(path.join(__dirname, 'og.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8">${FONTS_GF}<style>${CSS}
 html,body{width:1200px;height:630px;overflow:hidden;padding:0;margin:0;display:block;max-width:none;background:#121212}
 .frame{position:relative;width:1200px;height:630px;padding:80px 72px}
 h1{font-size:160px}
@@ -449,7 +456,7 @@ h1{font-size:160px}
 </div></body></html>`);
 
 // ── 6. icon source (render to favicon-32.png and apple-touch-icon.png) ──
-fs.writeFileSync(path.join(__dirname, 'icon.html'), `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>
+fs.writeFileSync(path.join(__dirname, 'icon.html'), `<!doctype html><html><head><meta charset="utf-8">${FONTS_GF}<style>
 html,body{margin:0;width:180px;height:180px;overflow:hidden;background:#121212}
 .i{width:180px;height:180px;display:grid;place-items:center;font:700 128px/1 'IBM Plex Sans',sans-serif;color:#F2EDE1;letter-spacing:-.04em;position:relative}
 svg{position:absolute;left:18px;right:18px;top:96px;width:144px;height:30px}

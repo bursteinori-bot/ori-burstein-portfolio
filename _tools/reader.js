@@ -19,7 +19,7 @@ const CSS = `
   --L:min(8.4vw,14vh);--M:clamp(1.125rem,1rem + .38vw,1.3125rem);--S:.9375rem;--pad:clamp(16px,3.6vw,64px);--ease:cubic-bezier(.2,.8,.2,1);--spring:linear(0,.009,.035 2.1%,.141 4.4%,.281 6.7%,.723 12.9%,.938 16.7%,1.017 19.4%,1.077 22.4%,1.121 26%,1.149 30.3%,1.159 34.6%,1.154 38%,1.129 42.4%,1.051 52.5%,1.017 58.2%,.991 65.6%,.977 74.4%,.975 79.8%,.98 87.5%,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--paper);color-scheme:dark;-webkit-text-size-adjust:100%}
-body{font-family:'IBM Plex Sans Hebrew','IBM Plex Sans',system-ui,sans-serif;color:var(--ink);font-size:var(--S);line-height:1.5;
+body{font-family:'IBM Plex Sans','IBM Plex Sans Hebrew',system-ui,sans-serif;color:var(--ink);font-size:var(--S);line-height:1.5;
   min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--pad)*.7) var(--pad);max-width:1680px;margin:0 auto;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--red);color:var(--ink)}
@@ -143,7 +143,7 @@ html.reveal .shot.rv.in>div{opacity:1;transform:none}`;
 function head(d, seed) {
   const meta = [d.cat, d.genre, d.date, d.read].filter(Boolean).map(esc).join('<span class="sep" aria-hidden="true">·</span>');
   return `<section class="head"><h1 style="view-transition-name:s-${d.id}">${esc(d.title)}${mark(seed, 'ul', 'tu')}</h1>
-  <div class="meta"><span>${meta}</span><span class="tools" role="group" aria-label="גודל טקסט"><button type="button" data-size="-1" aria-label="הקטנת טקסט">א−</button><button type="button" data-size="1" aria-label="הגדלת טקסט">א+</button></span></div>
+  <div class="meta"><span>${meta}</span><span class="tools" role="group" aria-label="גודל טקסט"><button type="button" data-size="-1">א−<span class="vh"> הקטנת טקסט</span></button><button type="button" data-size="1">א+<span class="vh"> הגדלת טקסט</span></button></span></div>
   ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}</section>`;
 }
 function plain(body) {

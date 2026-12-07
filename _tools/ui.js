@@ -10,12 +10,13 @@ function a11yGroup(lang) {
   return `<div class="a11y" role="group" aria-label="${t.group}">` +
     `<button class="motion" type="button" aria-pressed="true" data-on="${t.on}" data-off="${t.off}">${t.motion}: <span class="state">${t.on}</span></button>` +
     `<button class="contrast" type="button" aria-pressed="false" data-on="${t.cOn}" data-off="${t.cOff}">${t.contrast}: <span class="state">${t.cOff}</span></button>` +
-    `<span class="size"><button type="button" data-size="-1" aria-label="${t.smaller}">${he ? 'א−' : 'A−'}</button><button type="button" data-size="1" aria-label="${t.bigger}">${he ? 'א+' : 'A+'}</button></span>` +
+    `<span class="size"><button type="button" data-size="-1">${he ? 'א−' : 'A−'}<span class="vh"> ${t.smaller}</span></button><button type="button" data-size="1">${he ? 'א+' : 'A+'}<span class="vh"> ${t.bigger}</span></button></span>` +
     `<a href="/accessibility.html"${he ? '' : ' lang="he" hreflang="he"'}>${he ? t.a11y : 'נגישות · Accessibility'}</a></div>`;
 }
 
 const UI_CSS = `
 :root{--red-text:#F05F42}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html{font-size:calc(100% * var(--scale,1))}
 footer{flex-wrap:wrap;row-gap:14px}
 .a11y{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}

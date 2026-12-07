@@ -11,9 +11,12 @@
 <meta name="author" content="Ori Burstein">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,700;1,500&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'IBM Plex Sans';font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/plex-sans-500-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(/fonts/plex-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/plex-sans-hebrew-400-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/plex-sans-hebrew-500-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/plex-sans-hebrew-700-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}</style>
 <style>
 :root{--paper:#121212;--ink:#F2EDE1;--muted:#9A9488;--red:#E2472C;--rule:rgba(242,237,225,.14);
   --M:clamp(1.25rem,.95rem + .9vw,1.875rem);--S:.9375rem;--pad:clamp(16px,3.6vw,64px);--ease:cubic-bezier(.2,.8,.2,1);
@@ -77,10 +80,11 @@ footer a:hover{color:var(--ink)}
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes redraw{from{stroke-dashoffset:1}}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0);transform:translateY(12px)}}
 @media (prefers-reduced-motion:no-preference){
   .t{animation:rise .9s var(--spring) both;animation-delay:var(--d,0s)}
   .top{animation:fade .7s var(--ease) both}
-  .glabel,.row{animation:fade .6s var(--ease) backwards;animation-delay:calc(var(--base,1s) + var(--i,0) * 60ms)}
+  .glabel,.row{animation:wipe .7s var(--ease) backwards;animation-delay:calc(var(--base,1s) + var(--i,0) * 60ms)}
   @view-transition{navigation:auto}
 }
 ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -91,6 +95,7 @@ html.still::view-transition-group(*),html.still::view-transition-old(*),html.sti
 @media (forced-colors:active){canvas.ink-bg,.lens{display:none}.ink{fill:CanvasText}.hand{stroke:CanvasText}}
 @media print{canvas,.lens,.skip,.motion,.ul{display:none!important}html,body{background:#fff;color:#000}.desc,.status,.glabel{color:#444}}
 :root{--red-text:#F05F42}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html{font-size:calc(100% * var(--scale,1))}
 footer{flex-wrap:wrap;row-gap:14px}
 .a11y{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
@@ -128,7 +133,7 @@ html.reveal .rv.in{opacity:1;transform:none}
     <a class="row " style="--i:1" href="/stories/"><span class="n">02</span><span class="lbl" lang="he" dir="rtl">סיפורים קצרים<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><mask id="u41" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M6.0 28.4L30.0 30.2L54.0 30.5L78.0 31.7L102.0 32.7L126.0 33.5L150.0 34.0L174.0 33.2L198.0 32.7L222.0 32.5L246.0 30.7L270.0 29.6L294.0 29.9"/></mask><path class="ink" mask="url(#u41)" d="M6.0 24.4L14.0 22.2L22.0 20.7L30.0 21.6L38.0 21.0L46.0 21.5L54.0 20.5L62.0 21.7L70.0 21.5L78.0 21.3L86.0 22.6L94.0 22.2L102.0 21.4L110.0 21.9L118.0 23.3L126.0 22.7L134.0 22.5L142.0 22.4L150.0 23.4L158.0 23.7L166.0 23.2L174.0 23.0L182.0 21.5L190.0 23.1L198.0 21.9L206.0 23.6L214.0 22.1L222.0 23.2L230.0 22.3L238.0 22.9L246.0 23.0L254.0 22.1L262.0 22.4L270.0 22.3L278.0 24.1L286.0 25.2L294.0 27.2L294.0 32.6L286.0 33.5L278.0 35.9L270.0 36.8L262.0 37.2L254.0 39.2L246.0 38.5L238.0 38.9L230.0 41.4L222.0 41.7L214.0 42.3L206.0 42.0L198.0 43.5L190.0 43.2L182.0 44.0L174.0 43.5L166.0 43.6L158.0 44.0L150.0 44.6L142.0 44.3L134.0 43.2L126.0 44.2L118.0 44.0L110.0 42.8L102.0 44.0L94.0 43.4L86.0 42.3L78.0 42.0L70.0 41.6L62.0 42.2L54.0 40.4L46.0 41.0L38.0 39.2L30.0 38.9L22.0 37.7L14.0 35.0L6.0 32.4Z"/></svg></span><span class="desc">Short stories, in Hebrew</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg></a>
   </nav>
 </main>
-<footer><span>404</span><div class="a11y" role="group" aria-label="Display options"><button class="motion" type="button" aria-pressed="true" data-on="on" data-off="off">Motion: <span class="state">on</span></button><button class="contrast" type="button" aria-pressed="false" data-on="high" data-off="normal">Contrast: <span class="state">normal</span></button><span class="size"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Larger text">A+</button></span><a href="/accessibility.html" lang="he" hreflang="he">נגישות · Accessibility</a></div><span>oriburstein.com</span></footer>
+<footer><span>404</span><div class="a11y" role="group" aria-label="Display options"><button class="motion" type="button" aria-pressed="true" data-on="on" data-off="off">Motion: <span class="state">on</span></button><button class="contrast" type="button" aria-pressed="false" data-on="high" data-off="normal">Contrast: <span class="state">normal</span></button><span class="size"><button type="button" data-size="-1">A−<span class="vh"> Smaller text</span></button><button type="button" data-size="1">A+<span class="vh"> Larger text</span></button></span><a href="/accessibility.html" lang="he" hreflang="he">נגישות · Accessibility</a></div><span>oriburstein.com</span></footer>
 <script>
 // Old links without ".html" (e.g. /stories/hakav) land here: send them to the real page.
 (function(){var m=location.pathname.match(/^\/stories\/([a-z0-9_-]+)\/?$/i);if(m)location.replace('/stories/'+m[1]+'.html');})();
