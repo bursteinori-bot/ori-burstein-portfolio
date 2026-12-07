@@ -301,15 +301,80 @@ const home = page({
     <nav class="g-build" aria-label="Build"><div class="glabel" style="--i:4">Build</div>
       ${row({ i: 5, n: '04', label: 'LinkedIn', desc: 'The work, in detail', href: 'https://www.linkedin.com/in/oriburstein' })}
       ${row({ i: 6, n: '05', label: 'Berger BI Consulting', desc: 'Where I build it', href: 'https://bergerbiconsulting.com' })}
+      ${row({ i: 7, n: '06', label: 'Selected work', desc: 'Three systems that run on their own', href: 'work.html', ext: false, vt: 'work-title' })}
     </nav>
-    <nav class="g-say" aria-label="Contact"><div class="glabel" style="--i:7">Say hi</div>
-      ${row({ i: 8, n: '06', label: EMAIL, desc: 'Email', href: `mailto:${EMAIL}`, ext: false, cls: 'mail' })}
+    <nav class="g-say" aria-label="Contact"><div class="glabel" style="--i:8">Say hi</div>
+      ${row({ i: 9, n: '07', label: EMAIL, desc: 'Email', href: `mailto:${EMAIL}`, ext: false, cls: 'mail' })}
     </nav>
   </div>
 </main>
 <footer><span>© ${YEAR}</span>${a11yGroup('en')}<span>oriburstein.com</span></footer>`,
 });
 fs.writeFileSync(path.join(ROOT, 'index.html'), home);
+
+// ── 1b. /work.html: "Scripts that run on their own." ──
+// Clients stay unnamed. Facts follow the approved LinkedIn profile; Ori to confirm before publishing.
+const PROJECTS = [
+  { id: 'factory', title: 'A production floor on top of SAP', who: 'Precision manufacturer',
+    problem: 'The company grew from 8 people to 40. Orders lived on paper routing cards and spreadsheets.',
+    built: 'An order and production-control system over SAP Business One: order cards, a readiness gate for material, fixtures, gauges and programs, a 3D drawing viewer, roles and an audit log.',
+    now: 'It syncs from SAP on its own, and the floor runs on it every day.' },
+  { id: 'aviation', title: 'Reports that refresh themselves', who: 'Aviation company',
+    problem: 'Sales and marketing numbers were locked inside Priority reports.',
+    built: 'A web app on the company’s own Azure: orders, a lead funnel, the sales team and the customer journey, with role-based access and two-factor login. Revenue matches their own books to the shekel.',
+    now: 'It refreshes itself every morning, with no VPN, and the code belongs to the client.' },
+  { id: 'bcore', title: 'Our own operating system', who: 'Berger BI Consulting',
+    problem: 'Projects, hours and leads were spread across sheets and WhatsApp.',
+    built: 'B-CORE, from the first commit: tasks, time reporting, leads, PIN-protected client pages, a WhatsApp inbox, and API keys so AI assistants can update work on their own.',
+    now: 'The team has worked in it every day since June 2026.' },
+];
+{
+  seq = 70;
+  const workCss = `
+:root{--L:min(9.4vw,15vh)}
+.hero{margin-top:clamp(40px,9vh,110px)}
+.hero h1 .w:last-child{position:relative}
+.hero .ulh{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.08em;height:.16em;overflow:visible}
+.hero .status{margin-top:clamp(18px,3vh,30px);max-width:36em}
+.projects{margin-top:clamp(48px,8vh,96px);display:grid;gap:0}
+.project{display:grid;grid-template-columns:5.5rem minmax(0,1fr);column-gap:clamp(16px,3vw,48px);padding:clamp(28px,4vh,44px) 0;border-top:1px solid var(--ink)}
+.project .no{font-size:var(--L);font-weight:700;line-height:.85;color:var(--red-text);font-size:clamp(2.6rem,5vw,4.5rem)}
+.project h2{font-size:var(--M);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.project .who{color:var(--muted);margin-top:4px}
+.project .beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,40px);margin-top:clamp(18px,3vh,28px)}
+.project .beat b{display:block;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.project .beat p{font-size:calc(var(--M) * .8);line-height:1.5}
+.project .beat.now p{color:var(--ink)}
+.cta{margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--ink)}
+@media (max-width:900px){.hero h1{font-size:15vw}.project{grid-template-columns:1fr}.project .no{margin-bottom:8px}.project .beats{grid-template-columns:1fr}}`;
+  const markW = brush(97);
+  const body = `${HEADER_EN}
+<main id="links">
+  <section class="hero">
+    <h1 style="view-transition-name:work-title"><span class="w"><span class="clip"><span class="t">Scripts that run</span></span></span><span class="w"><span class="clip"><span class="t" style="--d:.09s">on their own.</span></span><svg class="ulh" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="ink" d="${markW.d}"/></svg></span></h1>
+    <p class="status">Three systems I built at Berger BI Consulting, from the first meeting to the day they ran without me. Clients stay unnamed.</p>
+  </section>
+  <section class="projects" aria-label="Projects">
+  ${PROJECTS.map((p, i) => `<article class="project" id="${p.id}"><span class="no" aria-hidden="true">0${i + 1}</span><div>
+    <h2>${esc(p.title)}</h2><p class="who">${esc(p.who)}</p>
+    <div class="beats"><div class="beat"><b>The problem</b><p>${esc(p.problem)}</p></div><div class="beat"><b>What I built</b><p>${esc(p.built)}</p></div><div class="beat now"><b>What runs now</b><p>${esc(p.now)}</p></div></div>
+  </div></article>`).join('\n  ')}
+  </section>
+  <nav class="cta" aria-label="Contact">${row({ i: 0, n: '→', label: 'Need something that runs on its own?', desc: EMAIL, href: `mailto:${EMAIL}?subject=${encodeURIComponent('Something that runs on its own')}`, ext: false, cls: 'mail' })}</nav>
+</main>
+<footer><a href="/">Back home</a>${a11yGroup('en')}<span>oriburstein.com</span></footer>`;
+  fs.writeFileSync(path.join(ROOT, 'work.html'), page({
+    title: 'Work — Ori Burstein', desc: 'Three systems Ori Burstein built at Berger BI Consulting: a production floor on SAP, self-refreshing reports, and an internal operating system.',
+    canonical: SITE + '/work.html', css: workCss, body,
+    head: `<meta property="og:site_name" content="Ori Burstein">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scripts that run on their own — Ori Burstein">
+<meta property="og:description" content="Three systems I built, from the first meeting to the day they ran without me.">
+<meta property="og:url" content="${SITE}/work.html">
+<meta property="og:image" content="${OG_IMAGE}">
+<meta name="twitter:card" content="summary_large_image">
+` }));
+}
 
 // ── 2. stories/index.html (Hebrew, right to left) ──
 seq = 20;
@@ -476,7 +541,7 @@ ${byDate.map((d) => `  <item>
 
 // ── 4. sitemap.xml ──
 const today = new Date().toISOString().slice(0, 10);
-const urls = [[SITE + '/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)])];
+const urls = [[SITE + '/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], [SITE + '/work.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)])];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([loc, lm]) => `  <url>\n    <loc>${loc}</loc>\n${lm ? `    <lastmod>${lm}</lastmod>\n` : ''}  </url>`).join('\n')}

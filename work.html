@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work — Ori Burstein</title>
+<meta name="description" content="Three systems Ori Burstein built at Berger BI Consulting: a production floor on SAP, self-refreshing reports, and an internal operating system.">
+<link rel="canonical" href="https://oriburstein.com/work.html">
+<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="Ori Burstein">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים — אורי בורשטיין" href="/stories/feed.xml">
+<link rel="preload" href="/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'IBM Plex Sans';font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/plex-sans-500-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(/fonts/plex-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/plex-sans-hebrew-400-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/plex-sans-hebrew-500-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/plex-sans-hebrew-700-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}</style>
+<meta property="og:site_name" content="Ori Burstein">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scripts that run on their own — Ori Burstein">
+<meta property="og:description" content="Three systems I built, from the first meeting to the day they ran without me.">
+<meta property="og:url" content="https://oriburstein.com/work.html">
+<meta property="og:image" content="https://oriburstein.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--paper:#121212;--ink:#F2EDE1;--muted:#9A9488;--red:#E2472C;--rule:rgba(242,237,225,.14);
+  --M:clamp(1.25rem,.95rem + .9vw,1.875rem);--S:.9375rem;--pad:clamp(16px,3.6vw,64px);--ease:cubic-bezier(.2,.8,.2,1);
+    --spring:linear(0,.009,.035 2.1%,.141 4.4%,.281 6.7%,.723 12.9%,.938 16.7%,1.017 19.4%,1.077 22.4%,1.121 26%,1.149 30.3%,1.159 34.6%,1.154 38%,1.129 42.4%,1.051 52.5%,1.017 58.2%,.991 65.6%,.977 74.4%,.975 79.8%,.98 87.5%,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%;color-scheme:dark}
+body{font-family:'IBM Plex Sans','IBM Plex Sans Hebrew',system-ui,sans-serif;color:var(--ink);background:transparent;font-size:var(--S);line-height:1.5;
+  min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--pad) * .7) var(--pad);max-width:1680px;margin:0 auto;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--red);color:var(--ink)}
+canvas.ink-bg{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:0;display:block;pointer-events:none;opacity:0;transition:opacity 1.8s ease}
+.has-ink canvas.ink-bg{opacity:1}
+body>header,body>main,body>footer{position:relative;z-index:1}
+.skip{position:fixed;inset-inline-start:12px;top:-80px;z-index:20;background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:700}
+.skip:focus{top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:500;view-transition-name:top}
+.top .en{letter-spacing:.14em;text-transform:uppercase}
+.top a:focus-visible,footer a:focus-visible,.motion:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+h1{font-size:var(--L);font-weight:700;letter-spacing:-.04em;line-height:.9}
+[lang=he] h1,h1[lang=he]{letter-spacing:0;line-height:1}
+.w{position:relative;display:block;width:max-content;max-width:100%}
+.clip{display:inline-block;overflow:hidden;padding:.16em .04em .16em;margin:-.16em -.04em -.16em;vertical-align:bottom}
+.t{display:inline-block}
+.sp{white-space:pre}
+.ink{fill:var(--red)}
+.draw{fill:none;stroke:#fff;stroke-width:46;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.hand{fill:none;stroke:var(--red);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.status{color:var(--muted);text-wrap:balance}
+.glabel{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+[lang=he] .glabel{letter-spacing:0}
+.row{position:relative;display:grid;grid-template-columns:2.4rem 1fr 1.6rem;grid-template-rows:auto auto;align-items:center;column-gap:14px;min-height:72px;padding:12px 0;border-bottom:1px solid var(--rule);scroll-margin:30vh}
+.n{grid-row:1 / 3;color:var(--muted);font-variant-numeric:tabular-nums;transition:color .2s}
+.lbl{grid-column:2;position:relative;font-size:var(--M);font-weight:500;letter-spacing:-.01em;line-height:1.2;justify-self:start;transition:transform .45s var(--ease)}
+[lang=he] .lbl,.lbl[lang=he]{letter-spacing:0}
+.desc{grid-column:2;color:var(--muted)}
+.arr{grid-column:3;grid-row:1 / 3;width:22px;height:22px;justify-self:end;transition:transform .45s var(--spring),color .2s}
+[dir=rtl] .arr{transform:scaleX(-1)}
+.arr path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ul{position:absolute;inset-inline-start:-3%;width:106%;bottom:-.3em;height:.34em;overflow:visible;pointer-events:none}
+.ul .draw{stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--ease)}
+.row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.row:focus-visible .ul .draw,.row.active .ul .draw{stroke-dashoffset:0}
+.row.active .arr,.row.active .n{color:var(--red-text)}
+@media (hover:hover) and (pointer:fine){
+  .row:hover .ul .draw{stroke-dashoffset:0}
+  .row:hover .lbl{transform:translateX(8px)}
+  [dir=rtl] .row:hover .lbl{transform:translateX(-8px)}
+  .row:hover .arr{transform:translate(4px,-4px);color:var(--red-text)}
+  [dir=rtl] .row:hover .arr{transform:scaleX(-1) translate(4px,-4px)}
+  .row:hover .n{color:var(--red-text)}
+}
+.mail .lbl{font-weight:700}
+footer{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--muted);padding-top:32px;margin-top:auto}
+footer a{border-bottom:1px solid var(--rule)}
+footer a:hover{color:var(--ink)}
+.motion{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer;padding:0}
+.motion:hover{color:var(--ink)}
+@keyframes rise{from{transform:translateY(110%)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes redraw{from{stroke-dashoffset:1}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0);transform:translateY(12px)}}
+@media (prefers-reduced-motion:no-preference){
+  .t{animation:rise .9s var(--spring) both;animation-delay:var(--d,0s)}
+  .top{animation:fade .7s var(--ease) both}
+  .glabel,.row{animation:wipe .7s var(--ease) backwards;animation-delay:calc(var(--base,1s) + var(--i,0) * 60ms)}
+  @view-transition{navigation:auto}
+}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
+html.still::view-transition-group(*),html.still::view-transition-old(*),html.still::view-transition-new(*){animation:none!important}
+@media (prefers-contrast:more){:root{--muted:#CFC9BC;--rule:rgba(242,237,225,.45)}canvas.ink-bg,.lens{display:none}}
+@media (prefers-reduced-transparency:reduce){.lens{display:none}}
+@media (forced-colors:active){canvas.ink-bg,.lens{display:none}.ink{fill:CanvasText}.hand{stroke:CanvasText}}
+@media print{canvas,.lens,.skip,.motion,.ul{display:none!important}html,body{background:#fff;color:#000}.desc,.status,.glabel{color:#444}}
+:root{--red-text:#F05F42}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html{font-size:calc(100% * var(--scale,1))}
+footer{flex-wrap:wrap;row-gap:14px}
+.a11y{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.a11y button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer;padding:6px 0;min-height:44px}
+.a11y .size{display:inline-flex;gap:4px}
+.a11y .size button{min-width:44px;border:1px solid var(--rule);border-radius:2px;padding:0 8px}
+.a11y button:hover,.a11y a:hover{color:var(--ink)}
+.a11y a{border-bottom:1px solid var(--rule);padding:6px 0}
+.a11y button:focus-visible,.a11y a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+::selection{background:#9E2F1B;color:#F2EDE1}
+html.hc{--muted:#CFC9BC;--rule:rgba(242,237,225,.5)}
+html.hc canvas.ink-bg,html.hc .lens{display:none!important}
+html.hc a:not(.row):not(.next):not(.skip){text-decoration:underline;text-underline-offset:.2em}
+/* reveal on scroll: only hidden once fx.js has said it will reveal them */
+html.reveal .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+html.reveal .rv.in{opacity:1;transform:none}
+/* ── cinema layer ── */
+/* shutter: the page blinks shut and open between pages (named titles still morph) */
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:shut-out .3s cubic-bezier(.7,0,.3,1) both}
+  ::view-transition-new(root){animation:shut-in .45s cubic-bezier(.2,.8,.2,1) .1s both}
+}
+@keyframes shut-out{to{clip-path:inset(50% 0 50% 0)}}
+@keyframes shut-in{from{clip-path:inset(50% 0 50% 0)}}
+/* scene heading (story pages) */
+.slug{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;color:var(--muted);font-weight:500;margin-bottom:clamp(14px,2.4vh,24px)}
+.slug .no{color:var(--red-text);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+:root{--L:min(9.4vw,15vh)}
+.hero{margin-top:clamp(40px,9vh,110px)}
+.hero h1 .w:last-child{position:relative}
+.hero .ulh{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.08em;height:.16em;overflow:visible}
+.hero .status{margin-top:clamp(18px,3vh,30px);max-width:36em}
+.projects{margin-top:clamp(48px,8vh,96px);display:grid;gap:0}
+.project{display:grid;grid-template-columns:5.5rem minmax(0,1fr);column-gap:clamp(16px,3vw,48px);padding:clamp(28px,4vh,44px) 0;border-top:1px solid var(--ink)}
+.project .no{font-size:var(--L);font-weight:700;line-height:.85;color:var(--red-text);font-size:clamp(2.6rem,5vw,4.5rem)}
+.project h2{font-size:var(--M);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.project .who{color:var(--muted);margin-top:4px}
+.project .beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,40px);margin-top:clamp(18px,3vh,28px)}
+.project .beat b{display:block;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.project .beat p{font-size:calc(var(--M) * .8);line-height:1.5}
+.project .beat.now p{color:var(--ink)}
+.cta{margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--ink)}
+@media (max-width:900px){.hero h1{font-size:15vw}.project{grid-template-columns:1fr}.project .no{margin-bottom:8px}.project .beats{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<a class="skip" href="#links">Skip to links</a>
+<canvas class="ink-bg" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-30%" width="110%" height="160%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035 0.5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>
+<header class="top"><span class="en">Ori Burstein</span><span lang="he" dir="rtl">אורי בורשטיין</span></header>
+<main id="links">
+  <section class="hero">
+    <h1 style="view-transition-name:work-title"><span class="w"><span class="clip"><span class="t">Scripts that run</span></span></span><span class="w"><span class="clip"><span class="t" style="--d:.09s">on their own.</span></span><svg class="ulh" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="ink" d="M 8.0 28.9 Q 8.0 28.9 15.5 23.2 23.0 17.4 31.1 17.4 39.2 17.3 46.4 17.5 53.6 17.7 60.2 17.7 66.7 17.8 73.2 17.0 79.6 16.3 86.3 16.7 92.9 17.1 99.8 17.3 106.7 17.5 113.2 17.7 119.6 17.8 126.5 17.7 133.4 17.7 140.2 17.4 146.9 17.2 153.5 17.3 160.0 17.4 167.2 17.2 174.5 16.9 184.9 17.1 195.4 17.2 204.8 17.3 214.3 17.5 224.3 17.2 234.4 16.8 240.9 17.3 247.4 17.8 254.6 18.7 261.8 19.6 268.7 21.2 275.7 22.8 282.4 25.9 289.1 28.9 289.1 28.9 289.1 28.9 289.1 28.9 289.1 28.9 282.3 32.8 275.5 36.6 269.0 38.7 262.4 40.9 256.1 41.7 249.7 42.6 239.8 43.7 229.9 44.9 222.6 46.0 215.3 47.0 208.2 46.9 201.2 46.8 194.8 46.9 188.4 47.0 181.2 48.0 173.9 49.0 167.6 48.8 161.3 48.6 154.3 48.5 147.4 48.4 140.6 48.4 133.8 48.5 127.2 48.5 120.6 48.5 113.5 48.6 106.4 48.7 99.8 48.0 93.2 47.4 86.3 47.5 79.4 47.5 72.3 46.7 65.3 45.9 58.3 45.4 51.3 44.9 44.7 44.2 38.2 43.5 29.8 42.9 21.5 42.3 14.7 35.6 8.0 29.0 8.0 29.0 Z"/></svg></span></h1>
+    <p class="status">Three systems I built at Berger BI Consulting, from the first meeting to the day they ran without me. Clients stay unnamed.</p>
+  </section>
+  <section class="projects" aria-label="Projects">
+  <article class="project" id="factory"><span class="no" aria-hidden="true">01</span><div>
+    <h2>A production floor on top of SAP</h2><p class="who">Precision manufacturer</p>
+    <div class="beats"><div class="beat"><b>The problem</b><p>The company grew from 8 people to 40. Orders lived on paper routing cards and spreadsheets.</p></div><div class="beat"><b>What I built</b><p>An order and production-control system over SAP Business One: order cards, a readiness gate for material, fixtures, gauges and programs, a 3D drawing viewer, roles and an audit log.</p></div><div class="beat now"><b>What runs now</b><p>It syncs from SAP on its own, and the floor runs on it every day.</p></div></div>
+  </div></article>
+  <article class="project" id="aviation"><span class="no" aria-hidden="true">02</span><div>
+    <h2>Reports that refresh themselves</h2><p class="who">Aviation company</p>
+    <div class="beats"><div class="beat"><b>The problem</b><p>Sales and marketing numbers were locked inside Priority reports.</p></div><div class="beat"><b>What I built</b><p>A web app on the company’s own Azure: orders, a lead funnel, the sales team and the customer journey, with role-based access and two-factor login. Revenue matches their own books to the shekel.</p></div><div class="beat now"><b>What runs now</b><p>It refreshes itself every morning, with no VPN, and the code belongs to the client.</p></div></div>
+  </div></article>
+  <article class="project" id="bcore"><span class="no" aria-hidden="true">03</span><div>
+    <h2>Our own operating system</h2><p class="who">Berger BI Consulting</p>
+    <div class="beats"><div class="beat"><b>The problem</b><p>Projects, hours and leads were spread across sheets and WhatsApp.</p></div><div class="beat"><b>What I built</b><p>B-CORE, from the first commit: tasks, time reporting, leads, PIN-protected client pages, a WhatsApp inbox, and API keys so AI assistants can update work on their own.</p></div><div class="beat now"><b>What runs now</b><p>The team has worked in it every day since June 2026.</p></div></div>
+  </div></article>
+  </section>
+  <nav class="cta" aria-label="Contact"><a class="row mail" style="--i:0" href="mailto:bursteinori@gmail.com?subject=Something%20that%20runs%20on%20its%20own"><span class="n">→</span><span class="lbl">Need something that runs on its own?<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="u70" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M8.0 31.4L28.3 32.9L48.6 32.9L68.9 33.2L89.1 33.5L109.4 33.8L129.7 33.4L150.0 33.0L170.3 32.9L190.6 32.1L210.9 31.2L231.1 29.4L251.4 28.4L271.7 27.8L292.0 26.3"/></mask><path class="ink" mask="url(#u70)" d="M 8.0 31.4 Q 8.0 31.4 15.6 25.0 23.3 18.7 31.0 18.4 38.8 18.2 45.7 18.0 52.7 17.8 59.6 18.1 66.6 18.4 72.9 18.0 79.2 17.6 86.5 18.0 93.9 18.5 103.3 17.9 112.7 17.3 119.6 17.2 126.6 17.2 133.3 17.3 140.0 17.4 146.8 17.1 153.7 16.8 160.6 16.9 167.5 17.0 177.7 17.0 188.0 16.9 197.8 16.5 207.6 16.2 214.4 16.2 221.3 16.1 228.2 15.9 235.0 15.7 241.4 15.8 247.8 15.9 254.8 16.4 261.9 16.8 268.3 18.1 274.8 19.5 281.9 23.0 289.1 26.4 289.1 26.4 289.1 26.4 289.1 26.5 289.1 26.5 285.9 28.8 282.6 31.2 275.9 34.3 269.2 37.4 262.5 39.1 255.8 40.8 249.5 41.6 243.2 42.3 236.5 43.1 229.7 43.8 223.0 44.3 216.3 44.8 209.3 45.4 202.2 45.9 192.2 46.5 182.3 47.1 174.8 48.0 167.4 48.8 160.7 49.0 154.1 49.2 147.4 49.2 140.8 49.2 134.0 49.5 127.2 49.8 120.6 49.8 114.0 49.8 106.8 49.6 99.7 49.4 89.8 49.4 79.9 49.4 72.6 48.6 65.4 47.7 58.8 47.8 52.2 47.8 45.4 47.1 38.6 46.4 29.9 46.3 21.2 46.2 14.6 38.8 8.0 31.4 8.0 31.4 Z"/></svg></span><span class="desc">bursteinori@gmail.com</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg></a></nav>
+</main>
+<footer><a href="/">Back home</a><div class="a11y" role="group" aria-label="Display options"><button class="motion" type="button" aria-pressed="true" data-on="on" data-off="off">Motion: <span class="state">on</span></button><button class="contrast" type="button" aria-pressed="false" data-on="high" data-off="normal">Contrast: <span class="state">normal</span></button><span class="size"><button type="button" data-size="-1">A−<span class="vh"> Smaller text</span></button><button type="button" data-size="1">A+<span class="vh"> Larger text</span></button></span><a href="/accessibility.html" lang="he" hreflang="he">נגישות · Accessibility</a></div><span>oriburstein.com</span></footer>
+<script>/* Page effects, inlined into every page by _tools/build.js.
+   - "ink in water": a slow WebGL field behind the text (decorative, paused when hidden / motion off)
+   - liquid-glass lens that follows the pointer and refracts the type (home only, data-lens)
+   - phone: the row crossing the middle of the screen gets its hand-drawn underline
+   - motion switch (WCAG 2.2.2) remembered per visitor; reduced-motion respected
+   Everything here is an enhancement: with JS off the page is complete and static. */
+(function () {
+  'use strict';
+  var doc = document.documentElement;
+  var body = document.body;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var stored = null;
+  try { stored = localStorage.getItem('motion'); } catch (e) {}
+  var motion = stored ? stored === 'on' : !reduce.matches;
+  if (/[?&]still\b/.test(location.search)) { stored = 'off'; motion = false; } // for screenshots
+  var listeners = [];
+  function setMotion(on, save) {
+    motion = on;
+    doc.classList.toggle('still', !on);
+    if (save) { try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch (e) {} }
+    var b = document.querySelector('.motion');
+    if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('.state').textContent = on ? (b.dataset.on || 'on') : (b.dataset.off || 'off'); }
+    listeners.forEach(function (fn) { fn(on); });
+  }
+  var btn = document.querySelector('.motion');
+  if (btn) btn.addEventListener('click', function () { setMotion(!motion, true); });
+  if (!stored && reduce.addEventListener) reduce.addEventListener('change', function (e) { setMotion(!e.matches, false); });
+  setMotion(motion, false);
+
+  /* ── contrast and text size, remembered ── */
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var hc = load('contrast') === 'high';
+  var cBtn = document.querySelector('.contrast');
+  function setContrast(on) {
+    hc = on; doc.classList.toggle('hc', on);
+    if (cBtn) { cBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); cBtn.querySelector('.state').textContent = on ? cBtn.dataset.on : cBtn.dataset.off; }
+  }
+  if (cBtn) cBtn.addEventListener('click', function () { setContrast(!hc); save('contrast', hc ? 'high' : 'normal'); });
+  setContrast(hc);
+  var scale = parseFloat(load('textScale')) || 1;
+  function setScale(v) { scale = Math.min(1.6, Math.max(0.85, Math.round(v * 100) / 100)); doc.style.setProperty('--scale', scale); }
+  setScale(scale);
+  document.querySelectorAll('[data-size]').forEach(function (b) {
+    b.addEventListener('click', function () { setScale(scale + 0.1 * b.dataset.size); save('textScale', scale); });
+  });
+
+  /* ── reveal on scroll (story pages): only when motion is on ── */
+  var rv = document.querySelectorAll('.rv');
+  if (rv.length && 'IntersectionObserver' in window) {
+    var showAll = function () { rv.forEach(function (el) { el.classList.add('in'); }); };
+    if (motion) {
+      doc.classList.add('reveal');
+      var ro = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      rv.forEach(function (el) { ro.observe(el); });
+    } else showAll();
+    listeners.push(function (on) { if (!on) showAll(); });
+  }
+
+  /* ── ink in water ── */
+  var canvas = document.querySelector('canvas.ink-bg');
+  var gl = canvas && (canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false, powerPreference: 'low-power' }));
+  var mouse = [0.62, 0.55], mouseT = [0.62, 0.55];
+  if (gl) {
+    var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    var fs = [
+      'precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;',
+      'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}',
+      'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
+      'void main(){vec2 uv=gl_FragCoord.xy/r.y;float s=t*.022;',
+      'vec2 d=uv-m*vec2(r.x/r.y,1.);float pull=exp(-dot(d,d)*7.)*.55;',
+      'vec2 q=vec2(fbm(uv*1.3+s),fbm(uv*1.3-s+5.2));',
+      'vec2 w=vec2(fbm(uv*1.3+2.2*q+vec2(1.7,9.2)+.13*s+pull),fbm(uv*1.3+2.2*q+vec2(8.3,2.8)-.11*s-pull));',
+      'float f=fbm(uv*1.15+2.6*w);',
+      'vec3 c=vec3(.071);',
+      'c=mix(c,vec3(.135,.125,.115),smoothstep(.42,.98,f)*.85);',
+      'c=mix(c,vec3(.886,.278,.173),smoothstep(.62,.95,f*length(w))*.085);',
+      'c+=(h(gl_FragCoord.xy+fract(t*.37))-.5)*.022;',
+      'gl_FragColor=vec4(c,1.);}'
+    ].join('\n');
+    function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl = null; }
+  }
+  if (gl) {
+    gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm');
+    var scale = 0.5, t0 = performance.now() - 40000 * Math.random(), last = 0, raf = 0, tFrozen = 18;
+    function size() {
+      var w = Math.ceil(innerWidth * scale), hgt = Math.ceil(innerHeight * scale);
+      if (canvas.width !== w || canvas.height !== hgt) { canvas.width = w; canvas.height = hgt; gl.viewport(0, 0, w, hgt); }
+      gl.uniform2f(uR, w, hgt);
+    }
+    function draw(t) {
+      mouse[0] += (mouseT[0] - mouse[0]) * 0.04; mouse[1] += (mouseT[1] - mouse[1]) * 0.04;
+      gl.uniform1f(uT, t); gl.uniform2f(uM, mouse[0], mouse[1]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function frame(now) {
+      raf = 0;
+      if (!motion || document.hidden) return;
+      raf = requestAnimationFrame(frame);
+      if (now - last < 33) return; // ~30fps is plenty for ink
+      last = now; draw((now - t0) / 1000);
+    }
+    function start() { size(); if (motion && !raf) raf = requestAnimationFrame(frame); if (!motion) draw(tFrozen); }
+    addEventListener('resize', function () { size(); if (!motion) draw(tFrozen); });
+    document.addEventListener('visibilitychange', start);
+    listeners.push(start);
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); doc.classList.remove('has-ink'); });
+    canvas.addEventListener('webglcontextrestored', function () { location.reload(); });
+    start();
+    doc.classList.add('has-ink');
+  }
+
+  /* ── pointer ── */
+  var px = innerWidth * 0.6, py = innerHeight * 0.45, seen = false;
+  addEventListener('pointermove', function (e) {
+    px = e.clientX; py = e.clientY; seen = true;
+    mouseT[0] = e.clientX / innerWidth; mouseT[1] = 1 - e.clientY / innerHeight;
+    doc.style.setProperty('--px', e.clientX + 'px'); doc.style.setProperty('--py', e.clientY + 'px');
+  }, { passive: true });
+
+  /* ── liquid-glass lens (home) ── */
+  var lens = document.querySelector('.lens');
+  if (lens && !fine.matches) { lens.remove(); lens = null; } // touch screens: no lens (cost, and no refraction on iOS)
+  if (lens) {
+    var S = 240, map = document.createElement('canvas'); map.width = map.height = S;
+    var c2 = map.getContext('2d'), img = c2.createImageData(S, S);
+    for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) {
+      var nx = (x - S / 2) / (S / 2), ny = (y - S / 2) / (S / 2), rr = Math.sqrt(nx * nx + ny * ny), i = (y * S + x) * 4;
+      // convex lens: pull samples toward the centre, strongest near the rim (squircle-ish falloff)
+      var k = rr < 1 ? Math.pow(rr, 2.6) * (1 - Math.pow(rr, 14)) : 0;
+      img.data[i] = 128 + nx * k * 127; img.data[i + 1] = 128 + ny * k * 127; img.data[i + 2] = 128; img.data[i + 3] = 255;
+    }
+    c2.putImageData(img, 0, 0);
+    var fe = document.getElementById('lens-map');
+    function fit() { var W = lens.offsetWidth; if (fe) { fe.setAttribute('width', W); fe.setAttribute('height', W); } }
+    if (fe) { fe.setAttribute('href', map.toDataURL()); fit(); addEventListener('resize', fit); }
+    if (/[?&]bg=ink\b/.test(location.search)) { lens.remove(); lens = null; }
+    // Chromium is the only engine that refracts with an SVG backdrop filter; others get frosted glass.
+  }
+  if (lens) {
+    if (window.chrome && CSS.supports('backdrop-filter', 'url(#a)')) doc.classList.add('refract');
+    var lx = px, ly = py, home = document.querySelector('.scripts .clip'), hover = 1, hoverT = 1, born = performance.now();
+    document.querySelectorAll('a, button').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { hoverT = 0.62; });
+      a.addEventListener('pointerleave', function () { hoverT = 1; });
+    });
+    document.addEventListener('pointerleave', function () { seen = false; });
+    function rest() { var b = home.getBoundingClientRect(); return [b.left + b.width * 0.52, b.top + b.height * 0.46]; }
+    function tick(now) {
+      requestAnimationFrame(tick);
+      var target;
+      if (fine.matches && seen) target = [px, py];
+      else {
+        var b = rest(), tt = (now - born) / 1000;
+        target = motion ? [b[0] + Math.sin(tt * 0.35) * b[0] * 0.28, b[1] + Math.sin(tt * 0.5 + 1) * 18] : b;
+      }
+      var ease = motion ? 0.12 : 1;
+      lx += (target[0] - lx) * ease; ly += (target[1] - ly) * ease; hover += (hoverT - hover) * (motion ? 0.15 : 1);
+      lens.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + hover.toFixed(3) + ')';
+    }
+    requestAnimationFrame(tick);
+    setTimeout(function () { lens.classList.add('on'); }, motion ? 2300 : 0);
+  }
+
+  /* ── phone: the row in the middle of the screen is "active" ── */
+  if (!fine.matches && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('active', e.isIntersecting); });
+    }, { rootMargin: '-46% 0px -46% 0px' });
+    document.querySelectorAll('.row').forEach(function (r) { io.observe(r); });
+  }
+
+  /* ── home entrance (decided by the head script before first paint) ── */
+  var skipIntro = null;
+  (function () {
+    var isType = doc.classList.contains('intro-type');
+    if (!isType) return;
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+    var timers = [], done = false;
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function caret() { var c = document.createElement('span'); c.className = 'caret'; c.setAttribute('aria-hidden', 'true'); return c; }
+    var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    if (isType) {
+      var letters = Array.prototype.slice.call(document.querySelectorAll('.hero h1 .t'));
+      var c = caret(), t = 380;
+      letters[0].parentNode.insertBefore(c, letters[0]);
+      letters.forEach(function (el, i) {
+        t += el.classList.contains('sp') ? 170 : 55 + rnd() * 75;
+        if (i === 7) t += 260; // a breath before "scripts."
+        later(function () { el.classList.add('on'); el.parentNode.insertBefore(c, el.nextSibling); }, t);
+      });
+      later(function () { c.classList.add('blink'); }, t + 120);
+      later(function () { c.classList.add('gone'); }, t + 3300);
+      skipIntro = function () {
+        if (done) return; done = true; timers.forEach(clearTimeout);
+        letters.forEach(function (el) { el.classList.add('on'); }); c.remove();
+      };
+    }
+    ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { addEventListener(ev, function () { if (skipIntro) skipIntro(); }, { once: true, passive: true }); });
+    listeners.push(function (on) { if (!on && skipIntro) skipIntro(); });
+  })();
+
+  /* ── for whoever opens the console ── */
+  try {
+    console.log('%cI write scripts.%c\nYou are looking at the kind that run on their own.\nSay hi → bursteinori@gmail.com',
+      'font:700 28px "IBM Plex Sans",sans-serif;color:#F2EDE1;background:#121212;padding:8px 14px', 'font:500 13px "IBM Plex Sans",sans-serif;color:#E2472C');
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
