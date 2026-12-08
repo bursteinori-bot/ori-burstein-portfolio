@@ -198,7 +198,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}${canonical ? `<lin
 <meta name="color-scheme" content="dark">
 <meta name="author" content="Ori Burstein">
 ${ICONS}
-<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים - אורי בורשטיין" href="/stories/feed.xml">
+${lang === 'he' ? '<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים - אורי בורשטיין" href="/stories/feed.xml">' : '<link rel="alternate" type="application/rss+xml" title="Short stories - Ori Burstein" href="/en/stories/feed.xml">'}
 ${lang === 'he' ? FONTS_HE : FONTS}
 ${head}<style>${CSS}${UI_CSS}${css}</style>
 </head>
@@ -246,7 +246,7 @@ ${JSON.stringify({
       '@type': 'ProfilePage', '@id': SITE + '/#profile', url: SITE + '/', isPartOf: { '@id': SITE + '/#website' },
       dateModified: new Date().toISOString().slice(0, 10),
       mainEntity: {
-        '@type': 'Person', '@id': SITE + '/#ori', name: 'Ori Burstein', alternateName: ['אורי בורשטיין', 'אורי בורשטין', 'Ori Burshtein'], url: SITE + '/',
+        '@type': 'Person', '@id': SITE + '/#ori', name: 'Ori Burstein', alternateName: ['אורי בורשטיין', 'אורי בורשטין', 'Ori Burshtein', 'Uri Burstein'], url: SITE + '/',
         description: 'Screenwriter. Automation & AI Developer at Berger BI Consulting.',
         jobTitle: ['Screenwriter', 'Automation & AI Developer'],
         worksFor: { '@type': 'Organization', name: 'Berger BI Consulting', url: 'https://bergerbiconsulting.com' },
@@ -810,7 +810,7 @@ if (enStories.length) {
 <main>
   <section class="hero">
     <h1><span class="w"><span class="clip"><span class="t" style="--d:.05s">Short</span></span></span><span class="w"><span class="clip"><span class="t" style="--d:.16s">stories</span></span><svg class="mark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="mk" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="${enBrush.center}"/></mask><path class="ink" mask="url(#mk)" d="${enBrush.d}"/></svg></span></h1>
-    <p class="status">${enStories.length} pieces · ${years[0]}-${years[years.length - 1]} · translated from the Hebrew · <a href="/stories/" lang="he" hreflang="he">לקריאה בעברית</a></p>
+    <p class="status">${enStories.length} pieces · ${years[0]}-${years[years.length - 1]} · translated from the Hebrew · <a class="rss" href="feed.xml">RSS</a> · <a class="rss" href="/stories/" lang="he" hreflang="he">לקריאה בעברית</a></p>
   </section>
   <nav class="list" id="links" aria-label="Stories">
     ${enRows}
@@ -940,6 +940,28 @@ ${byDate.map((d) => `  <item>
 </rss>
 `);
 
+// English feed (translations), same shape
+const enById = Object.fromEntries(enStories.map((d) => [d.id, d]));
+const enByDate = byDate.filter((d) => enById[d.id]);
+if (enByDate.length) fs.writeFileSync(path.join(ROOT, 'en', 'stories', 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Short stories - Ori Burstein</title>
+  <link>${SITE}/en/stories/</link>
+  <atom:link href="${SITE}/en/stories/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Short stories by Ori Burstein, translated from the Hebrew.</description>
+  <language>en</language>
+  <lastBuildDate>${rfc(enByDate[0].iso)}</lastBuildDate>
+${enByDate.map((d) => `  <item>
+    <title>${esc(enById[d.id].title)}</title>
+    <link>${SITE}/en/stories/${d.id}.html</link>
+    <guid isPermaLink="true">${SITE}/en/stories/${d.id}.html</guid>
+    <pubDate>${rfc(d.iso)}</pubDate>
+    <description>${esc(enById[d.id].teaser)}</description>
+  </item>`).join('\n')}
+</channel>
+</rss>
+`);
 // ── 4. sitemap.xml ──
 const today = new Date().toISOString().slice(0, 10);
 const urls = [[SITE + '/', today], [SITE + '/he/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], [SITE + '/work.html', today], [SITE + '/he/work.html', today], [SITE + '/about.html', today], [SITE + '/he/about.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)]), ...(Object.keys(EN_LIST).length ? [[SITE + '/en/stories/', today]] : []), ...stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/en/stories/${d.id}.html`, iso(d.date)])];

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Short stories - Ori Burstein</title>
+  <link>https://oriburstein.com/en/stories/</link>
+  <atom:link href="https://oriburstein.com/en/stories/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Short stories by Ori Burstein, translated from the Hebrew.</description>
+  <language>en</language>
+  <lastBuildDate>Thu, 01 Jan 2026 07:00:00 GMT</lastBuildDate>
+  <item>
+    <title>The Pulsing White Line</title>
+    <link>https://oriburstein.com/en/stories/hakav.html</link>
+    <guid isPermaLink="true">https://oriburstein.com/en/stories/hakav.html</guid>
+    <pubDate>Thu, 01 Jan 2026 07:00:00 GMT</pubDate>
+    <description>I was looking for a quiet place to say goodbye; only the hum of the fridge broke the stillness…</description>
+  </item>
+  <item>
+    <title>Correspondence Without a Recipient</title>
+    <link>https://oriburstein.com/en/stories/hitkatvut.html</link>
+    <guid isPermaLink="true">https://oriburstein.com/en/stories/hitkatvut.html</guid>
+    <pubDate>Thu, 01 Jan 2026 07:00:00 GMT</pubDate>
+    <description>I wish to draw your attention to an elderly postman who, every morning, carries out the distribution of newspapers at the entrance to the Central Bus Station…</description>
+  </item>
+  <item>
+    <title>Stop to Look</title>
+    <link>https://oriburstein.com/en/stories/stoptolook.html</link>
+    <guid isPermaLink="true">https://oriburstein.com/en/stories/stoptolook.html</guid>
+    <pubDate>Sat, 01 Mar 2025 07:00:00 GMT</pubDate>
+    <description>A story in five shots about a teenager lost in his phone - and what happens when he finally looks up.</description>
+  </item>
+  <item>
+    <title>Worlds Destroyed and Built in a Moment</title>
+    <link>https://oriburstein.com/en/stories/olamot.html</link>
+    <guid isPermaLink="true">https://oriburstein.com/en/stories/olamot.html</guid>
+    <pubDate>Wed, 01 Jan 2025 07:00:00 GMT</pubDate>
+    <description>I take another sip. The whisky burns, but that’s exactly the disgust I wanted to feel in my body.</description>
+  </item>
+  <item>
+    <title>The Sky Is Blue, for Now</title>
+    <link>https://oriburstein.com/en/stories/hashmaim.html</link>
+    <guid isPermaLink="true">https://oriburstein.com/en/stories/hashmaim.html</guid>
+    <pubDate>Thu, 01 Aug 2024 07:00:00 GMT</pubDate>
+    <description>He’s sure he knows exactly what she’s thinking, so he doesn’t bother asking.</description>
+  </item>
+</channel>
+</rss>

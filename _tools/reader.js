@@ -254,7 +254,7 @@ ${alternates}
 <meta property="og:title" content="${esc(d.title)} - ${t.name}"><meta property="og:description" content="${esc(d.teaser)} ${he ? 'סיפור קצר מאת אורי בורשטיין, תסריטאי וסטודנט לתסריטאות בסם שפיגל.' : 'A short story by Ori Burstein, translated from the Hebrew.'}">
 <meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(d.title)} - ${t.name}"><meta name="twitter:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
 ${ICONS}
-<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים - אורי בורשטיין" href="/stories/feed.xml">
+${he ? '<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים - אורי בורשטיין" href="/stories/feed.xml">' : '<link rel="alternate" type="application/rss+xml" title="Short stories - Ori Burstein" href="/en/stories/feed.xml">'}
 ${FONTS}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="application/ld+json">${JSON.stringify(crumbs)}</script>
