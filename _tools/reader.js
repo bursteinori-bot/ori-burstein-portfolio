@@ -243,7 +243,7 @@ ${shaped(d, t)}
 </main>
 <footer>${siteNav(lang, he ? 'stories' : 'en-stories')}${a11yGroup(lang)}<span>© ${new Date().getFullYear()}</span></footer>
 <script>${FX}</script>
-<script data-goatcounter="https://oriburstein.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://oriburstein.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>`;
 }
 
