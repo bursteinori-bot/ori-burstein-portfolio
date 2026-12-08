@@ -18,7 +18,7 @@ const OBJ3D = 'inkglass';
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://oriburstein.com';
 const EMAIL = 'bursteinori@gmail.com';
-const OG_IMAGE = SITE + '/og-image.png';
+const OG_IMAGE = SITE + '/og-image.png?v=2';  // bump v when the image changes (LinkedIn and WhatsApp cache by URL)
 const YEAR = new Date().getFullYear();
 const FX = fs.readFileSync(path.join(__dirname, 'fx.js'), 'utf8');
 // Privacy-friendly analytics: GoatCounter (no cookies, no personal data, no consent banner needed).
