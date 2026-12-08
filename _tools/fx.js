@@ -324,6 +324,43 @@
     });
   } catch (e) {}
 
+  /* ── story header: hide while reading down, show again on the way up ── */
+  (function () {
+    var top = document.querySelector('body[data-story] .top');
+    if (!top) return;
+    var last = scrollY, ticking = false;
+    var update = function () {
+      ticking = false;
+      var y = scrollY, dy = y - last;
+      top.classList.toggle('stuck', y > 60);
+      if (y < 120 || dy < -6) top.classList.remove('away');
+      else if (dy > 6 && !top.contains(document.activeElement)) top.classList.add('away');
+      if (Math.abs(dy) > 6) last = y;
+    };
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    top.addEventListener('focusin', function () { top.classList.remove('away'); });
+    update();
+  })();
+
+  /* ── switching a story between Hebrew and English keeps your place in the text ── */
+  try {
+    var sid = document.body.getAttribute('data-story'), txt = document.getElementById('text');
+    if (sid && txt) {
+      document.querySelectorAll('.top a[hreflang]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var r = (scrollY + innerHeight * 0.3 - txt.offsetTop) / txt.offsetHeight;
+          if (r > 0.02 && r < 1) sessionStorage.setItem('pos:' + sid, r.toFixed(4));
+        });
+      });
+      var saved = parseFloat(sessionStorage.getItem('pos:' + sid));
+      if (saved) {
+        sessionStorage.removeItem('pos:' + sid);
+        var jump = function () { scrollTo({ top: Math.max(0, txt.offsetTop + saved * txt.offsetHeight - innerHeight * 0.3), behavior: 'instant' }); };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(jump); else jump();
+      }
+    }
+  } catch (e) {}
+
   /* ── for whoever opens the console ── */
   try {
     console.log('%cI write scripts.%c\nYou are looking at the kind that run on their own.\nSay hi → bursteinori@gmail.com',

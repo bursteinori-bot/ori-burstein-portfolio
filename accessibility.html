@@ -132,6 +132,8 @@ footer{flex-wrap:wrap;row-gap:14px}
 /* finish: no sideways drift on phones, a dark scrollbar, no grey tap flash, smooth in-page jumps, balanced headings, no orphans */
 html{overflow-x:clip;scrollbar-color:#3B3833 #121212;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* iPhone notch and home bar: keep text clear of them in landscape (viewport-fit=cover) */
+@supports (padding:max(0px)){body{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right));padding-bottom:max(calc(var(--pad) * .7),env(safe-area-inset-bottom))}}
 h1,h2,h3,.lbl{text-wrap:balance}
 p,li,.desc,.teaser,.status{text-wrap:pretty}
 @media (hover:none){.row,.next{transition:background-color .15s}.row:active,.next:active{background-color:rgba(242,237,225,.05)}}
@@ -522,6 +524,43 @@ html.reveal .rv.in{opacity:1;transform:none}
       var m = document.createElement('span'); m.className = 'readmark'; m.textContent = listLang === 'en' ? 'Read' : 'נקרא';
       d.appendChild(m);
     });
+  } catch (e) {}
+
+  /* ── story header: hide while reading down, show again on the way up ── */
+  (function () {
+    var top = document.querySelector('body[data-story] .top');
+    if (!top) return;
+    var last = scrollY, ticking = false;
+    var update = function () {
+      ticking = false;
+      var y = scrollY, dy = y - last;
+      top.classList.toggle('stuck', y > 60);
+      if (y < 120 || dy < -6) top.classList.remove('away');
+      else if (dy > 6 && !top.contains(document.activeElement)) top.classList.add('away');
+      if (Math.abs(dy) > 6) last = y;
+    };
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    top.addEventListener('focusin', function () { top.classList.remove('away'); });
+    update();
+  })();
+
+  /* ── switching a story between Hebrew and English keeps your place in the text ── */
+  try {
+    var sid = document.body.getAttribute('data-story'), txt = document.getElementById('text');
+    if (sid && txt) {
+      document.querySelectorAll('.top a[hreflang]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var r = (scrollY + innerHeight * 0.3 - txt.offsetTop) / txt.offsetHeight;
+          if (r > 0.02 && r < 1) sessionStorage.setItem('pos:' + sid, r.toFixed(4));
+        });
+      });
+      var saved = parseFloat(sessionStorage.getItem('pos:' + sid));
+      if (saved) {
+        sessionStorage.removeItem('pos:' + sid);
+        var jump = function () { scrollTo({ top: Math.max(0, txt.offsetTop + saved * txt.offsetHeight - innerHeight * 0.3), behavior: 'instant' }); };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(jump); else jump();
+      }
+    }
   } catch (e) {}
 
   /* ── for whoever opens the console ── */

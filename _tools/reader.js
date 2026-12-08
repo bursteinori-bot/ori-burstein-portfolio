@@ -30,6 +30,12 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 .skip{position:fixed;inset-inline-start:12px;top:-80px;z-index:20;background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:700}
 .skip:focus{top:12px}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:500;view-transition-name:top}
+/* the header follows the reader: it hides while you read down and comes back when you scroll up */
+.top{position:sticky;top:0;z-index:6;padding-block:18px;margin-block:-18px;transition:transform .4s var(--ease),background-color .3s,box-shadow .3s}
+.top.stuck{background-color:rgba(18,18,18,.86);box-shadow:0 0 0 100vmax rgba(18,18,18,.86),0 1px 0 100vmax var(--rule);clip-path:inset(0 -100vmax -1px);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.top.away{transform:translateY(-110%)}
+@media (prefers-reduced-motion:reduce){.top{transition:none}}
+html.hc .top.stuck{background-color:#121212;box-shadow:0 0 0 100vmax #121212,0 1px 0 100vmax var(--ink)}
 .top .back{display:inline-flex;gap:8px;align-items:center}
 .top .back .arr{width:16px;height:16px;transform:scaleX(-1) rotate(-45deg)}
 .top a:hover{color:var(--red-text)}
@@ -38,7 +44,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .ink{fill:var(--red)}
 .draw{fill:none;stroke:#fff;stroke-width:46;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
 /* reading progress: a marker line across the top that grows as you read */
-.progress{position:fixed;top:0;inset-inline:0;height:7px;z-index:5;pointer-events:none;transform-origin:right center;transform:scaleX(0)}
+.progress{position:fixed;top:0;inset-inline:0;height:7px;z-index:7;pointer-events:none;transform-origin:right center;transform:scaleX(0)}
 .progress svg{width:100%;height:100%;display:block;overflow:visible}
 @supports (animation-timeline:scroll()){.progress{animation:grow linear both;animation-timeline:scroll(root)}}
 @keyframes grow{to{transform:scaleX(1)}}

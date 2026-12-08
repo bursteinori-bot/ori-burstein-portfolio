@@ -49,6 +49,8 @@ footer{flex-wrap:wrap;row-gap:14px}
 /* finish: no sideways drift on phones, a dark scrollbar, no grey tap flash, smooth in-page jumps, balanced headings, no orphans */
 html{overflow-x:clip;scrollbar-color:#3B3833 #121212;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* iPhone notch and home bar: keep text clear of them in landscape (viewport-fit=cover) */
+@supports (padding:max(0px)){body{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right));padding-bottom:max(calc(var(--pad) * .7),env(safe-area-inset-bottom))}}
 h1,h2,h3,.lbl{text-wrap:balance}
 p,li,.desc,.teaser,.status{text-wrap:pretty}
 @media (hover:none){.row,.next{transition:background-color .15s}.row:active,.next:active{background-color:rgba(242,237,225,.05)}}
