@@ -348,7 +348,6 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), home);
 `;
   const heCss = homeCss + `
 .lbl,.desc,.glabel,.sitenav a,.a11y button{unicode-bidi:plaintext;text-align:left}
-.note>span[lang=he]{font-style:normal;font-weight:500}
 .top .lang{color:var(--muted);border-bottom:1px solid var(--rule)}.top .lang:hover{color:var(--ink)}`;
   const heHome = page({
     lang: 'he', dir: 'ltr', skip: 'דילוג לקישורים',  // same layout and direction as the English page; Hebrew text runs right-to-left inside each line
@@ -359,7 +358,7 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), home);
 <main>
   <section class="hero">
     <div class="obj3d" data-name="${OBJ3D}" aria-hidden="true"><canvas></canvas></div>
-    <h1 lang="en"><span class="vh">I write scripts: <span lang="he">כאלה שרצים לבד, וכאלה שמצלמים.</span></span><span class="w">${letters('I write', 0.05)}</span><span class="w scripts">${letters('scripts.', 0.32)}<span class="note n1" aria-hidden="true">${NOTE_TOP}<span lang="he" dir="rtl">כאלה שרצים לבד</span></span><span class="note n2" aria-hidden="true">${NOTE_BOT}<span lang="he" dir="rtl">וכאלה שמצלמים</span></span></span></h1>
+    <h1 lang="en"><span class="vh">I write scripts: the kind that run on their own, and the kind you shoot.</span><span class="w">${letters('I write', 0.05)}</span><span class="w scripts">${letters('scripts.', 0.32)}<span class="note n1" aria-hidden="true">${NOTE_TOP}<span>the kind that run on their own</span></span><span class="note n2" aria-hidden="true">${NOTE_BOT}<span>the kind you shoot</span></span></span></h1>
     <p class="status" dir="rtl" style="width:max-content;max-width:100%">תסריטאי · מפתח אוטומציה ו-AI ב-<span lang="en" dir="ltr">Berger BI Consulting</span></p>
   </section>
   <div class="cols" id="links">
