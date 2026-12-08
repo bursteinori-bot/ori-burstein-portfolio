@@ -171,10 +171,10 @@ html.reveal .rv.in{opacity:1;transform:none}
     <h2>נתקלת בבעיה?</h2>
     <p>אם משהו באתר לא נגיש לך, אשמח לשמוע ולתקן: <a href="mailto:bursteinori@gmail.com?subject=%D7%A0%D7%92%D7%99%D7%A9%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8">bursteinori@gmail.com</a>.</p>
     <h2>פרטיות</h2>
-    <p>האתר לא משתמש בעוגיות, לא אוסף מידע אישי ולא מפעיל כלי מעקב או אנליטיקה. ההעדפות שלך (תנועה, ניגודיות וגודל טקסט) נשמרות רק בדפדפן שלך. כל הקבצים, כולל הגופנים, מוגשים מהאתר עצמו ולא משירותים חיצוניים.</p>
+    <p>האתר לא משתמש בעוגיות ולא אוסף מידע אישי. כדי לדעת כמה אנשים מבקרים ובאילו קישורים הם לוחצים, האתר משתמש ב-GoatCounter: מונה פתוח ואנונימי שלא שומר כתובות IP, לא עוקב אחריך בין אתרים ולא משתמש בעוגיות. ההעדפות שלך (תנועה, ניגודיות וגודל טקסט) נשמרות רק בדפדפן שלך. הגופנים מוגשים מהאתר עצמו.</p>
     <p class="updated">עודכן לאחרונה: דצמבר 2026</p>
     <div class="en" lang="en" dir="ltr">
-      <p><strong>Accessibility statement.</strong> This site aims for WCAG 2.2 level AA: full keyboard use, a skip link, visible focus, checked contrast, a motion switch that respects reduced-motion, high-contrast and text-size options, and text alternatives for images. The ink background and glass lens are decorative. No cookies, no tracking. Problems? Write to <a href="mailto:bursteinori@gmail.com">bursteinori@gmail.com</a>.</p>
+      <p><strong>Accessibility statement.</strong> This site aims for WCAG 2.2 level AA: full keyboard use, a skip link, visible focus, checked contrast, a motion switch that respects reduced-motion, high-contrast and text-size options, and text alternatives for images. The ink background and glass lens are decorative. No cookies and no personal data; anonymous visit counts via GoatCounter. Problems? Write to <a href="mailto:bursteinori@gmail.com">bursteinori@gmail.com</a>.</p>
     </div>
   </div>
 </main>
@@ -434,6 +434,15 @@ html.reveal .rv.in{opacity:1;transform:none}
     if (document.readyState === 'complete') go(); else addEventListener('load', go);
   })();
 
+  /* ── link clicks → GoatCounter events (which links people actually use) ── */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    var href = a.getAttribute('href') || '', label = (a.querySelector('.lbl') || a).textContent.trim().slice(0, 60);
+    var kind = /^mailto:/.test(href) ? 'mail' : /^https?:/.test(href) && a.host !== location.host ? 'out' : '';
+    if (kind) window.goatcounter.count({ path: kind + ':' + (kind === 'mail' ? 'email' : a.host), title: label, event: true });
+  });
+
   /* ── for whoever opens the console ── */
   try {
     console.log('%cI write scripts.%c\nYou are looking at the kind that run on their own.\nSay hi → bursteinori@gmail.com',
@@ -441,5 +450,6 @@ html.reveal .rv.in{opacity:1;transform:none}
   } catch (e) {}
 })();
 </script>
+<script data-goatcounter="https://oriburstein.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

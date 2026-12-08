@@ -253,6 +253,15 @@
     if (document.readyState === 'complete') go(); else addEventListener('load', go);
   })();
 
+  /* ── link clicks → GoatCounter events (which links people actually use) ── */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    var href = a.getAttribute('href') || '', label = (a.querySelector('.lbl') || a).textContent.trim().slice(0, 60);
+    var kind = /^mailto:/.test(href) ? 'mail' : /^https?:/.test(href) && a.host !== location.host ? 'out' : '';
+    if (kind) window.goatcounter.count({ path: kind + ':' + (kind === 'mail' ? 'email' : a.host), title: label, event: true });
+  });
+
   /* ── for whoever opens the console ── */
   try {
     console.log('%cI write scripts.%c\nYou are looking at the kind that run on their own.\nSay hi → bursteinori@gmail.com',

@@ -21,6 +21,8 @@ const EMAIL = 'bursteinori@gmail.com';
 const OG_IMAGE = SITE + '/og-image.png';
 const YEAR = new Date().getFullYear();
 const FX = fs.readFileSync(path.join(__dirname, 'fx.js'), 'utf8');
+// Privacy-friendly analytics: GoatCounter (no cookies, no personal data, no consent banner needed).
+const GOATCOUNTER = '<script data-goatcounter="https://oriburstein.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>';
 
 // ── stories ──
 const DATA = require('./stories.js');
@@ -186,6 +188,7 @@ ${head}<style>${CSS}${UI_CSS}${css}</style>
 ${ROUGH}
 ${lensFilter ? LIQUID + '\n<div class="lens" aria-hidden="true"></div>\n' : ''}${body}
 <script>${FX}</script>
+${GOATCOUNTER}
 </body>
 </html>
 `;
@@ -646,10 +649,10 @@ const accPage = page({
     <h2>נתקלת בבעיה?</h2>
     <p>אם משהו באתר לא נגיש לך, אשמח לשמוע ולתקן: <a href="mailto:${EMAIL}?subject=${encodeURIComponent('נגישות באתר')}">${EMAIL}</a>.</p>
     <h2>פרטיות</h2>
-    <p>האתר לא משתמש בעוגיות, לא אוסף מידע אישי ולא מפעיל כלי מעקב או אנליטיקה. ההעדפות שלך (תנועה, ניגודיות וגודל טקסט) נשמרות רק בדפדפן שלך. כל הקבצים, כולל הגופנים, מוגשים מהאתר עצמו ולא משירותים חיצוניים.</p>
+    <p>האתר לא משתמש בעוגיות ולא אוסף מידע אישי. כדי לדעת כמה אנשים מבקרים ובאילו קישורים הם לוחצים, האתר משתמש ב-GoatCounter: מונה פתוח ואנונימי שלא שומר כתובות IP, לא עוקב אחריך בין אתרים ולא משתמש בעוגיות. ההעדפות שלך (תנועה, ניגודיות וגודל טקסט) נשמרות רק בדפדפן שלך. הגופנים מוגשים מהאתר עצמו.</p>
     <p class="updated">עודכן לאחרונה: ${new Date().toLocaleDateString('he-IL', { month: 'long', year: 'numeric' })}</p>
     <div class="en" lang="en" dir="ltr">
-      <p><strong>Accessibility statement.</strong> This site aims for WCAG 2.2 level AA: full keyboard use, a skip link, visible focus, checked contrast, a motion switch that respects reduced-motion, high-contrast and text-size options, and text alternatives for images. The ink background and glass lens are decorative. No cookies, no tracking. Problems? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+      <p><strong>Accessibility statement.</strong> This site aims for WCAG 2.2 level AA: full keyboard use, a skip link, visible focus, checked contrast, a motion switch that respects reduced-motion, high-contrast and text-size options, and text alternatives for images. The ink background and glass lens are decorative. No cookies and no personal data; anonymous visit counts via GoatCounter. Problems? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
     </div>
   </div>
 </main>
