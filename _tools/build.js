@@ -414,7 +414,7 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), home);
 const PROJECTS = [
   { id: 'factory', title: 'A production floor on top of SAP', who: 'Precision manufacturer',
     problem: 'The company grew from 8 people to 40. Orders lived on paper routing cards and spreadsheets.',
-    built: 'An order and production-control system over SAP Business One: order cards, a readiness gate for material, fixtures, gauges and programs, a 3D drawing viewer, roles and an audit log.',
+    built: 'An order and production-control system over SAP\u00a0Business\u00a0One: order cards, a readiness gate for material, fixtures, gauges and programs, a 3D drawing viewer, roles and an audit log.',
     now: 'It syncs from SAP on its own, and the floor runs on it every day.' },
   { id: 'aviation', title: 'Reports that refresh themselves', who: 'Aviation company',
     problem: 'Sales and marketing numbers were locked inside Priority reports.',
@@ -429,7 +429,7 @@ const PROJECTS = [
 const PROJECTS_HE = [
   { title: 'רצפת ייצור על גבי SAP', who: 'מפעל לעיבוד שבבי',
     problem: 'החברה גדלה מ-8 עובדים ל-40. ההזמנות חיו על כרטיסי עבודה מנייר ובגיליונות.',
-    built: 'מערכת להזמנות ולבקרת ייצור על גבי SAP Business One: כרטיסי הזמנה, בדיקת מוכנות לחומר, מתקנים, מדידים ותוכניות, צופה שרטוטים בתלת-ממד, הרשאות ויומן שינויים.',
+    built: 'מערכת להזמנות ולבקרת ייצור על גבי SAP\u00a0Business\u00a0One: כרטיסי הזמנה, בדיקת מוכנות לחומר, מתקנים, מדידים ותוכניות, צופה שרטוטים בתלת-ממד, הרשאות ויומן שינויים.',
     now: 'היא מסתנכרנת מ-SAP לבד, והרצפה עובדת עליה כל יום.' },
   { title: 'דוחות שמתעדכנים לבד', who: 'חברת תעופה',
     problem: 'מספרי המכירות והשיווק היו נעולים בתוך דוחות של Priority.',
@@ -518,8 +518,19 @@ html[lang=he] .project .beat b{letter-spacing:.02em;text-transform:none}
 <meta property="og:title" content="${esc(t.ogTitle)}">
 <meta property="og:description" content="${esc(t.ogDesc)}">
 <meta property="og:url" content="${t.url}">
-<meta property="og:image" content="${OG_IMAGE}">
+<meta property="og:image" content="${SITE}/stories/og/${he ? 'work' : 'work-en'}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="${he ? 'he_IL' : 'en_US'}">
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': t.url + '#work', url: t.url, name: t.ogTitle, inLanguage: lang,
+  isPartOf: { '@id': SITE + '/#website' }, about: { '@id': SITE + '/#ori' },
+  mainEntity: { '@type': 'ItemList', itemListElement: t.projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: t.url + '#' + PROJECTS[i].id,
+    item: { '@type': 'CreativeWork', name: p.title, description: p.built, creator: { '@id': SITE + '/#ori' }, inLanguage: lang } })) },
+  breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: he ? 'אורי בורשטיין' : 'Ori Burstein', item: SITE + (he ? '/he/' : '/') },
+    { '@type': 'ListItem', position: 2, name: he ? 'עבודות' : 'Work', item: t.url }] },
+})}</script>
 <meta name="twitter:card" content="summary_large_image">
 ` }));
   }
@@ -981,20 +992,26 @@ h1 svg{position:absolute;right:-1%;width:102%;bottom:-.12em;height:.17em;overflo
 });
 
 // share cards for the About pages (rendered by render-images.sh into stories/og/about.png and about-en.png)
-for (const [file, he] of [['about', true], ['about-en', false]]) {
+const CARDS = [
+  { file: 'about', he: true, tag: 'אודות', line: 'כאלה שמצלמים, וכאלה שרצים לבד.', h1: 'אורי בורשטיין', foot: 'תסריטאי · מפתח אוטומציה ו-AI', size: 132 },
+  { file: 'about-en', he: false, tag: 'About', line: 'The kind you shoot, and the kind that run on their own.', h1: 'Ori Burstein', foot: 'Screenwriter · Automation &amp; AI Developer', size: 132 },
+  { file: 'work', he: true, tag: 'עבודות', line: 'שלוש מערכות שבניתי ב-Berger BI Consulting', h1: 'סקריפטים<br>שרצים לבד.', foot: 'אורי בורשטיין', size: 120 },
+  { file: 'work-en', he: false, tag: 'Work', line: 'Three systems I built at Berger BI Consulting', h1: 'Scripts that run<br>on their own.', foot: 'Ori Burstein', size: 112 },
+];
+for (const { file, he, tag, line, h1, foot, size } of CARDS) {
   const br = brush(he ? 41 : 97);
   fs.writeFileSync(path.join(__dirname, 'og', file + '.html'), `<!DOCTYPE html><html lang="${he ? 'he' : 'en'}" dir="${he ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">${FONTS_GF}<style>
 html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#121212;color:#F2EDE1;font-family:${he ? "'IBM Plex Sans Hebrew','IBM Plex Sans'" : "'IBM Plex Sans','IBM Plex Sans Hebrew'"},sans-serif}
 .f{position:relative;box-sizing:border-box;width:1200px;height:630px;padding:64px 76px;display:flex;flex-direction:column}
 .slug{font-size:26px;font-weight:500;color:#9A9488;display:flex;gap:18px}.slug b{color:#F05F42;font-weight:500}
-h1{margin:auto 0 0;font-size:132px;line-height:1.02;font-weight:700;position:relative;width:fit-content;letter-spacing:${he ? '0' : '-.02em'}}
+h1{margin:auto 0 0;font-size:${size}px;line-height:1.02;font-weight:700;position:relative;width:fit-content;max-width:1050px;letter-spacing:${he ? '0' : '-.02em'}}
 h1 svg{position:absolute;${he ? 'right' : 'left'}:-1%;width:102%;bottom:-.1em;height:.16em;overflow:visible${he ? ';transform:scaleX(-1)' : ''}}
 .foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:58px;font-size:26px;color:#9A9488;font-weight:500}
 .foot .me{color:#F2EDE1}.foot .url{direction:ltr}
 </style></head><body><div class="f">
-<div class="slug"><b>${he ? 'אודות' : 'About'}</b><span>${he ? 'כאלה שמצלמים, וכאלה שרצים לבד.' : 'The kind you shoot, and the kind that run on their own.'}</span></div>
-<h1>${he ? 'אורי בורשטיין' : 'Ori Burstein'}<svg viewBox="0 0 300 60" preserveAspectRatio="none"><path fill="#E2472C" d="${br.d}"/></svg></h1>
-<div class="foot"><span class="me">${he ? 'תסריטאי · מפתח אוטומציה ו-AI' : 'Screenwriter · Automation &amp; AI Developer'}</span><span class="url">oriburstein.com</span></div>
+<div class="slug"><b>${tag}</b><span>${line}</span></div>
+<h1>${h1}<svg viewBox="0 0 300 60" preserveAspectRatio="none"><path fill="#E2472C" d="${br.d}"/></svg></h1>
+<div class="foot"><span class="me">${foot}</span><span class="url">oriburstein.com</span></div>
 </div></body></html>`);
 }
 
