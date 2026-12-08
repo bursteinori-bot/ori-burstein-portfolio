@@ -503,6 +503,53 @@ html[lang=he] .doc h2{letter-spacing:0;text-transform:none}
 .nw{white-space:nowrap}
 .more{margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--ink);max-width:980px}
 @media (max-width:900px){.hero h1{font-size:15vw}}`;
+  // Layout variant of the About text (Ori picks): 'plain' | 'split' (two columns, arrows from the lead) | 'scenes' (two scene headings)
+  const ABOUT_V = process.env.ABOUT_V || 'scenes';  // Ori chose 'scenes' (8.12)
+  const DOWN = '<svg class="down" viewBox="0 0 50 60" aria-hidden="true"><path class="hand" filter="url(#rough)" pathLength="1" d="M24 4C21 20 22 38 26 54M26 54C22 50 19 46 15 42M26 54C29 50 32 46 36 41"/></svg>';
+  const marked = (lead, phrases) => phrases.reduce((h, ph, k) => h.replace(ph, `<span class="mk">${ph}<svg class="ulm" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="ink" d="${brush(61 + k).d}"/></svg></span>`), lead);
+  const aboutDoc = (t, he) => {
+    const A = t.a.map((p) => `<p>${p}</p>`).join('\n      '), B = t.b.map((p) => `<p>${p}</p>`).join('\n      ');
+    if (ABOUT_V === 'split') return `<div class="doc v-split">
+    <p class="lead">${marked(t.lead, t.phr)}</p>
+    <div class="two">
+      <section class="rv">${DOWN}<h2>${t.h2a}</h2>
+      ${A}</section>
+      <section class="rv">${DOWN}<h2>${t.h2b}</h2>
+      ${B}</section>
+    </div>
+  </div>`;
+    if (ABOUT_V === 'scenes') return `<div class="doc v-scenes">
+    <p class="lead">${t.lead}</p>
+    <section class="scene rv"><p class="slug"><span class="no">${t.sc[0][0]}</span><span>${t.sc[0][1]}</span></p><h2>${t.h2a}</h2>
+      ${A}</section>
+    <section class="scene rv"><p class="slug"><span class="no">${t.sc[1][0]}</span><span>${t.sc[1][1]}</span></p><h2>${t.h2b}</h2>
+      ${B}</section>
+  </div>`;
+    return `<div class="doc">
+    <p class="lead">${t.lead}</p>
+    <h2>${t.h2a}</h2>
+    ${A}
+    <h2>${t.h2b}</h2>
+    ${B}
+  </div>`;
+  };
+  const aboutVCss = `
+.v-split{max-width:none}
+.v-split .lead{font-size:calc(var(--M) * 1.35);max-width:22em;line-height:1.3;margin-bottom:0}
+.mk{position:relative;white-space:nowrap}
+.mk .ulm{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.14em;height:.18em;overflow:visible;pointer-events:none}
+[dir=rtl] .mk .ulm{transform:scaleX(-1)}
+.v-split .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,96px);margin-top:clamp(8px,2vh,20px)}
+.v-split .down{display:block;width:34px;height:44px;margin:0 0 10px;overflow:visible}
+.v-split .two section+section .down{margin-inline-start:2px}
+.v-split h2{margin-top:0;border-top:0;padding-top:0}
+html.reveal .v-split .rv .hand{stroke-dashoffset:1;transition:stroke-dashoffset .6s cubic-bezier(.45,.1,.3,1) .3s}
+html.reveal .v-split .rv.in .hand{stroke-dashoffset:0}
+.v-scenes{max-width:40em}
+.v-scenes .scene{margin-top:clamp(44px,8vh,96px);padding-top:clamp(22px,3vh,32px);border-top:1px solid var(--ink)}
+.v-scenes .slug{font-size:var(--S);margin-bottom:12px}
+.v-scenes h2{font-size:calc(var(--M) * 1.5);font-weight:700;color:var(--ink);letter-spacing:-.01em;text-transform:none;line-height:1.15;margin:0 0 .7em;padding:0;border:0}
+@media (max-width:900px){.v-split .two{grid-template-columns:1fr}.v-split .lead{font-size:var(--M)}}`;
   const T = {
     en: {
       file: 'about.html', url: SITE + '/about.html', twin: SITE + '/he/about.html',
@@ -511,10 +558,12 @@ html[lang=he] .doc h2{letter-spacing:0;text-transform:none}
       header: `<header class="top"><a class="en" href="/">Ori Burstein</a><a class="lang" href="/he/about.html" lang="he" hreflang="he">עברית</a><span lang="he" dir="rtl">אורי בורשטיין</span></header>`,
       h1: ['Ori', 'Burstein'], status: 'Screenwriter. Automation &amp; AI Developer at Berger BI Consulting.',
       lead: 'I write two kinds of scripts: the kind you shoot, and the kind that run on their own.',
+      phr: ['the kind you shoot', 'the kind that run on their own'],
+      sc: [['SCENE 01', 'INT. BERGER BI CONSULTING - DAY'], ['SCENE 02', 'INT. SAM SPIEGEL FILM SCHOOL, JERUSALEM - NIGHT']],
       h2a: 'The kind that run on their own',
       a: [
         'At Berger BI Consulting I build the systems a business is missing, from the first requirements meeting to something people use every day. Most companies already run on an ERP like SAP or Priority, and a lot of the real work still happens around it, in spreadsheets, WhatsApp messages and phone calls. That gap is where I work: I connect to what the company already has and build the piece that is missing.',
-        'A machining plant that grew from 8 to 40 people moved from paper routing cards to one system on top of SAP. An aviation company’s sales reports became a web app that refreshes itself, with revenue that matches the client’s own books to the shekel. And inside our own company I set up B-CORE, the system the team runs on every day. <a href="/work.html">More in Selected work</a>.',
+        'A machining plant that grew from 8 to 40 people moved from paper routing cards to one system on top of SAP. An aviation company’s sales reports became a web app that refreshes itself, with revenue that matches the client’s own books to the shekel. And inside our own company I set up <span class="nw">B-CORE</span>, the system the team runs on every day. <a href="/work.html">More in Selected work</a>.',
         'My background is data and product. Before Berger I was a data and product analyst in the IDF. Today AI agents write most of the code, and most of my time goes into the business problem and into making sure the numbers are right.',
       ],
       h2b: 'The kind you shoot',
@@ -536,11 +585,13 @@ html[lang=he] .doc h2{letter-spacing:0;text-transform:none}
       header: `<header class="top"><a href="/he/">אורי בורשטיין</a><a class="lang" href="/about.html" lang="en" hreflang="en">English</a><span class="en" lang="en" dir="ltr">Ori Burstein</span></header>`,
       h1: ['אורי', 'בורשטיין'], status: 'תסריטאי. מפתח אוטומציה <span class="nw">ו-AI</span> ב-Berger BI Consulting.',
       lead: 'אני כותב שני סוגים של סקריפטים: כאלה שמצלמים, וכאלה שרצים לבד.',
+      phr: ['כאלה שמצלמים', 'כאלה שרצים לבד'],
+      sc: [['סצנה 01', 'פנים. Berger BI Consulting - יום'], ['סצנה 02', 'פנים. בית הספר סם שפיגל, ירושלים - לילה']],
       h2a: 'כאלה שרצים לבד',
       a: [
         'ב-Berger BI Consulting אני בונה את המערכות שחסרות לעסק, מהפגישה הראשונה על הדרישות ועד משהו שאנשים עובדים איתו כל יום. רוב החברות כבר עובדות עם ERP כמו SAP או Priority, ועדיין הרבה מהעבודה האמיתית קורית מסביב: בגיליונות, בהודעות וואטסאפ ובטלפון. שם אני עובד. אני מתחבר למה שכבר יש בחברה ובונה את החלק שחסר.',
-        'מפעל לעיבוד שבבי שגדל מ-8 ל-40 עובדים עבר מכרטיסי עבודה מנייר למערכת אחת שיושבת על SAP. דוחות המכירות של חברת תעופה הפכו לאפליקציה שמתעדכנת לבד, וההכנסות בה מתאימות לספרים של הלקוח עד השקל. ובתוך החברה שלנו הקמתי את B-CORE, המערכת שהצוות עובד בה כל יום. <a href="/work.html" hreflang="en">עוד בעבודות נבחרות</a> (באנגלית).',
-        'הרקע שלי הוא דאטה ומוצר. לפני ברגר הייתי אנליסט נתונים ומוצר בצה״ל. היום סוכני AI כותבים את רוב הקוד, ורוב הזמן שלי הולך לבעיה העסקית ולוודא שהמספרים נכונים.',
+        'מפעל לעיבוד שבבי שגדל מ-8 ל-40 עובדים עבר מכרטיסי עבודה מנייר למערכת אחת שיושבת על SAP. דוחות המכירות של חברת תעופה הפכו לאפליקציה שמתעדכנת לבד, וההכנסות בה מתאימות לספרים של הלקוח עד השקל. ובתוך החברה שלנו הקמתי את <span class="nw">B-CORE</span>, המערכת שהצוות עובד בה כל יום. <a href="/work.html" hreflang="en">עוד בעבודות נבחרות</a> (באנגלית).',
+        'הרקע שלי הוא דאטה ומוצר. לפני ברגר הייתי אנליסט נתונים ומוצר בצה"ל. היום סוכני AI כותבים את רוב הקוד, ורוב הזמן שלי הולך לבעיה העסקית ולוודא שהמספרים נכונים.',
       ],
       h2b: 'כאלה שמצלמים',
       b: [
@@ -573,13 +624,7 @@ html[lang=he] .doc h2{letter-spacing:0;text-transform:none}
     <h1><span class="w"><span class="clip"><span class="t">${t.h1[0]}</span></span></span> <span class="w"><span class="clip"><span class="t" style="--d:.09s">${t.h1[1]}</span></span><svg class="ulh" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"${he ? ' style="transform:scaleX(-1)"' : ''}><path class="ink" d="${mk.d}"/></svg></span></h1>
     <p class="status">${t.status}</p>
   </section>
-  <div class="doc">
-    <p class="lead">${t.lead}</p>
-    <h2>${t.h2a}</h2>
-    ${t.a.map((p) => `<p>${p}</p>`).join('\n    ')}
-    <h2>${t.h2b}</h2>
-    ${t.b.map((p) => `<p>${p}</p>`).join('\n    ')}
-  </div>
+  ${aboutDoc(t, he)}
   <nav class="more" aria-label="${t.nav}">
     ${t.rows.map(([label, desc, href, ext], i) => row({ i, n: '0' + (i + 1), label: esc(label), desc: esc(desc), href, ext, cls: href.startsWith('mailto') ? 'mail' : '', copyLang: lang })).join('\n    ')}
   </nav>
@@ -587,7 +632,7 @@ html[lang=he] .doc h2{letter-spacing:0;text-transform:none}
 <footer>${siteNav(lang, 'about')}${a11yGroup(lang)}<span>© ${YEAR}</span></footer>`;
     let html = page({
       lang, dir: he ? 'rtl' : 'ltr', skip: he ? 'דילוג לתוכן' : 'Skip to content',
-      title: t.title, desc: t.desc, canonical: t.url, css: aboutCss, body,
+      title: t.title, desc: t.desc, canonical: t.url, css: aboutCss + aboutVCss, body,
       head: `<link rel="alternate" hreflang="${lang}" href="${t.url}"><link rel="alternate" hreflang="${he ? 'en' : 'he'}" href="${t.twin}"><link rel="alternate" hreflang="x-default" href="${SITE}/about.html">
 <meta property="og:site_name" content="Ori Burstein">
 <meta property="og:type" content="profile">
