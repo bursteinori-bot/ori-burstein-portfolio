@@ -20,6 +20,7 @@
 @font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/plex-sans-hebrew-400-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
 @font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/plex-sans-hebrew-500-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
 @font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/plex-sans-hebrew-700-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}</style>
+<link rel="alternate" hreflang="en" href="https://oriburstein.com/"><link rel="alternate" hreflang="he" href="https://oriburstein.com/he/"><link rel="alternate" hreflang="x-default" href="https://oriburstein.com/">
 <script>(function(){try{var d=document.documentElement,s=location.search,q=s.match(/[?&]intro=(type|none)\b/),m=q?q[1]:'type',mo=localStorage.getItem('motion');
 if(!q&&sessionStorage.getItem('introSeen'))m='none';if(/[?&]still\b/.test(s)||mo==='off'||(!mo&&matchMedia('(prefers-reduced-motion: reduce)').matches))m='none';
 if(m!=='none')d.classList.add('intro-'+m);}catch(e){}})();</script>
@@ -68,7 +69,11 @@ if(m!=='none')d.classList.add('intro-'+m);}catch(e){}})();</script>
         "@type": "Person",
         "@id": "https://oriburstein.com/#ori",
         "name": "Ori Burstein",
-        "alternateName": "אורי בורשטיין",
+        "alternateName": [
+          "אורי בורשטיין",
+          "אורי בורשטין",
+          "Ori Burshtein"
+        ],
         "url": "https://oriburstein.com/",
         "description": "Screenwriter. Automation & AI Developer at Berger BI Consulting.",
         "jobTitle": [
@@ -214,6 +219,7 @@ html.reveal .rv.in{opacity:1;transform:none}
 .slug .no{color:var(--red-text);font-variant-numeric:tabular-nums;letter-spacing:.06em}
 :root{--L:min(12vw,19vh)}
 .hero{margin-top:clamp(40px,9vh,110px)}
+.top .lang{color:var(--muted);border-bottom:1px solid var(--rule)}.top .lang:hover{color:var(--ink)}
 .hero{position:relative}
 .hero>*:not(.obj3d){position:relative;z-index:1}
 .obj3d{position:absolute;inset-inline-end:-2vw;top:50%;translate:0 -54%;width:min(34vw,600px);aspect-ratio:1;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
@@ -288,7 +294,7 @@ html.intro-type .hero .status{animation-delay:3.35s!important}
   <feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
   <feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/></filter></svg>
 <div class="lens" aria-hidden="true"></div>
-<header class="top"><span class="en">Ori Burstein</span><span lang="he" dir="rtl">אורי בורשטיין</span></header>
+<header class="top"><span class="en">Ori Burstein</span><a class="lang" href="/he/" lang="he" hreflang="he">עברית</a><span lang="he" dir="rtl">אורי בורשטיין</span></header>
 <main>
   <section class="hero">
     <div class="obj3d" data-name="inkglass" aria-hidden="true"><canvas></canvas></div>

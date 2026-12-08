@@ -195,7 +195,8 @@ const MOTION_BTN = `<button class="motion" type="button" aria-pressed="true" lan
 
 // ── 1. home: "I write scripts." ──
 seq = 0;
-const homeHead = `<script>(function(){try{var d=document.documentElement,s=location.search,q=s.match(/[?&]intro=(type|none)\\b/),m=q?q[1]:'${INTRO}',mo=localStorage.getItem('motion');
+const homeHead = `<link rel="alternate" hreflang="en" href="${SITE}/"><link rel="alternate" hreflang="he" href="${SITE}/he/"><link rel="alternate" hreflang="x-default" href="${SITE}/">
+<script>(function(){try{var d=document.documentElement,s=location.search,q=s.match(/[?&]intro=(type|none)\\b/),m=q?q[1]:'${INTRO}',mo=localStorage.getItem('motion');
 if(!q&&sessionStorage.getItem('introSeen'))m='none';if(/[?&]still\\b/.test(s)||mo==='off'||(!mo&&matchMedia('(prefers-reduced-motion: reduce)').matches))m='none';
 if(m!=='none')d.classList.add('intro-'+m);}catch(e){}})();</script>
 <meta property="og:site_name" content="Ori Burstein">
@@ -222,7 +223,7 @@ ${JSON.stringify({
       '@type': 'ProfilePage', '@id': SITE + '/#profile', url: SITE + '/', isPartOf: { '@id': SITE + '/#website' },
       dateModified: new Date().toISOString().slice(0, 10),
       mainEntity: {
-        '@type': 'Person', '@id': SITE + '/#ori', name: 'Ori Burstein', alternateName: 'אורי בורשטיין', url: SITE + '/',
+        '@type': 'Person', '@id': SITE + '/#ori', name: 'Ori Burstein', alternateName: ['אורי בורשטיין', 'אורי בורשטין', 'Ori Burshtein'], url: SITE + '/',
         description: 'Screenwriter. Automation & AI Developer at Berger BI Consulting.',
         jobTitle: ['Screenwriter', 'Automation & AI Developer'],
         worksFor: { '@type': 'Organization', name: 'Berger BI Consulting', url: 'https://bergerbiconsulting.com' },
@@ -239,6 +240,7 @@ ${JSON.stringify({
 const homeCss = `
 :root{--L:min(12vw,19vh)}
 .hero{margin-top:clamp(40px,9vh,110px)}
+.top .lang{color:var(--muted);border-bottom:1px solid var(--rule)}.top .lang:hover{color:var(--ink)}
 .hero{position:relative}
 .hero>*:not(.obj3d){position:relative;z-index:1}
 .obj3d{position:absolute;inset-inline-end:-2vw;top:50%;translate:0 -54%;width:min(34vw,600px);aspect-ratio:1;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
@@ -301,7 +303,7 @@ const home = page({
   title: 'Ori Burstein - Screenwriter & Automation/AI Developer',
   desc: 'Ori Burstein (אורי בורשטיין) writes scripts: the kind you shoot and the kind that run on their own. Short stories in Hebrew and English, selected work, and how to reach me.',
   canonical: SITE + '/', head: homeHead, css: homeCss, lensFilter: true,
-  body: `${HEADER_EN}
+  body: `<header class="top"><span class="en">Ori Burstein</span><a class="lang" href="/he/" lang="he" hreflang="he">עברית</a><span lang="he" dir="rtl">אורי בורשטיין</span></header>
 <main>
   <section class="hero">
     <div class="obj3d" data-name="${OBJ3D}" aria-hidden="true"><canvas></canvas></div>
@@ -328,6 +330,60 @@ const home = page({
 <footer>${siteNav('en', 'home')}${a11yGroup('en')}<span>© ${YEAR}</span></footer>`,
 });
 fs.writeFileSync(path.join(ROOT, 'index.html'), home);
+
+// ── 1a. /he/: the home page in Hebrew (Hebrew searches for "אורי בורשטיין" land here) ──
+{
+  seq = 110;
+  const INTRO_JS = homeHead.slice(0, homeHead.indexOf('<meta property="og:site_name"'));
+  const heHead = INTRO_JS + `<link rel="alternate" hreflang="en" href="${SITE}/"><link rel="alternate" hreflang="he" href="${SITE}/he/"><link rel="alternate" hreflang="x-default" href="${SITE}/">
+<meta property="og:site_name" content="Ori Burstein">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="אורי בורשטיין - I write scripts.">
+<meta property="og:description" content="כאלה שרצים לבד, וכאלה שמצלמים. תסריטאי ומפתח אוטומציה ו-AI.">
+<meta property="og:url" content="${SITE}/he/">
+<meta property="og:image" content="${OG_IMAGE}">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': SITE + '/he/#profile', url: SITE + '/he/', inLanguage: 'he', isPartOf: { '@id': SITE + '/#website' }, mainEntity: { '@id': SITE + '/#ori' } })}</script>
+`;
+  const heCss = homeCss + `
+.lbl,.desc,.glabel,.sitenav a,.a11y button{unicode-bidi:plaintext;text-align:left}
+.note>span[lang=he]{font-style:normal;font-weight:500}
+.top .lang{color:var(--muted);border-bottom:1px solid var(--rule)}.top .lang:hover{color:var(--ink)}`;
+  const heHome = page({
+    lang: 'he', dir: 'ltr', skip: 'דילוג לקישורים',  // same layout and direction as the English page; Hebrew text runs right-to-left inside each line
+    title: 'אורי בורשטיין - תסריטאי ומפתח אוטומציה ו-AI',
+    desc: 'אורי בורשטיין, תסריטאי ומפתח אוטומציה ו-AI. כותב סקריפטים: כאלה שמצלמים, וכאלה שרצים לבד. סיפורים קצרים בעברית ובאנגלית, עבודות נבחרות ודרכים ליצירת קשר.',
+    canonical: SITE + '/he/', head: heHead, css: heCss, lensFilter: true,
+    body: `<header class="top"><span class="en" lang="en">Ori Burstein</span><a class="lang" href="/" lang="en" hreflang="en">English</a><span>אורי בורשטיין</span></header>
+<main>
+  <section class="hero">
+    <div class="obj3d" data-name="${OBJ3D}" aria-hidden="true"><canvas></canvas></div>
+    <h1 lang="en"><span class="vh">I write scripts: <span lang="he">כאלה שרצים לבד, וכאלה שמצלמים.</span></span><span class="w">${letters('I write', 0.05)}</span><span class="w scripts">${letters('scripts.', 0.32)}<span class="note n1" aria-hidden="true">${NOTE_TOP}<span lang="he" dir="rtl">כאלה שרצים לבד</span></span><span class="note n2" aria-hidden="true">${NOTE_BOT}<span lang="he" dir="rtl">וכאלה שמצלמים</span></span></span></h1>
+    <p class="status" dir="rtl" style="width:max-content;max-width:100%">תסריטאי · מפתח אוטומציה ו-AI ב-<span lang="en" dir="ltr">Berger BI Consulting</span></p>
+  </section>
+  <div class="cols" id="links">
+    <nav class="g-write" aria-label="כתיבה"><div class="glabel" style="--i:0">כתיבה</div>
+      ${row({ i: 1, n: '01', label: 'סיפורים קצרים', he: true, desc: 'פרוזה בעברית', href: '/stories/', ext: false, vt: 'stories-title' })}
+      ${row({ i: 2, n: '02', label: 'Short stories', desc: 'הסיפורים באנגלית', href: '/en/stories/', ext: false })}
+      ${row({ i: 3, n: '03', label: 'תסריטים', he: true, desc: 'לקריאה לפי בקשה', href: `mailto:${EMAIL}?subject=${encodeURIComponent('תסריט')}`, ext: false })}
+      ${row({ i: 4, n: '04', label: 'Instagram', desc: '@ori.burstein', href: 'https://www.instagram.com/ori.burstein/' })}
+    </nav>
+    <nav class="g-build" aria-label="בנייה"><div class="glabel" style="--i:5">בנייה</div>
+      ${row({ i: 6, n: '05', label: 'LinkedIn', desc: 'העבודה, בפירוט', href: 'https://www.linkedin.com/in/oriburstein' })}
+      ${row({ i: 7, n: '06', label: 'Berger BI Consulting', desc: 'איפה שאני בונה', href: 'https://bergerbiconsulting.com' })}
+      ${row({ i: 8, n: '07', label: 'עבודות נבחרות', he: true, desc: 'שלוש מערכות שרצות לבד (באנגלית)', href: '/work.html', ext: false, vt: 'work-title' })}
+    </nav>
+    <nav class="g-say" aria-label="יצירת קשר"><div class="glabel" style="--i:9">דברו איתי</div>
+      ${row({ i: 10, n: '08', label: EMAIL, desc: 'מייל', href: `mailto:${EMAIL}`, ext: false, cls: 'mail' })}
+    </nav>
+  </div>
+</main>
+<footer>${siteNav('he', 'home')}${a11yGroup('he')}<span>© ${YEAR}</span></footer>`,
+  });
+  fs.mkdirSync(path.join(ROOT, 'he'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'he', 'index.html'), heHome.replace('(opens in a new tab)', '(נפתח בכרטיסייה חדשה)').replace(/<span class="vh"> \(opens in a new tab\)<\/span>/g, '<span class="vh"> (נפתח בכרטיסייה חדשה)</span>'));
+}
 
 // ── 1b. /work.html: "Scripts that run on their own." ──
 // Clients stay unnamed. Facts follow the approved LinkedIn profile; Ori to confirm before publishing.
@@ -627,9 +683,9 @@ ${byDate.map((d) => `  <item>
 
 // ── 4. sitemap.xml ──
 const today = new Date().toISOString().slice(0, 10);
-const urls = [[SITE + '/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], [SITE + '/work.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)]), ...(Object.keys(EN_LIST).length ? [[SITE + '/en/stories/', today]] : []), ...stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/en/stories/${d.id}.html`, iso(d.date)])];
+const urls = [[SITE + '/', today], [SITE + '/he/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], [SITE + '/work.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)]), ...(Object.keys(EN_LIST).length ? [[SITE + '/en/stories/', today]] : []), ...stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/en/stories/${d.id}.html`, iso(d.date)])];
 // he/en pairs: each story and the story list point to their other-language twin (hreflang in the sitemap)
-const PAIRS = { [SITE + '/stories/']: SITE + '/en/stories/', ...Object.fromEntries(stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/stories/${d.id}.html`, `${SITE}/en/stories/${d.id}.html`])) };
+const PAIRS = { [SITE + '/he/']: SITE + '/', [SITE + '/stories/']: SITE + '/en/stories/', ...Object.fromEntries(stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/stories/${d.id}.html`, `${SITE}/en/stories/${d.id}.html`])) };
 const twinOf = (loc) => PAIRS[loc] ? [loc, PAIRS[loc]] : Object.entries(PAIRS).find(([, en]) => en === loc) || null;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

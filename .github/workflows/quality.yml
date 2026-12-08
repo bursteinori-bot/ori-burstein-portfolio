@@ -22,7 +22,7 @@ jobs:
           node-version: 22
 
       - name: HTML is valid
-        run: npx --yes html-validate@9 index.html work.html 404.html accessibility.html "stories/*.html" "en/stories/*.html"
+        run: npx --yes html-validate@9 index.html he/index.html work.html 404.html accessibility.html "stories/*.html" "en/stories/*.html"
 
       - name: No broken links
         uses: lycheeverse/lychee-action@v2
