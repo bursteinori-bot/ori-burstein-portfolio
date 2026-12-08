@@ -225,17 +225,17 @@ if(m!=='none')d.classList.add('intro-'+m);}catch(e){}})();</script>
 <meta property="og:site_name" content="Ori Burstein">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Ori Burstein - I write scripts.">
-<meta property="og:description" content="The kind that run on their own, and the kind you shoot. Screenwriter. Automation & AI Developer at Berger BI Consulting.">
+<meta property="og:description" content="The kind you shoot, and the kind that run on their own. Screenwriter. Automation & AI Developer at Berger BI Consulting.">
 <meta property="og:url" content="${SITE}/">
 <meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="I write scripts. The kind that run on their own. The kind you shoot.">
+<meta property="og:image:alt" content="I write scripts. The kind you shoot. The kind that run on their own.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="he_IL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ori Burstein - I write scripts.">
-<meta name="twitter:description" content="The kind that run on their own, and the kind you shoot.">
+<meta name="twitter:description" content="The kind you shoot, and the kind that run on their own.">
 <meta name="twitter:image" content="${OG_IMAGE}">
 <script type="application/ld+json">
 ${JSON.stringify({
@@ -300,8 +300,8 @@ html.refract .lens{-webkit-backdrop-filter:url(#liquid) brightness(1.08) saturat
 @media (hover:none),(pointer:coarse){.lens{display:none}}
 @media (hover:hover) and (pointer:fine){
   .note{pointer-events:auto;cursor:default}
-  body:has(.n1:hover) .cols nav:not(.g-build),body:has(.n2:hover) .cols nav:not(.g-write){opacity:.22}
-  body:has(.g-build:hover) .n2,body:has(.g-write:hover) .n1{opacity:.25}
+  body:has(.n1:hover) .cols nav:not(.g-write),body:has(.n2:hover) .cols nav:not(.g-build){opacity:.22}
+  body:has(.g-build:hover) .n1,body:has(.g-write:hover) .n2{opacity:.25}
   .note:hover .hand{animation:redraw .55s cubic-bezier(.45,.1,.3,1) both}
 }
 /* ── entrance A: the headline types itself ── */
@@ -332,7 +332,7 @@ const home = page({
 <main>
   <section class="hero">
     <div class="obj3d" data-name="${OBJ3D}" aria-hidden="true"><canvas></canvas></div>
-    <h1><span class="vh">I write scripts: the kind that run on their own, and the kind you shoot.</span><span class="w">${letters('I write', 0.05)}</span><span class="w scripts">${letters('scripts.', 0.32)}<span class="note n1" aria-hidden="true">${NOTE_TOP}<span>the kind that run on their own</span></span><span class="note n2" aria-hidden="true">${NOTE_BOT}<span>the kind you shoot</span></span></span></h1>
+    <h1><span class="vh">I write scripts: the kind you shoot, and the kind that run on their own.</span><span class="w">${letters('I write', 0.05)}</span><span class="w scripts">${letters('scripts.', 0.32)}<span class="note n1" aria-hidden="true">${NOTE_TOP}<span>the kind you shoot</span></span><span class="note n2" aria-hidden="true">${NOTE_BOT}<span>the kind that run on their own</span></span></span></h1>
     <p class="status">Screenwriter · Automation &amp; AI Developer at Berger BI Consulting</p>
   </section>
   <div class="cols" id="links">
@@ -342,13 +342,13 @@ const home = page({
       ${row({ i: 3, n: '03', label: 'Screenplays', desc: 'Read on request', href: `mailto:${EMAIL}?subject=Screenplay`, ext: false })}
       ${row({ i: 4, n: '04', label: 'Instagram', desc: '@ori.burstein', href: 'https://www.instagram.com/ori.burstein/' })}
     </nav>
-    <nav class="g-build" aria-label="Build"><div class="glabel" style="--i:5">Build</div>
-      ${row({ i: 6, n: '05', label: 'LinkedIn', desc: 'The work, in detail', href: 'https://www.linkedin.com/in/oriburstein' })}
-      ${row({ i: 7, n: '06', label: 'Berger BI Consulting', desc: 'Where I build it', href: 'https://bergerbiconsulting.com' })}
-      ${row({ i: 8, n: '07', label: 'Selected work', desc: 'Three systems that run on their own', href: 'work.html', ext: false, vt: 'work-title' })}
+    <nav class="g-say" aria-label="Contact"><div class="glabel" style="--i:5">Say hi</div>
+      ${row({ i: 6, n: '05', label: EMAIL, desc: 'Email', href: `mailto:${EMAIL}`, ext: false, cls: 'mail' })}
     </nav>
-    <nav class="g-say" aria-label="Contact"><div class="glabel" style="--i:9">Say hi</div>
-      ${row({ i: 10, n: '08', label: EMAIL, desc: 'Email', href: `mailto:${EMAIL}`, ext: false, cls: 'mail' })}
+    <nav class="g-build" aria-label="Build"><div class="glabel" style="--i:7">Build</div>
+      ${row({ i: 8, n: '06', label: 'LinkedIn', desc: 'The work, in detail', href: 'https://www.linkedin.com/in/oriburstein' })}
+      ${row({ i: 9, n: '07', label: 'Berger BI Consulting', desc: 'Where I build it', href: 'https://bergerbiconsulting.com' })}
+      ${row({ i: 10, n: '08', label: 'Selected work', desc: 'Three systems that run on their own', href: 'work.html', ext: false, vt: 'work-title' })}
     </nav>
   </div>
 </main>
@@ -364,7 +364,7 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), home);
 <meta property="og:site_name" content="Ori Burstein">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="אורי בורשטיין - I write scripts.">
-<meta property="og:description" content="כאלה שרצים לבד, וכאלה שמצלמים. אורי בורשטיין, תסריטאי ומפתח אוטומציה ו-AI ב-Berger BI Consulting: סיפורים קצרים, עבודות נבחרות ודרכים ליצירת קשר.">
+<meta property="og:description" content="כאלה שמצלמים, וכאלה שרצים לבד. אורי בורשטיין, תסריטאי ומפתח אוטומציה ו-AI ב-Berger BI Consulting: סיפורים קצרים, עבודות נבחרות ודרכים ליצירת קשר.">
 <meta property="og:url" content="${SITE}/he/">
 <meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:locale" content="he_IL">
@@ -383,7 +383,7 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), home);
 <main>
   <section class="hero">
     <div class="obj3d" data-name="${OBJ3D}" aria-hidden="true"><canvas></canvas></div>
-    <h1 lang="en"><span class="vh">I write scripts: the kind that run on their own, and the kind you shoot.</span><span class="w">${letters('I write', 0.05)}</span><span class="w scripts">${letters('scripts.', 0.32)}<span class="note n1" aria-hidden="true">${NOTE_TOP}<span>the kind that run on their own</span></span><span class="note n2" aria-hidden="true">${NOTE_BOT}<span>the kind you shoot</span></span></span></h1>
+    <h1 lang="en"><span class="vh">I write scripts: the kind you shoot, and the kind that run on their own.</span><span class="w">${letters('I write', 0.05)}</span><span class="w scripts">${letters('scripts.', 0.32)}<span class="note n1" aria-hidden="true">${NOTE_TOP}<span>the kind you shoot</span></span><span class="note n2" aria-hidden="true">${NOTE_BOT}<span>the kind that run on their own</span></span></span></h1>
     <p class="status" dir="rtl" style="width:max-content;max-width:100%">תסריטאי · מפתח אוטומציה ו-AI ב-<span lang="en" dir="ltr">Berger BI Consulting</span></p>
   </section>
   <div class="cols" id="links">
@@ -393,13 +393,13 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), home);
       ${row({ i: 3, n: '03', label: 'תסריטים', he: true, desc: 'לקריאה לפי בקשה', href: `mailto:${EMAIL}?subject=${encodeURIComponent('תסריט')}`, ext: false })}
       ${row({ i: 4, n: '04', label: 'Instagram', desc: '@ori.burstein', href: 'https://www.instagram.com/ori.burstein/' })}
     </nav>
-    <nav class="g-build" aria-label="בנייה"><div class="glabel" style="--i:5">בנייה</div>
-      ${row({ i: 6, n: '05', label: 'LinkedIn', desc: 'העבודה, בפירוט', href: 'https://www.linkedin.com/in/oriburstein' })}
-      ${row({ i: 7, n: '06', label: 'Berger BI Consulting', desc: 'איפה שאני בונה', href: 'https://bergerbiconsulting.com' })}
-      ${row({ i: 8, n: '07', label: 'עבודות נבחרות', he: true, desc: 'שלוש מערכות שרצות לבד', href: '/he/work.html', ext: false, vt: 'work-title' })}
+    <nav class="g-say" aria-label="יצירת קשר"><div class="glabel" style="--i:5">דברו איתי</div>
+      ${row({ i: 6, n: '05', label: EMAIL, desc: 'מייל', href: `mailto:${EMAIL}`, ext: false, cls: 'mail', copyLang: 'he' })}
     </nav>
-    <nav class="g-say" aria-label="יצירת קשר"><div class="glabel" style="--i:9">דברו איתי</div>
-      ${row({ i: 10, n: '08', label: EMAIL, desc: 'מייל', href: `mailto:${EMAIL}`, ext: false, cls: 'mail', copyLang: 'he' })}
+    <nav class="g-build" aria-label="בנייה"><div class="glabel" style="--i:7">בנייה</div>
+      ${row({ i: 8, n: '06', label: 'LinkedIn', desc: 'העבודה, בפירוט', href: 'https://www.linkedin.com/in/oriburstein' })}
+      ${row({ i: 9, n: '07', label: 'Berger BI Consulting', desc: 'איפה שאני בונה', href: 'https://bergerbiconsulting.com' })}
+      ${row({ i: 10, n: '08', label: 'עבודות נבחרות', he: true, desc: 'שלוש מערכות שרצות לבד', href: '/he/work.html', ext: false, vt: 'work-title' })}
     </nav>
   </div>
 </main>
@@ -969,7 +969,7 @@ h1{font-size:160px}
 .foot{position:absolute;left:72px;right:72px;bottom:52px;display:flex;justify-content:space-between;font-size:22px;color:var(--muted);font-weight:500}
 .foot .en{letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 </style></head><body>${ROUGH}<div class="frame">
-<h1><span class="w">I write</span><span class="w scripts">scripts.<span class="note n1">${NOTE_TOP}<span>the kind that run on their own</span></span><span class="note n2">${NOTE_BOT}<span>the kind you shoot</span></span></span></h1>
+<h1><span class="w">I write</span><span class="w scripts">scripts.<span class="note n1">${NOTE_TOP}<span>the kind you shoot</span></span><span class="note n2">${NOTE_BOT}<span>the kind that run on their own</span></span></span></h1>
 <div class="foot"><span class="en">Ori Burstein</span><span>oriburstein.com</span></div>
 </div></body></html>`);
 
