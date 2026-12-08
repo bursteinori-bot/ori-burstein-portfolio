@@ -639,7 +639,9 @@ html.reveal .v-split .rv.in .hand{stroke-dashoffset:0}
 <meta property="og:title" content="${esc(t.title)}">
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:url" content="${t.url}">
-<meta property="og:image" content="${OG_IMAGE}">
+<meta property="og:image" content="${SITE}/stories/og/${he ? 'about' : 'about-en'}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="${he ? 'he_IL' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -936,6 +938,24 @@ h1 svg{position:absolute;right:-1%;width:102%;bottom:-.12em;height:.17em;overflo
 <div class="foot"><span class="me">אורי בורשטיין</span><span>${meta}</span><span class="url">oriburstein.com</span></div>
 </div></body></html>`);
 });
+
+// share cards for the About pages (rendered by render-images.sh into stories/og/about.png and about-en.png)
+for (const [file, he] of [['about', true], ['about-en', false]]) {
+  const br = brush(he ? 41 : 97);
+  fs.writeFileSync(path.join(__dirname, 'og', file + '.html'), `<!DOCTYPE html><html lang="${he ? 'he' : 'en'}" dir="${he ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">${FONTS_GF}<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#121212;color:#F2EDE1;font-family:${he ? "'IBM Plex Sans Hebrew','IBM Plex Sans'" : "'IBM Plex Sans','IBM Plex Sans Hebrew'"},sans-serif}
+.f{position:relative;box-sizing:border-box;width:1200px;height:630px;padding:64px 76px;display:flex;flex-direction:column}
+.slug{font-size:26px;font-weight:500;color:#9A9488;display:flex;gap:18px}.slug b{color:#F05F42;font-weight:500}
+h1{margin:auto 0 0;font-size:132px;line-height:1.02;font-weight:700;position:relative;width:fit-content;letter-spacing:${he ? '0' : '-.02em'}}
+h1 svg{position:absolute;${he ? 'right' : 'left'}:-1%;width:102%;bottom:-.1em;height:.16em;overflow:visible${he ? ';transform:scaleX(-1)' : ''}}
+.foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:58px;font-size:26px;color:#9A9488;font-weight:500}
+.foot .me{color:#F2EDE1}.foot .url{direction:ltr}
+</style></head><body><div class="f">
+<div class="slug"><b>${he ? 'אודות' : 'About'}</b><span>${he ? 'כאלה שמצלמים, וכאלה שרצים לבד.' : 'The kind you shoot, and the kind that run on their own.'}</span></div>
+<h1>${he ? 'אורי בורשטיין' : 'Ori Burstein'}<svg viewBox="0 0 300 60" preserveAspectRatio="none"><path fill="#E2472C" d="${br.d}"/></svg></h1>
+<div class="foot"><span class="me">${he ? 'תסריטאי · מפתח אוטומציה ו-AI' : 'Screenwriter · Automation &amp; AI Developer'}</span><span class="url">oriburstein.com</span></div>
+</div></body></html>`);
+}
 
 // ── 6. icon source (render to favicon-32.png and apple-touch-icon.png) ──
 fs.writeFileSync(path.join(__dirname, 'icon.html'), `<!DOCTYPE html><html><head><meta charset="utf-8">${FONTS_GF}<style>
