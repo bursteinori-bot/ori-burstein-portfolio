@@ -64,6 +64,9 @@ h1 .ul{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.1em;height:.
 .next .ul .draw{stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--ease)}
 .next:hover .ul .draw,.next:focus-visible .ul .draw{stroke-dashoffset:0}
 .next:hover .arr{color:var(--red-text)}
+.bio{max-width:34em;margin:clamp(48px,8vh,88px) 0 0;padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);line-height:1.6}
+.bio .who{color:var(--ink);font-weight:500;border-bottom:1px solid var(--red)}
+.bio .who:hover{color:var(--red-text)}
 footer{display:flex;justify-content:space-between;gap:16px;color:var(--muted);padding-top:40px;margin-top:auto}
 .motion{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer}
 @media (max-width:900px){h1{font-size:13vw}.head{margin-top:9vh}}
@@ -140,6 +143,12 @@ html.reveal .shot.rv.in figure{clip-path:inset(0)}
 html.reveal .shot.rv>div{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) .35s,transform .9s var(--ease) .35s}
 html.reveal .shot.rv.in>div{opacity:1;transform:none}`;
 
+// A short note about the writer under every story: who wrote it, and a link to the About page.
+function bio(he) {
+  return he
+    ? `<aside class="bio" aria-label="על הכותב"><p><a class="who" href="/he/about.html">אורי בורשטיין</a> כותב סיפורים קצרים ותסריטים, ולומד תסריטאות בבית הספר לקולנוע ולטלוויזיה סם שפיגל. ביום הוא בונה מערכות שרצות לבד.</p></aside>`
+    : `<aside class="bio" aria-label="About the writer"><p><a class="who" href="/about.html">Ori Burstein</a> writes short stories and screenplays and studies screenwriting at the Sam Spiegel Film &amp; Television School. By day he builds systems that run on their own.</p></aside>`;
+}
 const T = {
   he: { scene: 'סצנה', all: 'כל הסיפורים', next: 'הסיפור הבא', cont: 'המשך קריאה', skip: 'דילוג לטקסט', size: 'גודל טקסט', smaller: 'הקטנת טקסט', bigger: 'הגדלת טקסט', A: 'א',
     name: 'אורי בורשטיין', who: ['הוא', 'היא'], stamps: ['נתקבל', 'נתקבל · דחוף', 'טופל'], parts: ['א׳', 'ב׳'], shot: 'שוט', other: 'English', otherLang: 'en', locale: 'he_IL' },
@@ -202,7 +211,7 @@ function storyPage(d, i, all, { SITE, OG_IMAGE, ICONS, FONTS, lang = 'he', alt =
   const url = `${SITE}${base}${d.id}.html`;
   const image = `${SITE}/stories/og/${d.id}${he ? '' : '-en'}.png`;
   const ld = { '@context': 'https://schema.org', '@type': d.shots ? 'CreativeWork' : 'ShortStory', name: d.title, headline: d.title, description: d.teaser, inLanguage: lang, url,
-    author: { '@type': 'Person', name: 'Ori Burstein', alternateName: 'אורי בורשטיין', url: SITE + '/' } };
+    author: { '@type': 'Person', '@id': SITE + '/#ori', name: 'Ori Burstein', alternateName: 'אורי בורשטיין', url: SITE + '/' } };
   if (d.iso) ld.datePublished = d.iso;
   if (!he) ld.translationOfWork = { '@id': `${SITE}/stories/${d.id}.html` };
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -238,6 +247,7 @@ ${head(d, 7 + i, t)}
 <article class="text" id="text">
 ${shaped(d, t)}
 </article>
+${bio(he)}
 <nav class="end" aria-label="${t.cont}"><div class="glabel">${t.next}</div>
 <a class="next" href="${next.id}.html"><span class="t" style="view-transition-name:s-${next.id}">${esc(next.title)}${mark(59 + i, 'ul', 'nu')}</span><span class="d">${esc([next.genre, next.read].filter(Boolean).join(' · '))}</span>${ARROW}</a></nav>
 </main>
