@@ -76,7 +76,8 @@ h1 .ul{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.1em;height:.
 .bio{max-width:34em;margin:clamp(48px,8vh,88px) 0 0;padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);line-height:1.6}
 .bio .who{color:var(--ink);font-weight:500;border-bottom:1px solid var(--red)}
 .bio .who:hover{color:var(--red-text)}
-.share{margin-top:14px;font:inherit;font-size:var(--S);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--red);padding:6px 0;min-height:44px;cursor:pointer;transition:color .2s}
+.bio .acts{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:14px}
+.share{font:inherit;font-size:var(--S);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--red);padding:6px 0;min-height:44px;cursor:pointer;transition:color .2s}
 .share:hover{color:var(--red-text)}
 .share:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .share.done{color:var(--red-text)}
@@ -158,13 +159,17 @@ html.reveal .shot.rv>div{opacity:0;transform:translateY(16px);transition:opacity
 html.reveal .shot.rv.in>div{opacity:1;transform:none}`;
 
 // A short note about the writer under every story: who wrote it, and a link to the About page.
+const EMAIL = 'bursteinori@gmail.com';
 function bio(he, d, url) {
   const share = he
     ? `<button class="share" type="button" data-share="${url}" data-title="${esc(d.title)} - אורי בורשטיין" data-done="הקישור הועתק" data-story="${d.id}">שיתוף הסיפור</button>`
     : `<button class="share" type="button" data-share="${url}" data-title="${esc(d.title)} - Ori Burstein" data-done="Link copied" data-story="${d.id}">Share this story</button>`;
+  const write = he
+    ? `<a class="share" href="mailto:${EMAIL}?subject=${encodeURIComponent('על "' + d.title + '"')}">כתבו לי מה חשבתם</a>`
+    : `<a class="share" href="mailto:${EMAIL}?subject=${encodeURIComponent('About "' + d.title + '"')}">Tell me what you thought</a>`;
   return he
-    ? `<aside class="bio" aria-label="על הכותב"><p><a class="who" href="/he/about.html">אורי בורשטיין</a> כותב סיפורים קצרים ותסריטים, ולומד תסריטאות בבית הספר לקולנוע ולטלוויזיה סם שפיגל. ביום הוא בונה מערכות שרצות לבד.</p>${share}<span class="vh" role="status"></span></aside>`
-    : `<aside class="bio" aria-label="About the writer"><p><a class="who" href="/about.html">Ori Burstein</a> writes short stories and screenplays and studies screenwriting at the Sam Spiegel Film &amp; Television School. By day he builds systems that run on their own.</p>${share}<span class="vh" role="status"></span></aside>`;
+    ? `<aside class="bio" aria-label="על הכותב"><p><a class="who" href="/he/about.html">אורי בורשטיין</a> כותב סיפורים קצרים ותסריטים, ולומד תסריטאות בבית הספר לקולנוע ולטלוויזיה סם שפיגל. ביום הוא בונה מערכות שרצות לבד.</p><div class="acts">${write}${share}</div><span class="vh" role="status"></span></aside>`
+    : `<aside class="bio" aria-label="About the writer"><p><a class="who" href="/about.html">Ori Burstein</a> writes short stories and screenplays and studies screenwriting at the Sam Spiegel Film &amp; Television School. By day he builds systems that run on their own.</p><div class="acts">${write}${share}</div><span class="vh" role="status"></span></aside>`;
 }
 const T = {
   he: { scene: 'סצנה', all: 'כל הסיפורים', next: 'הסיפור הבא', cont: 'המשך קריאה', skip: 'דילוג לטקסט', size: 'גודל טקסט', smaller: 'הקטנת טקסט', bigger: 'הגדלת טקסט', A: 'א',

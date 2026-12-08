@@ -337,7 +337,7 @@ const home = page({
   </section>
   <div class="cols" id="links">
     <nav class="g-write" aria-label="Write"><div class="glabel" style="--i:0">Write</div>
-      ${row({ i: 1, n: '01', label: 'סיפורים קצרים', he: true, desc: 'Short stories, in Hebrew', href: 'stories/', ext: false, vt: 'stories-title' })}
+      ${row({ i: 1, n: '01', label: 'סיפורים קצרים', he: true, desc: `In Hebrew · newest: <span lang="he" dir="rtl">${esc(DATA[0].title)}</span>`, href: 'stories/', ext: false, vt: 'stories-title' })}
       ${Object.keys(EN_LIST).length ? row({ i: 2, n: '02', label: 'Short stories', desc: 'Translated from the Hebrew', href: 'en/stories/', ext: false }) : ''}
       ${row({ i: 3, n: '03', label: 'Screenplays', desc: 'Read on request', href: `mailto:${EMAIL}?subject=Screenplay`, ext: false })}
       ${row({ i: 4, n: '04', label: 'Instagram', desc: '@ori.burstein', href: 'https://www.instagram.com/ori.burstein/' })}
@@ -388,7 +388,7 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), home);
   </section>
   <div class="cols" id="links">
     <nav class="g-write" aria-label="כתיבה"><div class="glabel" style="--i:0">כתיבה</div>
-      ${row({ i: 1, n: '01', label: 'סיפורים קצרים', he: true, desc: 'פרוזה בעברית', href: '/stories/', ext: false, vt: 'stories-title' })}
+      ${row({ i: 1, n: '01', label: 'סיפורים קצרים', he: true, desc: `פרוזה בעברית · החדש: ${esc(DATA[0].title)}`, href: '/stories/', ext: false, vt: 'stories-title' })}
       ${row({ i: 2, n: '02', label: 'Short stories', desc: 'הסיפורים באנגלית', href: '/en/stories/', ext: false })}
       ${row({ i: 3, n: '03', label: 'תסריטים', he: true, desc: 'לקריאה לפי בקשה', href: `mailto:${EMAIL}?subject=${encodeURIComponent('תסריט')}`, ext: false })}
       ${row({ i: 4, n: '04', label: 'Instagram', desc: '@ori.burstein', href: 'https://www.instagram.com/ori.burstein/' })}
@@ -733,7 +733,7 @@ const markBrush = brush(7);
 const storyRows = stories.map((d, i) => {
   const meta = [d.cat, d.genre, d.date, d.read].filter(Boolean).map(esc).join('<span class="sep" aria-hidden="true">·</span>');
   return `<a class="row" style="--i:${i}" href="${d.id}.html" data-story="${d.id}"><span class="n">${String(i + 1).padStart(2, '0')}</span>` +
-    `<span class="lbl" style="view-transition-name:s-${d.id}">${esc(d.title)}${underline(true)}</span><span class="desc">${meta}</span>` +
+    `<span class="lbl" style="view-transition-name:s-${d.id}">${esc(d.title)}${underline(true)}</span><span class="desc">${meta}${i === 0 ? '<span class="readmark newmark">חדש</span>' : ''}</span>` +
     `<span class="teaser">${esc(d.teaser)}</span>${ARROW_IN}</a>`;
 }).join('\n    ');
 const storiesPage = page({
@@ -790,7 +790,7 @@ if (enStories.length) {
   const enRows = enStories.map((d, i) => {
     const meta = [d.cat, d.genre, d.date, d.read].filter(Boolean).map(esc).join('<span class="sep" aria-hidden="true">·</span>');
     return `<a class="row" style="--i:${i}" href="${d.id}.html" data-story="${d.id}"><span class="n">${String(i + 1).padStart(2, '0')}</span>` +
-      `<span class="lbl" style="view-transition-name:s-${d.id}">${esc(d.title)}${underline(false)}</span><span class="desc">${meta}</span>` +
+      `<span class="lbl" style="view-transition-name:s-${d.id}">${esc(d.title)}${underline(false)}</span><span class="desc">${meta}${i === 0 ? '<span class="readmark newmark">New</span>' : ''}</span>` +
       `<span class="teaser">${esc(d.teaser)}</span>${ARROW_IN}</a>`;
   }).join('\n    ');
   const enBrush = brush(7);
