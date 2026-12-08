@@ -22,6 +22,7 @@ function siteNav(lang, current) {
     ['/stories/', 'סיפורים קצרים', 'stories', 'he'],
     ['/en/stories/', 'Stories in English', 'en-stories', 'en'],
     ['/work.html', he ? 'עבודות' : 'Work', 'work', ''],
+    [he ? '/he/about.html' : '/about.html', he ? 'אודות' : 'About', 'about', ''],
   ];
   return `<nav class="sitenav" aria-label="${he ? 'ניווט באתר' : 'Site'}">` + items.map(([href, label, key, l]) =>
     `<a href="${href}"${l && l !== lang ? ` lang="${l}" hreflang="${l}"` : ''}${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('') + `</nav>`;

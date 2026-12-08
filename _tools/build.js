@@ -230,6 +230,8 @@ ${JSON.stringify({
         description: 'Screenwriter. Automation & AI Developer at Berger BI Consulting.',
         jobTitle: ['Screenwriter', 'Automation & AI Developer'],
         worksFor: { '@type': 'Organization', name: 'Berger BI Consulting', url: 'https://bergerbiconsulting.com' },
+        alumniOf: { '@type': 'EducationalOrganization', name: 'Sam Spiegel Film & Television School', alternateName: 'בית הספר לקולנוע ולטלוויזיה סם שפיגל', url: 'https://www.jsfs.co.il' },
+        subjectOf: { '@id': SITE + '/about.html#about' },
         sameAs: ['https://www.linkedin.com/in/oriburstein', 'https://www.instagram.com/ori.burstein/'],
         knowsAbout: ['Screenwriting', 'Short stories', 'Business automation', 'Artificial intelligence', 'Systems integration'],
         knowsLanguage: ['he', 'en'],
@@ -449,6 +451,127 @@ const PROJECTS = [
 <meta property="og:image" content="${OG_IMAGE}">
 <meta name="twitter:card" content="summary_large_image">
 ` }));
+}
+
+// ── 1c. About: who writes both kinds of scripts (EN /about.html, HE /he/about.html). Gives search engines real text about the name. ──
+{
+  const aboutCss = `
+:root{--L:min(9.4vw,15vh)}
+.hero{margin-top:clamp(40px,9vh,110px)}
+.hero h1 .w:last-child{position:relative}
+.hero .ulh{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.08em;height:.16em;overflow:visible}
+.hero .status{margin-top:clamp(18px,3vh,30px);max-width:36em}
+.top .lang{color:var(--muted);border-bottom:1px solid var(--rule)}.top .lang:hover{color:var(--ink)}
+.doc{max-width:38em;margin-top:clamp(36px,7vh,80px);font-size:var(--M);line-height:1.65}
+.doc .lead{font-weight:500;letter-spacing:-.01em;line-height:1.35;margin-bottom:1.4em}
+.doc h2{font-size:var(--S);font-weight:700;color:var(--red-text);letter-spacing:.14em;text-transform:uppercase;margin:2.4em 0 .8em;padding-top:1.2em;border-top:1px solid var(--ink)}
+html[lang=he] .doc h2{letter-spacing:0;text-transform:none}
+.doc p{margin-bottom:.8em}
+.doc a{border-bottom:1px solid var(--red)}
+.doc a:hover{color:var(--red-text)}
+.nw{white-space:nowrap}
+.more{margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--ink);max-width:980px}
+@media (max-width:900px){.hero h1{font-size:15vw}}`;
+  const T = {
+    en: {
+      file: 'about.html', url: SITE + '/about.html', twin: SITE + '/he/about.html',
+      title: 'About - Ori Burstein, screenwriter and automation & AI developer',
+      desc: 'Ori Burstein (אורי בורשטיין) is a screenwriting student at the Sam Spiegel Film School and an Automation & AI Developer at Berger BI Consulting. He writes two kinds of scripts.',
+      header: `<header class="top"><a class="en" href="/">Ori Burstein</a><a class="lang" href="/he/about.html" lang="he" hreflang="he">עברית</a><span lang="he" dir="rtl">אורי בורשטיין</span></header>`,
+      h1: ['Ori', 'Burstein'], status: 'Screenwriter. Automation &amp; AI Developer at Berger BI Consulting.',
+      lead: 'I write two kinds of scripts: the kind you shoot, and the kind that run on their own.',
+      h2a: 'The kind that run on their own',
+      a: [
+        'At Berger BI Consulting I build the systems a business is missing, from the first requirements meeting to something people use every day. Most companies already run on an ERP like SAP or Priority, and a lot of the real work still happens around it, in spreadsheets, WhatsApp messages and phone calls. That gap is where I work: I connect to what the company already has and build the piece that is missing.',
+        'A machining plant that grew from 8 to 40 people moved from paper routing cards to one system on top of SAP. An aviation company’s sales reports became a web app that refreshes itself, with revenue that matches the client’s own books to the shekel. And inside our own company I set up B-CORE, the system the team runs on every day. <a href="/work.html">More in Selected work</a>.',
+        'My background is data and product. Before Berger I was a data and product analyst in the IDF. Today AI agents write most of the code, and most of my time goes into the business problem and into making sure the numbers are right.',
+      ],
+      h2b: 'The kind you shoot',
+      b: [
+        'I am a second-year screenwriting student at the Sam Spiegel Film &amp; Television School in Jerusalem, and I write <a href="/stories/" lang="he" hreflang="he">short stories in Hebrew</a>. Some of them are <a href="/en/stories/">translated into English</a>.',
+        'Building systems and writing stories turn out to be close: you find the pattern, then you figure out who it is really for.',
+      ],
+      rows: [
+        ['Selected work', 'Three systems that run on their own', '/work.html', false],
+        ['LinkedIn', 'The work, in detail', 'https://www.linkedin.com/in/oriburstein', true],
+        [EMAIL, 'Say hi', `mailto:${EMAIL}`, false],
+      ],
+      nav: 'More',
+    },
+    he: {
+      file: 'he/about.html', url: SITE + '/he/about.html', twin: SITE + '/about.html',
+      title: 'אודות - אורי בורשטיין, תסריטאי ומפתח אוטומציה ו-AI',
+      desc: 'אורי בורשטיין הוא סטודנט לתסריטאות בבית הספר סם שפיגל ומפתח אוטומציה ו-AI ב-Berger BI Consulting. כותב שני סוגים של סקריפטים: כאלה שמצלמים, וכאלה שרצים לבד.',
+      header: `<header class="top"><a href="/he/">אורי בורשטיין</a><a class="lang" href="/about.html" lang="en" hreflang="en">English</a><span class="en" lang="en" dir="ltr">Ori Burstein</span></header>`,
+      h1: ['אורי', 'בורשטיין'], status: 'תסריטאי. מפתח אוטומציה <span class="nw">ו-AI</span> ב-Berger BI Consulting.',
+      lead: 'אני כותב שני סוגים של סקריפטים: כאלה שמצלמים, וכאלה שרצים לבד.',
+      h2a: 'כאלה שרצים לבד',
+      a: [
+        'ב-Berger BI Consulting אני בונה את המערכות שחסרות לעסק, מהפגישה הראשונה על הדרישות ועד משהו שאנשים עובדים איתו כל יום. רוב החברות כבר עובדות עם ERP כמו SAP או Priority, ועדיין הרבה מהעבודה האמיתית קורית מסביב: בגיליונות, בהודעות וואטסאפ ובטלפון. שם אני עובד. אני מתחבר למה שכבר יש בחברה ובונה את החלק שחסר.',
+        'מפעל לעיבוד שבבי שגדל מ-8 ל-40 עובדים עבר מכרטיסי עבודה מנייר למערכת אחת שיושבת על SAP. דוחות המכירות של חברת תעופה הפכו לאפליקציה שמתעדכנת לבד, וההכנסות בה מתאימות לספרים של הלקוח עד השקל. ובתוך החברה שלנו הקמתי את B-CORE, המערכת שהצוות עובד בה כל יום. <a href="/work.html" hreflang="en">עוד בעבודות נבחרות</a> (באנגלית).',
+        'הרקע שלי הוא דאטה ומוצר. לפני ברגר הייתי אנליסט נתונים ומוצר בצה״ל. היום סוכני AI כותבים את רוב הקוד, ורוב הזמן שלי הולך לבעיה העסקית ולוודא שהמספרים נכונים.',
+      ],
+      h2b: 'כאלה שמצלמים',
+      b: [
+        'אני סטודנט שנה שנייה לתסריטאות בבית הספר לקולנוע ולטלוויזיה סם שפיגל בירושלים, וכותב <a href="/stories/">סיפורים קצרים</a> בעברית. חלקם <a href="/en/stories/" hreflang="en">תורגמו לאנגלית</a>.',
+        'מסתבר שבניית מערכות וכתיבת סיפורים קרובות יותר ממה שנראה: מוצאים את הדפוס, ואז מבינים בשביל מי הוא באמת.',
+      ],
+      rows: [
+        ['עבודות נבחרות', 'שלוש מערכות שרצות לבד (באנגלית)', '/work.html', false],
+        ['LinkedIn', 'העבודה, בפירוט', 'https://www.linkedin.com/in/oriburstein', true],
+        [EMAIL, 'מייל ראשי', `mailto:${EMAIL}`, false],
+      ],
+      nav: 'עוד',
+    },
+  };
+  for (const lang of ['en', 'he']) {
+    const t = T[lang], he = lang === 'he';
+    seq = he ? 130 : 120;
+    const mk = brush(he ? 41 : 97);
+    const ld = {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage', '@id': t.url + '#about', url: t.url, name: t.title, inLanguage: lang,
+      isPartOf: { '@id': SITE + '/#website' }, mainEntity: { '@id': SITE + '/#ori' },
+      breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: he ? 'אורי בורשטיין' : 'Ori Burstein', item: SITE + (he ? '/he/' : '/') },
+        { '@type': 'ListItem', position: 2, name: he ? 'אודות' : 'About', item: t.url }] },
+    };
+    const body = `${t.header}
+<main id="links">
+  <section class="hero">
+    <h1><span class="w"><span class="clip"><span class="t">${t.h1[0]}</span></span></span> <span class="w"><span class="clip"><span class="t" style="--d:.09s">${t.h1[1]}</span></span><svg class="ulh" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"${he ? ' style="transform:scaleX(-1)"' : ''}><path class="ink" d="${mk.d}"/></svg></span></h1>
+    <p class="status">${t.status}</p>
+  </section>
+  <div class="doc">
+    <p class="lead">${t.lead}</p>
+    <h2>${t.h2a}</h2>
+    ${t.a.map((p) => `<p>${p}</p>`).join('\n    ')}
+    <h2>${t.h2b}</h2>
+    ${t.b.map((p) => `<p>${p}</p>`).join('\n    ')}
+  </div>
+  <nav class="more" aria-label="${t.nav}">
+    ${t.rows.map(([label, desc, href, ext], i) => row({ i, n: '0' + (i + 1), label: esc(label), desc: esc(desc), href, ext, cls: href.startsWith('mailto') ? 'mail' : '' })).join('\n    ')}
+  </nav>
+</main>
+<footer>${siteNav(lang, 'about')}${a11yGroup(lang)}<span>© ${YEAR}</span></footer>`;
+    let html = page({
+      lang, dir: he ? 'rtl' : 'ltr', skip: he ? 'דילוג לתוכן' : 'Skip to content',
+      title: t.title, desc: t.desc, canonical: t.url, css: aboutCss, body,
+      head: `<link rel="alternate" hreflang="${lang}" href="${t.url}"><link rel="alternate" hreflang="${he ? 'en' : 'he'}" href="${t.twin}"><link rel="alternate" hreflang="x-default" href="${SITE}/about.html">
+<meta property="og:site_name" content="Ori Burstein">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="${esc(t.title)}">
+<meta property="og:description" content="${esc(t.desc)}">
+<meta property="og:url" content="${t.url}">
+<meta property="og:image" content="${OG_IMAGE}">
+<meta property="og:locale" content="${he ? 'he_IL' : 'en_US'}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+` });
+    if (he) html = html.replace(/<span class="vh"> \(opens in a new tab\)<\/span>/g, '<span class="vh"> (נפתח בכרטיסייה חדשה)</span>');
+    fs.mkdirSync(path.join(ROOT, path.dirname(t.file)), { recursive: true });
+    fs.writeFileSync(path.join(ROOT, t.file), html);
+  }
 }
 
 // ── 2. stories/index.html (Hebrew, right to left) ──
@@ -685,15 +808,16 @@ ${byDate.map((d) => `  <item>
 
 // ── 4. sitemap.xml ──
 const today = new Date().toISOString().slice(0, 10);
-const urls = [[SITE + '/', today], [SITE + '/he/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], [SITE + '/work.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)]), ...(Object.keys(EN_LIST).length ? [[SITE + '/en/stories/', today]] : []), ...stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/en/stories/${d.id}.html`, iso(d.date)])];
+const urls = [[SITE + '/', today], [SITE + '/he/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], [SITE + '/work.html', today], [SITE + '/about.html', today], [SITE + '/he/about.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)]), ...(Object.keys(EN_LIST).length ? [[SITE + '/en/stories/', today]] : []), ...stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/en/stories/${d.id}.html`, iso(d.date)])];
 // he/en pairs: each story and the story list point to their other-language twin (hreflang in the sitemap)
-const PAIRS = { [SITE + '/he/']: SITE + '/', [SITE + '/stories/']: SITE + '/en/stories/', ...Object.fromEntries(stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/stories/${d.id}.html`, `${SITE}/en/stories/${d.id}.html`])) };
+const PAIRS = { [SITE + '/he/']: SITE + '/', [SITE + '/he/about.html']: SITE + '/about.html', [SITE + '/stories/']: SITE + '/en/stories/', ...Object.fromEntries(stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/stories/${d.id}.html`, `${SITE}/en/stories/${d.id}.html`])) };
+const XDEF_EN = new Set([SITE + '/he/', SITE + '/he/about.html']);  // home and about default to English (matches their page heads); stories default to the Hebrew original
 const twinOf = (loc) => PAIRS[loc] ? [loc, PAIRS[loc]] : Object.entries(PAIRS).find(([, en]) => en === loc) || null;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map(([loc, lm]) => {
   const pair = twinOf(loc);
-  const alt = pair ? `\n    <xhtml:link rel="alternate" hreflang="he" href="${pair[0]}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${pair[1]}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${pair[0]}"/>` : '';
+  const alt = pair ? `\n    <xhtml:link rel="alternate" hreflang="he" href="${pair[0]}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${pair[1]}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${XDEF_EN.has(pair[0]) ? pair[1] : pair[0]}"/>` : '';
   return `  <url>\n    <loc>${loc}</loc>${lm ? `\n    <lastmod>${lm}</lastmod>` : ''}${alt}\n  </url>`;
 }).join('\n')}
 </urlset>
