@@ -14,7 +14,25 @@ function a11yGroup(lang) {
     `<a href="/accessibility.html"${he ? '' : ' lang="he" hreflang="he"'}>${he ? t.a11y : 'נגישות · Accessibility'}</a></div>`;
 }
 
+// Site navigation in every footer: the internal links search engines use to understand (and show) the site's main pages.
+function siteNav(lang, current) {
+  const he = lang === 'he';
+  const items = [
+    ['/', he ? 'ראשי' : 'Home', 'home', ''],
+    ['/stories/', 'סיפורים קצרים', 'stories', 'he'],
+    ['/en/stories/', 'Stories in English', 'en-stories', 'en'],
+    ['/work.html', he ? 'עבודות' : 'Work', 'work', ''],
+  ];
+  return `<nav class="sitenav" aria-label="${he ? 'ניווט באתר' : 'Site'}">` + items.map(([href, label, key, l]) =>
+    `<a href="${href}"${l && l !== lang ? ` lang="${l}" hreflang="${l}"` : ''}${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('') + `</nav>`;
+}
+
 const UI_CSS = `
+.sitenav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.sitenav a{border-bottom:1px solid var(--rule);padding:6px 0}
+.sitenav a:hover{color:var(--ink)}
+.sitenav a[aria-current]{color:var(--ink);border-color:var(--red)}
+.sitenav a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 :root{--red-text:#F05F42}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html{font-size:calc(100% * var(--scale,1))}
@@ -45,4 +63,4 @@ html.reveal .rv.in{opacity:1;transform:none}
 .slug{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;color:var(--muted);font-weight:500;margin-bottom:clamp(14px,2.4vh,24px)}
 .slug .no{color:var(--red-text);font-variant-numeric:tabular-nums;letter-spacing:.06em}`;
 
-module.exports = { a11yGroup, UI_CSS };
+module.exports = { a11yGroup, siteNav, UI_CSS };

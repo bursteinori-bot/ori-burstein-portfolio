@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>הצהרת נגישות — אורי בורשטיין</title>
+<title>הצהרת נגישות - אורי בורשטיין</title>
 <meta name="description" content="הצהרת הנגישות והפרטיות של oriburstein.com.">
 <link rel="canonical" href="https://oriburstein.com/accessibility.html">
 <meta name="theme-color" content="#121212">
 <meta name="color-scheme" content="dark">
 <meta name="author" content="Ori Burstein">
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים — אורי בורשטיין" href="/stories/feed.xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים - אורי בורשטיין" href="/stories/feed.xml">
 <link rel="preload" href="/fonts/plex-sans-hebrew-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/plex-sans-hebrew-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -97,6 +99,11 @@ html.still::view-transition-group(*),html.still::view-transition-old(*),html.sti
 @media (prefers-reduced-transparency:reduce){.lens{display:none}}
 @media (forced-colors:active){canvas.ink-bg,.lens{display:none}.ink{fill:CanvasText}.hand{stroke:CanvasText}}
 @media print{canvas,.lens,.skip,.motion,.ul{display:none!important}html,body{background:#fff;color:#000}.desc,.status,.glabel{color:#444}}
+.sitenav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.sitenav a{border-bottom:1px solid var(--rule);padding:6px 0}
+.sitenav a:hover{color:var(--ink)}
+.sitenav a[aria-current]{color:var(--ink);border-color:var(--red)}
+.sitenav a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 :root{--red-text:#F05F42}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html{font-size:calc(100% * var(--scale,1))}
@@ -171,7 +178,7 @@ html.reveal .rv.in{opacity:1;transform:none}
     </div>
   </div>
 </main>
-<footer><a href="/">חזרה לעמוד הראשי</a><div class="a11y" role="group" aria-label="אפשרויות תצוגה"><button class="motion" type="button" aria-pressed="true" data-on="פועלת" data-off="כבויה">תנועה: <span class="state">פועלת</span></button><button class="contrast" type="button" aria-pressed="false" data-on="גבוהה" data-off="רגילה">ניגודיות: <span class="state">רגילה</span></button><span class="size"><button type="button" data-size="-1">א−<span class="vh"> הקטנת טקסט</span></button><button type="button" data-size="1">א+<span class="vh"> הגדלת טקסט</span></button></span><a href="/accessibility.html">הצהרת נגישות</a></div><span>© 2026</span></footer>
+<footer><nav class="sitenav" aria-label="ניווט באתר"><a href="/">ראשי</a><a href="/stories/">סיפורים קצרים</a><a href="/en/stories/" lang="en" hreflang="en">Stories in English</a><a href="/work.html">עבודות</a></nav><div class="a11y" role="group" aria-label="אפשרויות תצוגה"><button class="motion" type="button" aria-pressed="true" data-on="פועלת" data-off="כבויה">תנועה: <span class="state">פועלת</span></button><button class="contrast" type="button" aria-pressed="false" data-on="גבוהה" data-off="רגילה">ניגודיות: <span class="state">רגילה</span></button><span class="size"><button type="button" data-size="-1">א−<span class="vh"> הקטנת טקסט</span></button><button type="button" data-size="1">א+<span class="vh"> הגדלת טקסט</span></button></span><a href="/accessibility.html">הצהרת נגישות</a></div><span>© 2026</span></footer>
 <script>/* Page effects, inlined into every page by _tools/build.js.
    - "ink in water": a slow WebGL field behind the text (decorative, paused when hidden / motion off)
    - liquid-glass lens that follows the pointer and refracts the type (home only, data-lens)
@@ -384,6 +391,47 @@ html.reveal .rv.in{opacity:1;transform:none}
     }
     ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { addEventListener(ev, function () { if (skipIntro) skipIntro(); }, { once: true, passive: true }); });
     listeners.push(function (on) { if (!on && skipIntro) skipIntro(); });
+  })();
+
+  /* ── 3D object (rendered in Blender as frames): turns with the pointer on desktop, with scroll on phones ── */
+  (function () {
+    var box = document.querySelector('.obj3d');
+    if (!box) return;
+    var q = location.search.match(/[?&]obj=([a-z]+)/), name = q ? q[1] : box.dataset.name;
+    if (!name || name === 'none') { box.remove(); return; }
+    var cv = box.querySelector('canvas'), ctx = cv.getContext('2d'), frames = [], N = 0, pos = 0, off = 0, offT = 0, raf = 0, visible = true;
+    var small = !fine.matches || innerWidth < 900;
+    function size() { var r = box.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); draw(); }
+    function draw() {
+      if (!N) return;
+      var i = ((Math.floor(pos + off) % N) + N) % N, im = frames[i];
+      if (!im || !im.complete) { for (var k = 1; k < N && (!im || !im.complete); k++) im = frames[(i - k + N) % N]; }
+      if (im && im.complete) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); }
+    }
+    function tick() {
+      raf = 0;
+      if (!motion || document.hidden || !visible) return;
+      raf = requestAnimationFrame(tick);
+      pos += 0.12;                                       // slow turn on its own
+      if (small) offT = scrollY / 7; else offT = (px / innerWidth - 0.5) * N * 0.9;
+      off += (offT - off) * 0.08;
+      draw();
+    }
+    function start() { if (motion && !raf && N) raf = requestAnimationFrame(tick); else draw(); }
+    function load() {
+      fetch('/3d/' + name + '/frames.json').then(function (r) { return r.json(); }).then(function (meta) {
+        N = small ? meta.m : meta.d;
+        var dir = '/3d/' + name + (small ? '/m/' : '/d/');
+        for (var i = 0; i < N; i++) { var im = new Image(); im.decoding = 'async'; im.src = dir + (i < 10 ? '0' : '') + i + '.webp'; frames.push(im); }
+        frames[0].onload = function () { size(); box.classList.add('ready'); start(); };
+      }).catch(function () { box.remove(); });
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; start(); }).observe(box);
+    addEventListener('resize', size);
+    document.addEventListener('visibilitychange', start);
+    listeners.push(start);
+    var go = function () { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 1500 }); else setTimeout(load, 300); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
   })();
 
   /* ── for whoever opens the console ── */

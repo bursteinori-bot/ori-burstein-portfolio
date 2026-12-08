@@ -1,63 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://oriburstein.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://oriburstein.com/stories/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/stories/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/en/stories/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/stories/"/>
   </url>
   <url>
     <loc>https://oriburstein.com/accessibility.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://oriburstein.com/work.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://oriburstein.com/stories/hakav.html</loc>
     <lastmod>2026-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/stories/hakav.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/en/stories/hakav.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/stories/hakav.html"/>
   </url>
   <url>
     <loc>https://oriburstein.com/stories/hitkatvut.html</loc>
     <lastmod>2026-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/stories/hitkatvut.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/en/stories/hitkatvut.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/stories/hitkatvut.html"/>
   </url>
   <url>
     <loc>https://oriburstein.com/stories/stoptolook.html</loc>
     <lastmod>2025-03-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/stories/stoptolook.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/en/stories/stoptolook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/stories/stoptolook.html"/>
   </url>
   <url>
     <loc>https://oriburstein.com/stories/olamot.html</loc>
     <lastmod>2025-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/stories/olamot.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/en/stories/olamot.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/stories/olamot.html"/>
   </url>
   <url>
     <loc>https://oriburstein.com/stories/hashmaim.html</loc>
     <lastmod>2024-08-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/stories/hashmaim.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/en/stories/hashmaim.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/stories/hashmaim.html"/>
   </url>
   <url>
     <loc>https://oriburstein.com/en/stories/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/stories/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/en/stories/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/stories/"/>
   </url>
   <url>
     <loc>https://oriburstein.com/en/stories/hakav.html</loc>
     <lastmod>2026-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/stories/hakav.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/en/stories/hakav.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/stories/hakav.html"/>
   </url>
   <url>
     <loc>https://oriburstein.com/en/stories/hitkatvut.html</loc>
     <lastmod>2026-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/stories/hitkatvut.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/en/stories/hitkatvut.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/stories/hitkatvut.html"/>
   </url>
   <url>
     <loc>https://oriburstein.com/en/stories/stoptolook.html</loc>
     <lastmod>2025-03-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/stories/stoptolook.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/en/stories/stoptolook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/stories/stoptolook.html"/>
   </url>
   <url>
     <loc>https://oriburstein.com/en/stories/olamot.html</loc>
     <lastmod>2025-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/stories/olamot.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/en/stories/olamot.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/stories/olamot.html"/>
   </url>
   <url>
     <loc>https://oriburstein.com/en/stories/hashmaim.html</loc>
     <lastmod>2024-08-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/stories/hashmaim.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/en/stories/hashmaim.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/stories/hashmaim.html"/>
   </url>
 </urlset>

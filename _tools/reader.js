@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const brush = require('./brush.js');
-const { a11yGroup, UI_CSS } = require('./ui.js');
+const { a11yGroup, siteNav, UI_CSS } = require('./ui.js');
 const FX = fs.readFileSync(path.join(__dirname, 'fx.js'), 'utf8');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -205,23 +205,28 @@ function storyPage(d, i, all, { SITE, OG_IMAGE, ICONS, FONTS, lang = 'he', alt =
     author: { '@type': 'Person', name: 'Ori Burstein', alternateName: 'אורי בורשטיין', url: SITE + '/' } };
   if (d.iso) ld.datePublished = d.iso;
   if (!he) ld.translationOfWork = { '@id': `${SITE}/stories/${d.id}.html` };
+  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Ori Burstein', item: SITE + '/' },
+    { '@type': 'ListItem', position: 2, name: he ? 'סיפורים קצרים' : 'Short stories', item: SITE + base },
+    { '@type': 'ListItem', position: 3, name: d.title, item: url }] };
   const heUrl = `${SITE}/stories/${d.id}.html`, enUrl = `${SITE}/en/stories/${d.id}.html`;
   const alternates = alt ? `<link rel="alternate" hreflang="he" href="${heUrl}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="x-default" href="${heUrl}">` : '';
   const langLink = alt ? `<a class="lang" href="${he ? '/en/stories/' : '/stories/'}${d.id}.html" lang="${t.otherLang}" hreflang="${t.otherLang}">${t.other}</a>` : '';
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${he ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(d.title)} — ${t.name}</title>
+<title>${esc(d.title)} - ${t.name}</title>
 <meta name="description" content="${esc(d.teaser)}">
 <link rel="canonical" href="${url}">
 ${alternates}
 <meta name="theme-color" content="#121212"><meta name="color-scheme" content="dark"><meta name="author" content="Ori Burstein">
 <meta property="og:site_name" content="Ori Burstein"><meta property="og:type" content="article"><meta property="og:locale" content="${t.locale}">
-<meta property="og:title" content="${esc(d.title)} — ${t.name}"><meta property="og:description" content="${esc(d.teaser)}">
-<meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(d.title)} — ${t.name}"><meta name="twitter:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${esc(d.title)} - ${t.name}"><meta property="og:description" content="${esc(d.teaser)}">
+<meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(d.title)} - ${t.name}"><meta name="twitter:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
 ${ICONS}
-<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים — אורי בורשטיין" href="/stories/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים - אורי בורשטיין" href="/stories/feed.xml">
 ${FONTS}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(crumbs)}</script>
 <style>${CSS}${UI_CSS}${CSS_SHAPES}${LTR_CSS}</style></head><body>
 <a class="skip" href="#text">${t.skip}</a>
 <canvas class="ink-bg" aria-hidden="true"></canvas>
@@ -236,7 +241,7 @@ ${shaped(d, t)}
 <nav class="end" aria-label="${t.cont}"><div class="glabel">${t.next}</div>
 <a class="next" href="${next.id}.html"><span class="t" style="view-transition-name:s-${next.id}">${esc(next.title)}${mark(59 + i, 'ul', 'nu')}</span><span class="d">${esc([next.genre, next.read].filter(Boolean).join(' · '))}</span>${ARROW}</a></nav>
 </main>
-<footer><a href="${base}">${t.all}</a>${a11yGroup(lang)}<span>© ${new Date().getFullYear()}</span></footer>
+<footer>${siteNav(lang, he ? 'stories' : 'en-stories')}${a11yGroup(lang)}<span>© ${new Date().getFullYear()}</span></footer>
 <script>${FX}</script>
 </body></html>`;
 }

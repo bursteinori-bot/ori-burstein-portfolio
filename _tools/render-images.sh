@@ -7,6 +7,6 @@ shot() { "$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size=
 mkdir -p stories/og
 shot 1200,630 og-image.png _tools/og.html
 for f in _tools/og/*.html; do id=$(basename "$f" .html); shot 1200,630 "stories/og/$id.png" "$f"; done
-shot 180,180 apple-touch-icon.png _tools/icon.html
-sips -z 32 32 apple-touch-icon.png --out favicon-32.png >/dev/null
+shot 512,512 _tools/logo/b-512.png _tools/logo/b.html
+node _tools/icons.js
 echo "rendered share images and icons"

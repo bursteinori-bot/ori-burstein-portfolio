@@ -8,10 +8,12 @@
 const fs = require('fs');
 const path = require('path');
 const brush = require('./brush.js');
-const { a11yGroup, UI_CSS } = require('./ui.js');
+const { a11yGroup, siteNav, UI_CSS } = require('./ui.js');
 // Home entrance: the headline types itself ('type') or no entrance ('none'). Preview with ?intro=type|none.
 // Plays once per visit; skipped when motion is off.
 const INTRO = 'type';
+// 3D object next to the headline, rendered in Blender (3d/<name>/). Preview others with ?obj=mobius|inkglass|none.
+const OBJ3D = 'inkglass';
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://oriburstein.com';
@@ -80,8 +82,10 @@ const FONTS_HE = `<link rel="preload" href="/fonts/plex-sans-hebrew-700-hebrew.w
 ` + FONTS;
 // Only for the local share-image / icon renders (opened from file://)
 const FONTS_GF = `<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,700;1,500&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">`;
-const ICONS = `<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">`;
+const ICONS = `<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">`;
 const CSS = `
 :root{--paper:#121212;--ink:#F2EDE1;--muted:#9A9488;--red:#E2472C;--rule:rgba(242,237,225,.14);
   --M:clamp(1.25rem,.95rem + .9vw,1.875rem);--S:.9375rem;--pad:clamp(16px,3.6vw,64px);--ease:cubic-bezier(.2,.8,.2,1);
@@ -172,7 +176,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}${canonical ? `<lin
 <meta name="color-scheme" content="dark">
 <meta name="author" content="Ori Burstein">
 ${ICONS}
-<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים — אורי בורשטיין" href="/stories/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים - אורי בורשטיין" href="/stories/feed.xml">
 ${lang === 'he' ? FONTS_HE : FONTS}
 ${head}<style>${CSS}${UI_CSS}${css}</style>
 </head>
@@ -196,7 +200,7 @@ if(!q&&sessionStorage.getItem('introSeen'))m='none';if(/[?&]still\\b/.test(s)||m
 if(m!=='none')d.classList.add('intro-'+m);}catch(e){}})();</script>
 <meta property="og:site_name" content="Ori Burstein">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Ori Burstein — I write scripts.">
+<meta property="og:title" content="Ori Burstein - I write scripts.">
 <meta property="og:description" content="The kind that run on their own, and the kind you shoot. Screenwriter. Automation & AI Developer at Berger BI Consulting.">
 <meta property="og:url" content="${SITE}/">
 <meta property="og:image" content="${OG_IMAGE}">
@@ -206,14 +210,14 @@ if(m!=='none')d.classList.add('intro-'+m);}catch(e){}})();</script>
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="he_IL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ori Burstein — I write scripts.">
+<meta name="twitter:title" content="Ori Burstein - I write scripts.">
 <meta name="twitter:description" content="The kind that run on their own, and the kind you shoot.">
 <meta name="twitter:image" content="${OG_IMAGE}">
 <script type="application/ld+json">
 ${JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', '@id': SITE + '/#website', name: 'Ori Burstein', alternateName: 'אורי בורשטיין', url: SITE + '/' },
+    { '@type': 'WebSite', '@id': SITE + '/#website', name: 'Ori Burstein', alternateName: ['אורי בורשטיין', 'oriburstein.com'], url: SITE + '/', inLanguage: ['en', 'he'] },
     {
       '@type': 'ProfilePage', '@id': SITE + '/#profile', url: SITE + '/', isPartOf: { '@id': SITE + '/#website' },
       dateModified: new Date().toISOString().slice(0, 10),
@@ -223,6 +227,9 @@ ${JSON.stringify({
         jobTitle: ['Screenwriter', 'Automation & AI Developer'],
         worksFor: { '@type': 'Organization', name: 'Berger BI Consulting', url: 'https://bergerbiconsulting.com' },
         sameAs: ['https://www.linkedin.com/in/oriburstein', 'https://www.instagram.com/ori.burstein/'],
+        knowsAbout: ['Screenwriting', 'Short stories', 'Business automation', 'Artificial intelligence', 'Systems integration'],
+        knowsLanguage: ['he', 'en'],
+        email: 'mailto:' + EMAIL,
       },
     },
   ],
@@ -232,6 +239,13 @@ ${JSON.stringify({
 const homeCss = `
 :root{--L:min(12vw,19vh)}
 .hero{margin-top:clamp(40px,9vh,110px)}
+.hero{position:relative}
+.hero>*:not(.obj3d){position:relative;z-index:1}
+.obj3d{position:absolute;inset-inline-end:-2vw;top:50%;translate:0 -54%;width:min(34vw,600px);aspect-ratio:1;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.obj3d.ready{opacity:1}
+.obj3d canvas{display:block;width:100%;height:100%}
+html.hc .obj3d{display:none}
+@media (max-width:900px){.obj3d{width:58vw;top:-6vh;translate:none;inset-inline-end:-10vw}}
 .scripts{position:relative}
 .note{position:absolute;left:calc(100% + .35em);display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:var(--M);font-weight:500;font-style:italic;letter-spacing:-.01em;line-height:1.15;color:var(--red-text);transition:opacity .35s ease}
 .note .na{width:clamp(56px,5.6vw,92px);height:auto;flex:none;overflow:visible}
@@ -284,12 +298,13 @@ html.intro-type .hero .status{animation-delay:3.35s!important}
   :root{--base:2.05s}
 }`;
 const home = page({
-  title: 'Ori Burstein — I write scripts.',
-  desc: 'Ori Burstein writes scripts: the kind that run on their own, and the kind you shoot. Screenwriter. Automation & AI Developer at Berger BI Consulting.',
+  title: 'Ori Burstein - Screenwriter & Automation/AI Developer',
+  desc: 'Ori Burstein (אורי בורשטיין) writes scripts: the kind you shoot and the kind that run on their own. Short stories in Hebrew and English, selected work, and how to reach me.',
   canonical: SITE + '/', head: homeHead, css: homeCss, lensFilter: true,
   body: `${HEADER_EN}
 <main>
   <section class="hero">
+    <div class="obj3d" data-name="${OBJ3D}" aria-hidden="true"><canvas></canvas></div>
     <h1><span class="vh">I write scripts: the kind that run on their own, and the kind you shoot.</span><span class="w">${letters('I write', 0.05)}</span><span class="w scripts">${letters('scripts.', 0.32)}<span class="note n1" aria-hidden="true">${NOTE_TOP}<span>the kind that run on their own</span></span><span class="note n2" aria-hidden="true">${NOTE_BOT}<span>the kind you shoot</span></span></span></h1>
     <p class="status">Screenwriter · Automation &amp; AI Developer at Berger BI Consulting</p>
   </section>
@@ -310,7 +325,7 @@ const home = page({
     </nav>
   </div>
 </main>
-<footer><span>© ${YEAR}</span>${a11yGroup('en')}<span>oriburstein.com</span></footer>`,
+<footer>${siteNav('en', 'home')}${a11yGroup('en')}<span>© ${YEAR}</span></footer>`,
 });
 fs.writeFileSync(path.join(ROOT, 'index.html'), home);
 
@@ -364,13 +379,13 @@ const PROJECTS = [
   </section>
   <nav class="cta" aria-label="Contact">${row({ i: 0, n: '→', label: 'Need something that runs on its own?', desc: EMAIL, href: `mailto:${EMAIL}?subject=${encodeURIComponent('Something that runs on its own')}`, ext: false, cls: 'mail' })}</nav>
 </main>
-<footer><a href="/">Back home</a>${a11yGroup('en')}<span>oriburstein.com</span></footer>`;
+<footer>${siteNav('en', 'work')}${a11yGroup('en')}<span>© ${YEAR}</span></footer>`;
   fs.writeFileSync(path.join(ROOT, 'work.html'), page({
-    title: 'Work — Ori Burstein', desc: 'Three systems Ori Burstein built at Berger BI Consulting: a production floor on SAP, self-refreshing reports, and an internal operating system.',
+    title: 'Work - Ori Burstein', desc: 'Three systems Ori Burstein built at Berger BI Consulting: a production floor on SAP, self-refreshing reports, and an internal operating system.',
     canonical: SITE + '/work.html', css: workCss, body,
     head: `<meta property="og:site_name" content="Ori Burstein">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Scripts that run on their own — Ori Burstein">
+<meta property="og:title" content="Scripts that run on their own - Ori Burstein">
 <meta property="og:description" content="Three systems I built, from the first meeting to the day they ran without me.">
 <meta property="og:url" content="${SITE}/work.html">
 <meta property="og:image" content="${OG_IMAGE}">
@@ -408,30 +423,34 @@ const storyRows = stories.map((d, i) => {
 }).join('\n    ');
 const storiesPage = page({
   lang: 'he', dir: 'rtl', skip: 'דילוג לרשימת הסיפורים',
-  title: 'סיפורים קצרים — אורי בורשטיין',
+  title: 'סיפורים קצרים - אורי בורשטיין',
   desc: 'סיפורים קצרים בעברית מאת אורי בורשטיין: דרמה, מכתב, סיפור דו־קולי וסטוריבורד.',
   canonical: SITE + '/stories/',
   head: `<meta property="og:site_name" content="Ori Burstein">
 <meta property="og:type" content="website">
-<meta property="og:title" content="סיפורים קצרים — אורי בורשטיין">
+<meta property="og:title" content="סיפורים קצרים - אורי בורשטיין">
 <meta property="og:description" content="סיפורים קצרים בעברית.">
 <meta property="og:url" content="${SITE}/stories/">
 <meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:locale" content="he_IL">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="he" href="${SITE}/stories/"><link rel="alternate" hreflang="en" href="${SITE}/en/stories/"><link rel="alternate" hreflang="x-default" href="${SITE}/stories/">
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'סיפורים קצרים - אורי בורשטיין', inLanguage: 'he', url: SITE + '/stories/',
+  author: { '@type': 'Person', name: 'Ori Burstein', url: SITE + '/' },
+  mainEntity: { '@type': 'ItemList', itemListElement: stories.map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/stories/${d.id}.html`, name: d.title })) } })}</script>
 `,
   css: storiesCss,
   body: `<header class="top"><a href="/">אורי בורשטיין</a><span class="en" lang="en" dir="ltr">Ori Burstein</span></header>
 <main>
   <section class="hero">
     <h1><span class="w"><span class="clip"><span class="t" style="--d:.05s">סיפורים</span></span></span><span class="w"><span class="clip"><span class="t" style="--d:.16s">קצרים</span></span><svg class="mark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="mk" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="${markBrush.center}"/></mask><path class="ink" mask="url(#mk)" d="${markBrush.d}"/></svg></span></h1>
-    <p class="status">${stories.length} כתבים · <span dir="ltr">${years[0]}–${years[years.length - 1]}</span> · <a class="rss" href="feed.xml">עדכונים ב-RSS</a>${Object.keys(EN_LIST).length ? ' · <a class="rss" href="/en/stories/" lang="en" hreflang="en">Read in English</a>' : ''}</p>
+    <p class="status">${stories.length} כתבים · <span dir="ltr">${years[0]}-${years[years.length - 1]}</span> · <a class="rss" href="feed.xml">עדכונים ב-RSS</a>${Object.keys(EN_LIST).length ? ' · <a class="rss" href="/en/stories/" lang="en" hreflang="en">Read in English</a>' : ''}</p>
   </section>
   <nav class="list" id="links" aria-label="סיפורים">
     ${storyRows}
   </nav>
 </main>
-<footer><a href="/">חזרה לעמוד הראשי</a>${a11yGroup('he')}<span>© ${YEAR}</span></footer>`,
+<footer>${siteNav('he', 'stories')}${a11yGroup('he')}<span>© ${YEAR}</span></footer>`,
 });
 fs.writeFileSync(path.join(ROOT, 'stories', 'index.html'), storiesPage);
 
@@ -461,12 +480,12 @@ if (enStories.length) {
   }).join('\n    ');
   const enBrush = brush(7);
   fs.writeFileSync(path.join(ROOT, 'en', 'stories', 'index.html'), page({
-    title: 'Short stories — Ori Burstein', desc: 'Short stories by Ori Burstein, translated from the Hebrew.',
+    title: 'Short stories - Ori Burstein', desc: 'Short stories by Ori Burstein, translated from the Hebrew.',
     canonical: SITE + '/en/stories/', css: storiesCss + '\n.mark{transform:none}\n.status a{border-bottom:1px solid var(--rule)}',
     head: `<link rel="alternate" hreflang="he" href="${SITE}/stories/"><link rel="alternate" hreflang="en" href="${SITE}/en/stories/"><link rel="alternate" hreflang="x-default" href="${SITE}/stories/">
 <meta property="og:site_name" content="Ori Burstein">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Short stories — Ori Burstein">
+<meta property="og:title" content="Short stories - Ori Burstein">
 <meta property="og:description" content="Short stories, translated from the Hebrew.">
 <meta property="og:url" content="${SITE}/en/stories/">
 <meta property="og:image" content="${OG_IMAGE}">
@@ -476,13 +495,13 @@ if (enStories.length) {
 <main>
   <section class="hero">
     <h1><span class="w"><span class="clip"><span class="t" style="--d:.05s">Short</span></span></span><span class="w"><span class="clip"><span class="t" style="--d:.16s">stories</span></span><svg class="mark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="mk" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="${enBrush.center}"/></mask><path class="ink" mask="url(#mk)" d="${enBrush.d}"/></svg></span></h1>
-    <p class="status">${enStories.length} pieces · ${years[0]}–${years[years.length - 1]} · translated from the Hebrew · <a href="/stories/" lang="he" hreflang="he">לקריאה בעברית</a></p>
+    <p class="status">${enStories.length} pieces · ${years[0]}-${years[years.length - 1]} · translated from the Hebrew · <a href="/stories/" lang="he" hreflang="he">לקריאה בעברית</a></p>
   </section>
   <nav class="list" id="links" aria-label="Stories">
     ${enRows}
   </nav>
 </main>
-<footer><a href="/">Back home</a>${a11yGroup('en')}<span>© ${YEAR}</span></footer>`,
+<footer>${siteNav('en', 'en-stories')}${a11yGroup('en')}<span>© ${YEAR}</span></footer>`,
   }));
   // English share cards
   enStories.forEach((d, i) => {
@@ -512,7 +531,7 @@ const nfCss = `
 .he-line{font-size:var(--M);font-weight:500;margin-top:clamp(18px,3vh,32px)}
 .list{margin-top:clamp(36px,6vh,72px);max-width:720px}`;
 const nf = page({
-  title: 'Off script — Ori Burstein', desc: 'This page does not exist.', robots: 'noindex',
+  title: 'Off script - Ori Burstein', desc: 'This page does not exist.', robots: 'noindex',
   css: nfCss,
   body: `${HEADER_EN}
 <main>
@@ -525,7 +544,7 @@ const nf = page({
     ${row({ i: 1, n: '02', label: 'סיפורים קצרים', he: true, desc: 'Short stories, in Hebrew', href: '/stories/', ext: false })}
   </nav>
 </main>
-<footer><span>404</span>${a11yGroup('en')}<span>oriburstein.com</span></footer>
+<footer>${siteNav('en', '')}${a11yGroup('en')}<span>404</span></footer>
 <script>
 // Old links without ".html" (e.g. /stories/hakav) land here: send them to the real page.
 (function(){var m=location.pathname.match(/^\\/stories\\/([a-z0-9_-]+)\\/?$/i);if(m)location.replace('/stories/'+m[1]+'.html');})();
@@ -547,7 +566,7 @@ const accCss = `
 .updated{color:var(--muted);margin-top:2em;font-size:var(--S)}`;
 const accPage = page({
   lang: 'he', dir: 'rtl', skip: 'דילוג לתוכן',
-  title: 'הצהרת נגישות — אורי בורשטיין', desc: 'הצהרת הנגישות והפרטיות של oriburstein.com.',
+  title: 'הצהרת נגישות - אורי בורשטיין', desc: 'הצהרת הנגישות והפרטיות של oriburstein.com.',
   canonical: SITE + '/accessibility.html', css: accCss,
   body: `<header class="top"><a href="/">אורי בורשטיין</a><span class="en" lang="en" dir="ltr">Ori Burstein</span></header>
 <main id="links">
@@ -579,7 +598,7 @@ const accPage = page({
     </div>
   </div>
 </main>
-<footer><a href="/">חזרה לעמוד הראשי</a>${a11yGroup('he')}<span>© ${YEAR}</span></footer>`,
+<footer>${siteNav('he', '')}${a11yGroup('he')}<span>© ${YEAR}</span></footer>`,
 });
 fs.writeFileSync(path.join(ROOT, 'accessibility.html'), accPage);
 
@@ -589,7 +608,7 @@ const byDate = stories.filter((d) => d.iso).slice().sort((x, y) => y.iso.localeC
 fs.writeFileSync(path.join(ROOT, 'stories', 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>סיפורים קצרים — אורי בורשטיין</title>
+  <title>סיפורים קצרים - אורי בורשטיין</title>
   <link>${SITE}/stories/</link>
   <atom:link href="${SITE}/stories/feed.xml" rel="self" type="application/rss+xml"/>
   <description>סיפורים קצרים בעברית מאת אורי בורשטיין.</description>
@@ -609,9 +628,16 @@ ${byDate.map((d) => `  <item>
 // ── 4. sitemap.xml ──
 const today = new Date().toISOString().slice(0, 10);
 const urls = [[SITE + '/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], [SITE + '/work.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)]), ...(Object.keys(EN_LIST).length ? [[SITE + '/en/stories/', today]] : []), ...stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/en/stories/${d.id}.html`, iso(d.date)])];
+// he/en pairs: each story and the story list point to their other-language twin (hreflang in the sitemap)
+const PAIRS = { [SITE + '/stories/']: SITE + '/en/stories/', ...Object.fromEntries(stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/stories/${d.id}.html`, `${SITE}/en/stories/${d.id}.html`])) };
+const twinOf = (loc) => PAIRS[loc] ? [loc, PAIRS[loc]] : Object.entries(PAIRS).find(([, en]) => en === loc) || null;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([loc, lm]) => `  <url>\n    <loc>${loc}</loc>\n${lm ? `    <lastmod>${lm}</lastmod>\n` : ''}  </url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.map(([loc, lm]) => {
+  const pair = twinOf(loc);
+  const alt = pair ? `\n    <xhtml:link rel="alternate" hreflang="he" href="${pair[0]}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${pair[1]}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${pair[0]}"/>` : '';
+  return `  <url>\n    <loc>${loc}</loc>${lm ? `\n    <lastmod>${lm}</lastmod>` : ''}${alt}\n  </url>`;
+}).join('\n')}
 </urlset>
 `);
 

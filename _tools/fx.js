@@ -212,6 +212,47 @@
     listeners.push(function (on) { if (!on && skipIntro) skipIntro(); });
   })();
 
+  /* ── 3D object (rendered in Blender as frames): turns with the pointer on desktop, with scroll on phones ── */
+  (function () {
+    var box = document.querySelector('.obj3d');
+    if (!box) return;
+    var q = location.search.match(/[?&]obj=([a-z]+)/), name = q ? q[1] : box.dataset.name;
+    if (!name || name === 'none') { box.remove(); return; }
+    var cv = box.querySelector('canvas'), ctx = cv.getContext('2d'), frames = [], N = 0, pos = 0, off = 0, offT = 0, raf = 0, visible = true;
+    var small = !fine.matches || innerWidth < 900;
+    function size() { var r = box.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); draw(); }
+    function draw() {
+      if (!N) return;
+      var i = ((Math.floor(pos + off) % N) + N) % N, im = frames[i];
+      if (!im || !im.complete) { for (var k = 1; k < N && (!im || !im.complete); k++) im = frames[(i - k + N) % N]; }
+      if (im && im.complete) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); }
+    }
+    function tick() {
+      raf = 0;
+      if (!motion || document.hidden || !visible) return;
+      raf = requestAnimationFrame(tick);
+      pos += 0.12;                                       // slow turn on its own
+      if (small) offT = scrollY / 7; else offT = (px / innerWidth - 0.5) * N * 0.9;
+      off += (offT - off) * 0.08;
+      draw();
+    }
+    function start() { if (motion && !raf && N) raf = requestAnimationFrame(tick); else draw(); }
+    function load() {
+      fetch('/3d/' + name + '/frames.json').then(function (r) { return r.json(); }).then(function (meta) {
+        N = small ? meta.m : meta.d;
+        var dir = '/3d/' + name + (small ? '/m/' : '/d/');
+        for (var i = 0; i < N; i++) { var im = new Image(); im.decoding = 'async'; im.src = dir + (i < 10 ? '0' : '') + i + '.webp'; frames.push(im); }
+        frames[0].onload = function () { size(); box.classList.add('ready'); start(); };
+      }).catch(function () { box.remove(); });
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; start(); }).observe(box);
+    addEventListener('resize', size);
+    document.addEventListener('visibilitychange', start);
+    listeners.push(start);
+    var go = function () { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 1500 }); else setTimeout(load, 300); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
+  })();
+
   /* ── for whoever opens the console ── */
   try {
     console.log('%cI write scripts.%c\nYou are looking at the kind that run on their own.\nSay hi → bursteinori@gmail.com',

@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Off script — Ori Burstein</title>
+<title>Off script - Ori Burstein</title>
 <meta name="description" content="This page does not exist.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#121212">
 <meta name="color-scheme" content="dark">
 <meta name="author" content="Ori Burstein">
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים — אורי בורשטיין" href="/stories/feed.xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="סיפורים קצרים - אורי בורשטיין" href="/stories/feed.xml">
 <link rel="preload" href="/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'IBM Plex Sans';font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/plex-sans-500-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(/fonts/plex-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -95,6 +97,11 @@ html.still::view-transition-group(*),html.still::view-transition-old(*),html.sti
 @media (prefers-reduced-transparency:reduce){.lens{display:none}}
 @media (forced-colors:active){canvas.ink-bg,.lens{display:none}.ink{fill:CanvasText}.hand{stroke:CanvasText}}
 @media print{canvas,.lens,.skip,.motion,.ul{display:none!important}html,body{background:#fff;color:#000}.desc,.status,.glabel{color:#444}}
+.sitenav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.sitenav a{border-bottom:1px solid var(--rule);padding:6px 0}
+.sitenav a:hover{color:var(--ink)}
+.sitenav a[aria-current]{color:var(--ink);border-color:var(--red)}
+.sitenav a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 :root{--red-text:#F05F42}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html{font-size:calc(100% * var(--scale,1))}
@@ -145,7 +152,7 @@ html.reveal .rv.in{opacity:1;transform:none}
     <a class="row " style="--i:1" href="/stories/"><span class="n">02</span><span class="lbl" lang="he" dir="rtl">סיפורים קצרים<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><mask id="u41" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M8.0 28.9L28.3 29.8L48.6 31.1L68.9 31.7L89.1 32.8L109.4 32.8L129.7 32.9L150.0 32.9L170.3 33.6L190.6 32.6L210.9 31.6L231.1 31.2L251.4 30.7L271.7 29.7L292.0 30.0"/></mask><path class="ink" mask="url(#u41)" d="M 8.0 28.9 Q 8.0 28.9 15.4 22.8 22.8 16.6 31.2 17.1 39.6 17.5 46.4 17.3 53.2 17.2 59.9 17.0 66.6 16.7 73.6 16.8 80.5 16.9 90.2 16.6 99.8 16.3 106.5 16.4 113.2 16.5 120.0 16.6 126.9 16.7 133.7 16.6 140.5 16.5 147.9 16.9 155.3 17.3 161.7 17.2 168.2 17.2 174.9 17.0 181.6 16.8 188.2 17.3 194.7 17.9 201.0 17.4 207.3 16.9 213.9 17.4 220.5 17.9 227.6 17.8 234.7 17.7 241.5 17.8 248.4 18.0 254.7 18.5 261.0 18.9 268.4 21.0 275.9 23.1 282.5 26.5 289.1 29.8 289.1 29.8 289.1 29.8 289.1 29.8 289.1 29.8 282.2 33.4 275.3 37.0 269.3 39.1 263.2 41.1 256.0 42.3 248.7 43.5 242.1 44.1 235.4 44.6 229.0 45.0 222.5 45.3 212.7 46.1 202.9 46.8 195.6 47.7 188.4 48.5 182.1 48.6 175.8 48.6 168.7 49.0 161.6 49.3 150.9 49.2 140.3 49.1 133.6 49.2 126.8 49.2 120.1 48.9 113.4 48.6 103.5 48.6 93.5 48.6 86.0 47.9 78.5 47.1 71.9 46.9 65.4 46.6 58.6 46.0 51.7 45.4 44.7 44.5 37.7 43.7 29.7 43.1 21.7 42.5 14.8 35.7 8.0 28.9 8.0 28.9 Z"/></svg></span><span class="desc">Short stories, in Hebrew</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg></a>
   </nav>
 </main>
-<footer><span>404</span><div class="a11y" role="group" aria-label="Display options"><button class="motion" type="button" aria-pressed="true" data-on="on" data-off="off">Motion: <span class="state">on</span></button><button class="contrast" type="button" aria-pressed="false" data-on="high" data-off="normal">Contrast: <span class="state">normal</span></button><span class="size"><button type="button" data-size="-1">A−<span class="vh"> Smaller text</span></button><button type="button" data-size="1">A+<span class="vh"> Larger text</span></button></span><a href="/accessibility.html" lang="he" hreflang="he">נגישות · Accessibility</a></div><span>oriburstein.com</span></footer>
+<footer><nav class="sitenav" aria-label="Site"><a href="/">Home</a><a href="/stories/" lang="he" hreflang="he">סיפורים קצרים</a><a href="/en/stories/">Stories in English</a><a href="/work.html">Work</a></nav><div class="a11y" role="group" aria-label="Display options"><button class="motion" type="button" aria-pressed="true" data-on="on" data-off="off">Motion: <span class="state">on</span></button><button class="contrast" type="button" aria-pressed="false" data-on="high" data-off="normal">Contrast: <span class="state">normal</span></button><span class="size"><button type="button" data-size="-1">A−<span class="vh"> Smaller text</span></button><button type="button" data-size="1">A+<span class="vh"> Larger text</span></button></span><a href="/accessibility.html" lang="he" hreflang="he">נגישות · Accessibility</a></div><span>404</span></footer>
 <script>
 // Old links without ".html" (e.g. /stories/hakav) land here: send them to the real page.
 (function(){var m=location.pathname.match(/^\/stories\/([a-z0-9_-]+)\/?$/i);if(m)location.replace('/stories/'+m[1]+'.html');})();
@@ -362,6 +369,47 @@ html.reveal .rv.in{opacity:1;transform:none}
     }
     ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { addEventListener(ev, function () { if (skipIntro) skipIntro(); }, { once: true, passive: true }); });
     listeners.push(function (on) { if (!on && skipIntro) skipIntro(); });
+  })();
+
+  /* ── 3D object (rendered in Blender as frames): turns with the pointer on desktop, with scroll on phones ── */
+  (function () {
+    var box = document.querySelector('.obj3d');
+    if (!box) return;
+    var q = location.search.match(/[?&]obj=([a-z]+)/), name = q ? q[1] : box.dataset.name;
+    if (!name || name === 'none') { box.remove(); return; }
+    var cv = box.querySelector('canvas'), ctx = cv.getContext('2d'), frames = [], N = 0, pos = 0, off = 0, offT = 0, raf = 0, visible = true;
+    var small = !fine.matches || innerWidth < 900;
+    function size() { var r = box.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); draw(); }
+    function draw() {
+      if (!N) return;
+      var i = ((Math.floor(pos + off) % N) + N) % N, im = frames[i];
+      if (!im || !im.complete) { for (var k = 1; k < N && (!im || !im.complete); k++) im = frames[(i - k + N) % N]; }
+      if (im && im.complete) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); }
+    }
+    function tick() {
+      raf = 0;
+      if (!motion || document.hidden || !visible) return;
+      raf = requestAnimationFrame(tick);
+      pos += 0.12;                                       // slow turn on its own
+      if (small) offT = scrollY / 7; else offT = (px / innerWidth - 0.5) * N * 0.9;
+      off += (offT - off) * 0.08;
+      draw();
+    }
+    function start() { if (motion && !raf && N) raf = requestAnimationFrame(tick); else draw(); }
+    function load() {
+      fetch('/3d/' + name + '/frames.json').then(function (r) { return r.json(); }).then(function (meta) {
+        N = small ? meta.m : meta.d;
+        var dir = '/3d/' + name + (small ? '/m/' : '/d/');
+        for (var i = 0; i < N; i++) { var im = new Image(); im.decoding = 'async'; im.src = dir + (i < 10 ? '0' : '') + i + '.webp'; frames.push(im); }
+        frames[0].onload = function () { size(); box.classList.add('ready'); start(); };
+      }).catch(function () { box.remove(); });
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; start(); }).observe(box);
+    addEventListener('resize', size);
+    document.addEventListener('visibilitychange', start);
+    listeners.push(start);
+    var go = function () { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 1500 }); else setTimeout(load, 300); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
   })();
 
   /* ── for whoever opens the console ── */
