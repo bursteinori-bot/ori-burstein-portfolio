@@ -28,6 +28,19 @@ function siteNav(lang, current) {
     `<a href="${href}"${l && l !== lang ? ` lang="${l}" hreflang="${l}"` : ''}${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('') + `</nav>`;
 }
 
+
+// "New stories by email" (Buttondown, double opt-in). fx.js submits it in place; without JS it opens Buttondown's own page.
+function subscribeForm(lang) {
+  const he = lang === 'he';
+  const t = he
+    ? { h: 'סיפור חדש, ישר למייל', ph: 'המייל שלך', btn: 'הרשמה', note: 'רק כשיש סיפור חדש. אפשר לבטל בכל רגע.', ok: 'כמעט: שלחתי לך מייל לאישור ההרשמה.', err: 'משהו השתבש. אפשר לנסות שוב, או לכתוב לי.' }
+    : { h: 'New stories, by email', ph: 'Your email', btn: 'Subscribe', note: 'Only when there is a new story. Unsubscribe anytime.', ok: 'Almost there: check your inbox to confirm.', err: 'Something went wrong. Try again, or write to me.' };
+  return `<form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/oriburstein" method="post" target="_blank" data-subscribe data-ok="${t.ok}" data-err="${t.err}">` +
+    `<label class="sub-h" for="sub-email">${t.h}</label>` +
+    `<div class="sub-row"><input id="sub-email" type="email" name="email" required autocomplete="email" placeholder="${t.ph}" dir="ltr"><input type="hidden" name="tag" value="${lang}"><button type="submit">${t.btn}</button></div>` +
+    `<p class="sub-note" role="status">${t.note}</p></form>`;
+}
+
 const UI_CSS = `
 .sitenav{display:flex;flex-wrap:wrap;gap:6px 18px}
 .sitenav a{border-bottom:1px solid var(--rule);padding:6px 0}
@@ -53,6 +66,19 @@ html{overflow-x:clip;scrollbar-color:#3B3833 #121212;-webkit-tap-highlight-color
 @supports (padding:max(0px)){body{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right));padding-bottom:max(calc(var(--pad) * .7),env(safe-area-inset-bottom))}}
 h1,h2,h3,.lbl{text-wrap:balance}
 p,li,.desc,.teaser,.status{text-wrap:pretty}
+.sub{max-width:34em;margin-top:clamp(36px,6vh,64px);padding-top:18px;border-top:1px solid var(--rule)}
+.sub-h{display:block;font-weight:700;font-size:var(--M);margin-bottom:12px}
+.sub-row{display:flex;gap:10px;flex-wrap:wrap}
+.sub input[type=email]{flex:1 1 220px;min-width:0;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--muted);padding:10px 2px;min-height:44px;border-radius:0}
+.sub input[type=email]::placeholder{color:var(--muted)}
+.sub input[type=email]:focus{outline:none;border-color:var(--red)}
+.sub input[type=email]:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sub button{font:inherit;font-weight:700;color:var(--paper);background:var(--ink);border:0;border-radius:2px;padding:10px 20px;min-height:44px;cursor:pointer;transition:background-color .2s}
+.sub button:hover{background:var(--red-text)}
+.sub button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sub button[disabled]{opacity:.6;cursor:wait}
+.sub-note{color:var(--muted);margin-top:10px}
+.sub.done .sub-row{display:none}.sub.done .sub-note{color:var(--red-text);font-weight:500}
 @media (hover:none){.row,.next{transition:background-color .15s}.row:active,.next:active{background-color:rgba(242,237,225,.05)}}
 html.hc{--muted:#CFC9BC;--rule:rgba(242,237,225,.5)}
 html.hc canvas.ink-bg,html.hc .lens{display:none!important}
@@ -72,4 +98,4 @@ html.reveal .rv.in{opacity:1;transform:none}
 .slug{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;color:var(--muted);font-weight:500;margin-bottom:clamp(14px,2.4vh,24px)}
 .slug .no{color:var(--red-text);font-variant-numeric:tabular-nums;letter-spacing:.06em}`;
 
-module.exports = { a11yGroup, siteNav, UI_CSS };
+module.exports = { subscribeForm, a11yGroup, siteNav, UI_CSS };

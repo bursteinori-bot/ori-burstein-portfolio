@@ -361,6 +361,20 @@
     }
   } catch (e) {}
 
+  /* ── "new stories by email": submit to Buttondown in place, show the confirm-your-inbox note ── */
+  document.querySelectorAll('form[data-subscribe]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) return;  // no JS help: the form opens Buttondown in a new tab
+      e.preventDefault();
+      var btn = form.querySelector('button'), note = form.querySelector('.sub-note');
+      btn.disabled = true;
+      fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' }).then(function () {
+        form.classList.add('done'); note.textContent = form.getAttribute('data-ok');
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'subscribe:' + location.pathname, title: 'Subscribe', event: true });
+      }, function () { btn.disabled = false; note.textContent = form.getAttribute('data-err'); });
+    });
+  });
+
   /* ── for whoever opens the console ── */
   try {
     console.log('%cI write scripts.%c\nYou are looking at the kind that run on their own.\nSay hi → bursteinori@gmail.com',

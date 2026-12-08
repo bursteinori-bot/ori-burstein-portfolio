@@ -127,6 +127,19 @@ html{overflow-x:clip;scrollbar-color:#3B3833 #121212;-webkit-tap-highlight-color
 @supports (padding:max(0px)){body{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right));padding-bottom:max(calc(var(--pad) * .7),env(safe-area-inset-bottom))}}
 h1,h2,h3,.lbl{text-wrap:balance}
 p,li,.desc,.teaser,.status{text-wrap:pretty}
+.sub{max-width:34em;margin-top:clamp(36px,6vh,64px);padding-top:18px;border-top:1px solid var(--rule)}
+.sub-h{display:block;font-weight:700;font-size:var(--M);margin-bottom:12px}
+.sub-row{display:flex;gap:10px;flex-wrap:wrap}
+.sub input[type=email]{flex:1 1 220px;min-width:0;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--muted);padding:10px 2px;min-height:44px;border-radius:0}
+.sub input[type=email]::placeholder{color:var(--muted)}
+.sub input[type=email]:focus{outline:none;border-color:var(--red)}
+.sub input[type=email]:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sub button{font:inherit;font-weight:700;color:var(--paper);background:var(--ink);border:0;border-radius:2px;padding:10px 20px;min-height:44px;cursor:pointer;transition:background-color .2s}
+.sub button:hover{background:var(--red-text)}
+.sub button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sub button[disabled]{opacity:.6;cursor:wait}
+.sub-note{color:var(--muted);margin-top:10px}
+.sub.done .sub-row{display:none}.sub.done .sub-note{color:var(--red-text);font-weight:500}
 @media (hover:none){.row,.next{transition:background-color .15s}.row:active,.next:active{background-color:rgba(242,237,225,.05)}}
 html.hc{--muted:#CFC9BC;--rule:rgba(242,237,225,.5)}
 html.hc canvas.ink-bg,html.hc .lens{display:none!important}
@@ -231,6 +244,7 @@ html[dir=ltr].reveal .letter.rv.in{transform:none}</style></head><body data-stor
 <article class="letter rv"><span class="stamp" aria-hidden="true">DEALT WITH</span><p class="date">9 January 2026</p><p class="subj">Re: Thank you for your handling of the matter of the postman at the Central Bus Station</p><p>I hereby wish to thank you for having handled, in your own way, the case of the postman Mr Shlomo Berger, who served the citizens of this city consistently. Since my last communication, it has become apparent that newspapers are no longer being distributed by him in the area of the Central Bus Station, and passage through the entrance has become considerably cleaner and quieter. I do not know precisely what the nature of the handling was, but it is clear that the matter has been “settled”, since for about a month now I have not seen Mr Berger at his customary place. The bundle of newspapers is now left on the distribution stand beside the station. However, the fact that he has not come back for his coat, which hangs on the metal fence at the entrance, gives me cause to think that perhaps the handling was more drastic than I had intended. I do not, heaven forbid, wish to criticise, merely to note that the intention was to handle the hazard. Not the man. In any case, it is important that a postman be present at the location to carry out the distribution of newspapers in an orderly fashion, since in his absence there are people who take more than one newspaper, and this causes disorder. I would appreciate your handling of the matter.</p><div class="sigs"><p>Respectfully,</p><p>A. Shtrunker</p></div></article></div>
 </article>
 <aside class="bio" aria-label="About the writer"><p><a class="who" href="/about.html">Ori Burstein</a> writes short stories and screenplays and studies screenwriting at the Sam Spiegel Film &amp; Television School. By day he builds systems that run on their own.</p><div class="acts"><a class="share" href="mailto:bursteinori@gmail.com?subject=About%20%22Correspondence%20Without%20a%20Recipient%22">Tell me what you thought</a><button class="share" type="button" data-share="https://oriburstein.com/en/stories/hitkatvut.html" data-title="Correspondence Without a Recipient - Ori Burstein" data-done="Link copied" data-story="hitkatvut">Share this story</button></div><span class="vh" role="status"></span></aside>
+<form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/oriburstein" method="post" target="_blank" data-subscribe data-ok="Almost there: check your inbox to confirm." data-err="Something went wrong. Try again, or write to me."><label class="sub-h" for="sub-email">New stories, by email</label><div class="sub-row"><input id="sub-email" type="email" name="email" required autocomplete="email" placeholder="Your email" dir="ltr"><input type="hidden" name="tag" value="en"><button type="submit">Subscribe</button></div><p class="sub-note" role="status">Only when there is a new story. Unsubscribe anytime.</p></form>
 <nav class="end" aria-label="Keep reading"><div class="glabel">Next story</div>
 <a class="next" href="stoptolook.html"><span class="t" style="view-transition-name:s-stoptolook">Stop to Look<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="nu" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M8.0 28.5L28.3 29.1L48.6 30.9L68.9 31.2L89.1 32.0L109.4 33.3L129.7 33.6L150.0 33.1L170.3 33.2L190.6 33.1L210.9 31.7L231.1 31.4L251.4 31.2L271.7 30.2L292.0 29.6"/></mask><path class="ink" mask="url(#nu)" d="M 8.0 28.4 Q 8.0 28.4 15.3 22.5 22.6 16.6 30.9 16.5 39.2 16.5 46.1 16.9 52.9 17.3 59.8 16.9 66.7 16.6 73.4 16.8 80.1 16.9 86.6 16.6 93.1 16.3 100.2 17.0 107.4 17.7 117.7 17.5 127.9 17.2 137.5 17.0 147.1 16.8 153.8 16.7 160.6 16.5 167.2 16.9 173.9 17.2 180.7 17.5 187.4 17.7 193.7 17.2 200.1 16.7 207.6 16.8 215.0 16.9 221.4 17.6 227.8 18.3 235.1 17.9 242.4 17.6 252.0 18.3 261.7 19.0 268.5 21.0 275.3 23.0 282.2 26.4 289.1 29.7 289.1 29.7 289.1 29.7 289.1 29.7 289.1 29.7 282.5 33.2 275.9 36.7 266.4 39.7 256.8 42.7 246.5 43.7 236.1 44.7 229.1 45.6 222.1 46.5 212.2 47.2 202.4 47.9 195.2 48.2 188.0 48.6 181.2 48.7 174.5 48.8 167.6 48.9 160.7 49.1 154.0 49.2 147.2 49.4 140.2 49.4 133.2 49.5 126.8 49.3 120.4 49.0 113.1 48.7 105.7 48.4 99.4 48.1 93.0 47.8 86.0 47.5 79.0 47.3 72.1 46.5 65.3 45.6 58.6 45.0 52.0 44.3 45.0 43.6 38.1 42.9 30.0 42.1 21.9 41.2 14.9 34.9 8.0 28.5 8.0 28.5 Z"/></svg></span><span class="d">Storyboard · 5 shots</span><svg class="arr in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 12.1c5-.2 10-.1 15 0M13.6 6.3c2 1.9 3.9 3.8 5.7 5.8-1.9 2-3.8 3.9-5.8 5.8"/></svg></a></nav>
 </main>
@@ -597,6 +611,20 @@ html[dir=ltr].reveal .letter.rv.in{transform:none}</style></head><body data-stor
       }
     }
   } catch (e) {}
+
+  /* ── "new stories by email": submit to Buttondown in place, show the confirm-your-inbox note ── */
+  document.querySelectorAll('form[data-subscribe]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) return;  // no JS help: the form opens Buttondown in a new tab
+      e.preventDefault();
+      var btn = form.querySelector('button'), note = form.querySelector('.sub-note');
+      btn.disabled = true;
+      fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' }).then(function () {
+        form.classList.add('done'); note.textContent = form.getAttribute('data-ok');
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'subscribe:' + location.pathname, title: 'Subscribe', event: true });
+      }, function () { btn.disabled = false; note.textContent = form.getAttribute('data-err'); });
+    });
+  });
 
   /* ── for whoever opens the console ── */
   try {

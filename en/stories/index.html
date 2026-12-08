@@ -142,6 +142,19 @@ html{overflow-x:clip;scrollbar-color:#3B3833 #121212;-webkit-tap-highlight-color
 @supports (padding:max(0px)){body{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right));padding-bottom:max(calc(var(--pad) * .7),env(safe-area-inset-bottom))}}
 h1,h2,h3,.lbl{text-wrap:balance}
 p,li,.desc,.teaser,.status{text-wrap:pretty}
+.sub{max-width:34em;margin-top:clamp(36px,6vh,64px);padding-top:18px;border-top:1px solid var(--rule)}
+.sub-h{display:block;font-weight:700;font-size:var(--M);margin-bottom:12px}
+.sub-row{display:flex;gap:10px;flex-wrap:wrap}
+.sub input[type=email]{flex:1 1 220px;min-width:0;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--muted);padding:10px 2px;min-height:44px;border-radius:0}
+.sub input[type=email]::placeholder{color:var(--muted)}
+.sub input[type=email]:focus{outline:none;border-color:var(--red)}
+.sub input[type=email]:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sub button{font:inherit;font-weight:700;color:var(--paper);background:var(--ink);border:0;border-radius:2px;padding:10px 20px;min-height:44px;cursor:pointer;transition:background-color .2s}
+.sub button:hover{background:var(--red-text)}
+.sub button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sub button[disabled]{opacity:.6;cursor:wait}
+.sub-note{color:var(--muted);margin-top:10px}
+.sub.done .sub-row{display:none}.sub.done .sub-note{color:var(--red-text);font-weight:500}
 @media (hover:none){.row,.next{transition:background-color .15s}.row:active,.next:active{background-color:rgba(242,237,225,.05)}}
 html.hc{--muted:#CFC9BC;--rule:rgba(242,237,225,.5)}
 html.hc canvas.ink-bg,html.hc .lens{display:none!important}
@@ -199,6 +212,7 @@ html.reveal .rv.in{opacity:1;transform:none}
     <a class="row" style="--i:3" href="olamot.html" data-story="olamot"><span class="n">04</span><span class="lbl" style="view-transition-name:s-olamot">Worlds Destroyed and Built in a Moment<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="u93" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M8.0 29.0L28.3 30.2L48.6 30.9L68.9 32.0L89.1 32.5L109.4 33.1L129.7 33.2L150.0 32.7L170.3 32.8L190.6 32.1L210.9 32.4L231.1 30.8L251.4 29.9L271.7 29.3L292.0 28.9"/></mask><path class="ink" mask="url(#u93)" d="M 8.0 28.9 Q 8.0 28.9 15.5 23.2 23.0 17.4 31.1 17.4 39.2 17.3 46.4 17.5 53.6 17.7 60.2 17.7 66.7 17.8 73.2 17.0 79.6 16.3 86.3 16.7 92.9 17.1 99.8 17.3 106.7 17.5 113.2 17.7 119.6 17.8 126.5 17.7 133.4 17.7 140.2 17.4 146.9 17.2 153.5 17.3 160.0 17.4 167.2 17.2 174.5 16.9 184.9 17.1 195.4 17.2 204.8 17.3 214.3 17.5 224.3 17.2 234.4 16.8 240.9 17.3 247.4 17.8 254.6 18.7 261.8 19.6 268.7 21.2 275.7 22.8 282.4 25.9 289.1 28.9 289.1 28.9 289.1 28.9 289.1 28.9 289.1 28.9 282.3 32.8 275.5 36.6 269.0 38.7 262.4 40.9 256.1 41.7 249.7 42.6 239.8 43.7 229.9 44.9 222.6 46.0 215.3 47.0 208.2 46.9 201.2 46.8 194.8 46.9 188.4 47.0 181.2 48.0 173.9 49.0 167.6 48.8 161.3 48.6 154.3 48.5 147.4 48.4 140.6 48.4 133.8 48.5 127.2 48.5 120.6 48.5 113.5 48.6 106.4 48.7 99.8 48.0 93.2 47.4 86.3 47.5 79.4 47.5 72.3 46.7 65.3 45.9 58.3 45.4 51.3 44.9 44.7 44.2 38.2 43.5 29.8 42.9 21.5 42.3 14.7 35.6 8.0 29.0 8.0 29.0 Z"/></svg></span><span class="desc">Short story<span class="sep" aria-hidden="true">·</span>Two voices<span class="sep" aria-hidden="true">·</span>January 2025<span class="sep" aria-hidden="true">·</span>7 min</span><span class="teaser">I take another sip. The whisky burns, but that’s exactly the disgust I wanted to feel in my body.</span><svg class="arr in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 12.1c5-.2 10-.1 15 0M13.6 6.3c2 1.9 3.9 3.8 5.7 5.8-1.9 2-3.8 3.9-5.8 5.8"/></svg></a>
     <a class="row" style="--i:4" href="hashmaim.html" data-story="hashmaim"><span class="n">05</span><span class="lbl" style="view-transition-name:s-hashmaim">The Sky Is Blue, for Now<svg class="ul" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="u94" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="M8.0 30.3L28.3 31.6L48.6 32.1L68.9 32.2L89.1 33.7L109.4 33.0L129.7 33.0L150.0 32.9L170.3 32.7L190.6 32.3L210.9 31.8L231.1 30.1L251.4 29.3L271.7 28.3L292.0 27.2"/></mask><path class="ink" mask="url(#u94)" d="M 8.0 30.3 Q 8.0 30.3 15.5 24.6 23.0 18.9 30.8 18.7 38.5 18.4 45.4 18.4 52.2 18.3 59.2 17.8 66.2 17.3 73.1 17.8 79.9 18.4 89.9 17.8 100.0 17.2 107.4 17.4 114.9 17.5 124.9 17.9 134.8 18.3 144.6 17.6 154.3 17.0 160.7 16.9 167.1 16.8 173.6 17.0 180.1 17.3 186.6 16.9 193.1 16.6 200.7 16.6 208.2 16.6 217.8 16.6 227.4 16.6 234.7 16.6 242.0 16.7 251.8 17.3 261.7 17.9 268.4 19.3 275.1 20.8 282.1 24.1 289.1 27.5 289.1 27.5 289.1 27.5 289.1 27.5 289.1 27.5 282.6 31.3 276.2 35.0 269.3 37.2 262.5 39.4 256.0 41.0 249.5 42.5 239.3 43.2 229.1 43.9 222.5 44.9 215.9 45.8 205.9 46.4 195.8 47.0 188.8 47.4 181.8 47.8 171.6 48.0 161.4 48.3 151.4 48.9 141.4 49.5 134.4 49.4 127.4 49.3 119.6 49.6 111.8 49.9 102.9 49.3 94.1 48.7 86.6 48.2 79.2 47.7 72.5 47.4 65.7 47.1 59.2 46.2 52.7 45.3 45.7 44.8 38.8 44.4 30.1 43.9 21.5 43.5 14.7 36.9 8.0 30.3 8.0 30.3 Z"/></svg></span><span class="desc">Short story<span class="sep" aria-hidden="true">·</span>Chamber drama<span class="sep" aria-hidden="true">·</span>August 2024<span class="sep" aria-hidden="true">·</span>4 min</span><span class="teaser">He’s sure he knows exactly what she’s thinking, so he doesn’t bother asking.</span><svg class="arr in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 12.1c5-.2 10-.1 15 0M13.6 6.3c2 1.9 3.9 3.8 5.7 5.8-1.9 2-3.8 3.9-5.8 5.8"/></svg></a>
   </nav>
+  <form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/oriburstein" method="post" target="_blank" data-subscribe data-ok="Almost there: check your inbox to confirm." data-err="Something went wrong. Try again, or write to me."><label class="sub-h" for="sub-email">New stories, by email</label><div class="sub-row"><input id="sub-email" type="email" name="email" required autocomplete="email" placeholder="Your email" dir="ltr"><input type="hidden" name="tag" value="en"><button type="submit">Subscribe</button></div><p class="sub-note" role="status">Only when there is a new story. Unsubscribe anytime.</p></form>
 </main>
 <footer><nav class="sitenav" aria-label="Site"><a href="/">Home</a><a href="/stories/" lang="he" hreflang="he">סיפורים קצרים</a><a href="/en/stories/" aria-current="page">Stories in English</a><a href="/work.html">Work</a><a href="/about.html">About</a></nav><div class="a11y" role="group" aria-label="Display options"><button class="motion" type="button" aria-pressed="true" data-on="on" data-off="off">Motion: <span class="state">on</span></button><button class="contrast" type="button" aria-pressed="false" data-on="high" data-off="normal">Contrast: <span class="state">normal</span></button><span class="size"><button type="button" data-size="-1">A−<span class="vh"> Smaller text</span></button><button type="button" data-size="1">A+<span class="vh"> Larger text</span></button></span><a href="/accessibility.html" lang="he" hreflang="he">נגישות · Accessibility</a></div><span>© 2026</span></footer>
 <script>/* Page effects, inlined into every page by _tools/build.js.
@@ -563,6 +577,20 @@ html.reveal .rv.in{opacity:1;transform:none}
       }
     }
   } catch (e) {}
+
+  /* ── "new stories by email": submit to Buttondown in place, show the confirm-your-inbox note ── */
+  document.querySelectorAll('form[data-subscribe]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) return;  // no JS help: the form opens Buttondown in a new tab
+      e.preventDefault();
+      var btn = form.querySelector('button'), note = form.querySelector('.sub-note');
+      btn.disabled = true;
+      fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' }).then(function () {
+        form.classList.add('done'); note.textContent = form.getAttribute('data-ok');
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'subscribe:' + location.pathname, title: 'Subscribe', event: true });
+      }, function () { btn.disabled = false; note.textContent = form.getAttribute('data-err'); });
+    });
+  });
 
   /* ── for whoever opens the console ── */
   try {

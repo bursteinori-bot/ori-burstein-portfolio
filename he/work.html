@@ -148,6 +148,19 @@ html{overflow-x:clip;scrollbar-color:#3B3833 #121212;-webkit-tap-highlight-color
 @supports (padding:max(0px)){body{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right));padding-bottom:max(calc(var(--pad) * .7),env(safe-area-inset-bottom))}}
 h1,h2,h3,.lbl{text-wrap:balance}
 p,li,.desc,.teaser,.status{text-wrap:pretty}
+.sub{max-width:34em;margin-top:clamp(36px,6vh,64px);padding-top:18px;border-top:1px solid var(--rule)}
+.sub-h{display:block;font-weight:700;font-size:var(--M);margin-bottom:12px}
+.sub-row{display:flex;gap:10px;flex-wrap:wrap}
+.sub input[type=email]{flex:1 1 220px;min-width:0;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--muted);padding:10px 2px;min-height:44px;border-radius:0}
+.sub input[type=email]::placeholder{color:var(--muted)}
+.sub input[type=email]:focus{outline:none;border-color:var(--red)}
+.sub input[type=email]:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sub button{font:inherit;font-weight:700;color:var(--paper);background:var(--ink);border:0;border-radius:2px;padding:10px 20px;min-height:44px;cursor:pointer;transition:background-color .2s}
+.sub button:hover{background:var(--red-text)}
+.sub button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sub button[disabled]{opacity:.6;cursor:wait}
+.sub-note{color:var(--muted);margin-top:10px}
+.sub.done .sub-row{display:none}.sub.done .sub-note{color:var(--red-text);font-weight:500}
 @media (hover:none){.row,.next{transition:background-color .15s}.row:active,.next:active{background-color:rgba(242,237,225,.05)}}
 html.hc{--muted:#CFC9BC;--rule:rgba(242,237,225,.5)}
 html.hc canvas.ink-bg,html.hc .lens{display:none!important}
@@ -587,6 +600,20 @@ html[lang=he] .project .beat b{letter-spacing:.02em;text-transform:none}
       }
     }
   } catch (e) {}
+
+  /* ── "new stories by email": submit to Buttondown in place, show the confirm-your-inbox note ── */
+  document.querySelectorAll('form[data-subscribe]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) return;  // no JS help: the form opens Buttondown in a new tab
+      e.preventDefault();
+      var btn = form.querySelector('button'), note = form.querySelector('.sub-note');
+      btn.disabled = true;
+      fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' }).then(function () {
+        form.classList.add('done'); note.textContent = form.getAttribute('data-ok');
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'subscribe:' + location.pathname, title: 'Subscribe', event: true });
+      }, function () { btn.disabled = false; note.textContent = form.getAttribute('data-err'); });
+    });
+  });
 
   /* ── for whoever opens the console ── */
   try {

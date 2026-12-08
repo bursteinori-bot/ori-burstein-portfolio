@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const brush = require('./brush.js');
-const { a11yGroup, siteNav, UI_CSS } = require('./ui.js');
+const { a11yGroup, siteNav, UI_CSS, subscribeForm } = require('./ui.js');
 const FX = fs.readFileSync(path.join(__dirname, 'fx.js'), 'utf8');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -270,6 +270,7 @@ ${head(d, 7 + i, t)}
 ${shaped(d, t)}
 </article>
 ${bio(he, d, url)}
+${subscribeForm(lang)}
 <nav class="end" aria-label="${t.cont}"><div class="glabel">${t.next}</div>
 <a class="next" href="${next.id}.html"><span class="t" style="view-transition-name:s-${next.id}">${esc(next.title)}${mark(59 + i, 'ul', 'nu')}</span><span class="d">${esc([next.genre, next.read].filter(Boolean).join(' · '))}</span>${ARROW_IN}</a></nav>
 </main>
