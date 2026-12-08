@@ -152,7 +152,7 @@ h1{font-size:var(--L);font-weight:700;letter-spacing:-.04em;line-height:.9}
 }
 .mail .lbl{font-weight:700}
 .mailrow{position:relative}
-.copy{position:absolute;inset-inline-end:calc(1.6rem + 14px);bottom:12px;font:inherit;font-size:var(--S);line-height:1.5;color:var(--muted);background:none;border:0;border-bottom:1px solid var(--rule);padding:0;cursor:pointer;transition:color .2s,border-color .2s}
+.copy{position:absolute;inset-inline-end:calc(1.6rem + 14px);bottom:10px;min-height:24px;min-width:24px;font:inherit;font-size:var(--S);line-height:1.5;color:var(--muted);background:none;border:0;border-bottom:1px solid var(--rule);padding:0;cursor:pointer;transition:color .2s,border-color .2s}
 .copy::before{content:"";position:absolute;inset:-12px -10px}
 .copy:hover{color:var(--ink);border-color:var(--ink)}
 .copy:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
@@ -572,10 +572,10 @@ html[lang=he] .doc h2{letter-spacing:0;text-transform:none}
   </div>`;
     if (ABOUT_V === 'scenes') return `<div class="doc v-scenes">
     <p class="lead">${t.lead}</p>
-    <section class="scene rv"><p class="slug"><span class="no">${t.sc[0][0]}</span><span>${t.sc[0][1]}</span></p><h2>${t.h2a}</h2>
-      ${A}</section>
-    <section class="scene rv"><p class="slug"><span class="no">${t.sc[1][0]}</span><span>${t.sc[1][1]}</span></p><h2>${t.h2b}</h2>
+    <section class="scene rv"><p class="slug"><span class="no">${t.sc[0][0]}</span><span>${t.sc[0][1]}</span></p><h2>${t.h2b}</h2>
       ${B}</section>
+    <section class="scene rv"><p class="slug"><span class="no">${t.sc[1][0]}</span><span>${t.sc[1][1]}</span></p><h2>${t.h2a}</h2>
+      ${A}</section>
   </div>`;
     return `<div class="doc">
     <p class="lead">${t.lead}</p>
@@ -611,7 +611,7 @@ html.reveal .v-split .rv.in .hand{stroke-dashoffset:0}
       h1: ['Ori', 'Burstein'], status: 'Screenwriter. Automation &amp; AI Developer at Berger BI Consulting.',
       lead: 'I write two kinds of scripts: the kind you shoot, and the kind that run on their own.',
       phr: ['the kind you shoot', 'the kind that run on their own'],
-      sc: [['SCENE 01', 'INT. BERGER BI CONSULTING - DAY'], ['SCENE 02', 'INT. SAM SPIEGEL FILM SCHOOL, JERUSALEM - NIGHT']],
+      sc: [['SCENE 01', 'INT. SAM SPIEGEL FILM SCHOOL, JERUSALEM - NIGHT'], ['SCENE 02', 'INT. BERGER BI CONSULTING - DAY']],
       h2a: 'The kind that run on their own',
       a: [
         'At Berger BI Consulting I build the systems a business is missing, from the first requirements meeting to something people use every day. Most companies already run on an ERP like SAP or Priority, and a lot of the real work still happens around it, in spreadsheets, WhatsApp messages and phone calls. That gap is where I work: I connect to what the company already has and build the piece that is missing.',
@@ -624,9 +624,10 @@ html.reveal .v-split .rv.in .hand{stroke-dashoffset:0}
         'Building systems and writing stories turn out to be close: you find the pattern, then you figure out who it is really for.',
       ],
       rows: [
+        ['Short stories', 'In Hebrew, and translated into English', '/en/stories/', false],
+        [EMAIL, 'Say hi', `mailto:${EMAIL}`, false],
         ['Selected work', 'Three systems that run on their own', '/work.html', false],
         ['LinkedIn', 'The work, in detail', 'https://www.linkedin.com/in/oriburstein', true],
-        [EMAIL, 'Say hi', `mailto:${EMAIL}`, false],
       ],
       nav: 'More',
     },
@@ -638,7 +639,7 @@ html.reveal .v-split .rv.in .hand{stroke-dashoffset:0}
       h1: ['אורי', 'בורשטיין'], status: 'תסריטאי. מפתח אוטומציה <span class="nw">ו-AI</span> ב-Berger BI Consulting.',
       lead: 'אני כותב שני סוגים של סקריפטים: כאלה שמצלמים, וכאלה שרצים לבד.',
       phr: ['כאלה שמצלמים', 'כאלה שרצים לבד'],
-      sc: [['סצנה 01', 'פנים. Berger BI Consulting - יום'], ['סצנה 02', 'פנים. בית הספר סם שפיגל, ירושלים - לילה']],
+      sc: [['סצנה 01', 'פנים. בית הספר סם שפיגל, ירושלים - לילה'], ['סצנה 02', 'פנים. Berger BI Consulting - יום']],
       h2a: 'כאלה שרצים לבד',
       a: [
         'ב-Berger BI Consulting אני בונה את המערכות שחסרות לעסק, מהפגישה הראשונה על הדרישות ועד משהו שאנשים עובדים איתו כל יום. רוב החברות כבר עובדות עם ERP כמו SAP או Priority, ועדיין הרבה מהעבודה האמיתית קורית מסביב: בגיליונות, בהודעות וואטסאפ ובטלפון. שם אני עובד. אני מתחבר למה שכבר יש בחברה ובונה את החלק שחסר.',
@@ -651,9 +652,10 @@ html.reveal .v-split .rv.in .hand{stroke-dashoffset:0}
         'מסתבר שבניית מערכות וכתיבת סיפורים קרובות יותר ממה שנראה: מוצאים את הדפוס, ואז מבינים בשביל מי הוא באמת.',
       ],
       rows: [
+        ['סיפורים קצרים', 'פרוזה בעברית, וחלקה גם באנגלית', '/stories/', false],
+        [EMAIL, 'מייל ראשי', `mailto:${EMAIL}`, false],
         ['עבודות נבחרות', 'שלוש מערכות שרצות לבד', '/he/work.html', false],
         ['LinkedIn', 'העבודה, בפירוט', 'https://www.linkedin.com/in/oriburstein', true],
-        [EMAIL, 'מייל ראשי', `mailto:${EMAIL}`, false],
       ],
       nav: 'עוד',
     },

@@ -118,7 +118,7 @@ main{width:100%;max-width:1180px;margin-inline:auto}
 .letter .to{color:var(--muted);margin-bottom:.1em}
 .letter .to+p:not(.to){margin-top:1.1em}
 .letter .sigs{margin-top:1.2em;text-align:end;color:var(--muted)}
-.stamp{position:absolute;inset-inline-end:0;top:-18px;transform:rotate(-8deg);border:2px solid var(--red);color:var(--red-text);font-size:var(--S);font-weight:700;padding:2px 10px;border-radius:3px;opacity:.85;filter:url(#rough)}
+.stamp{position:absolute;inset-inline-end:0;top:-18px;transform:rotate(-8deg);border:2px solid var(--red);color:var(--red-text);font-size:var(--S);font-weight:700;padding:2px 10px;border-radius:3px;opacity:1;filter:url(#rough)}
 .letter:nth-child(2) .stamp{transform:rotate(5deg)}
 /* two parts: second voice shifts across the page */
 .parts .part{max-width:32em}
@@ -149,7 +149,7 @@ html.reveal .meet.rv.in{clip-path:inset(0)}
 html.reveal .letter.rv{transform:translateY(36px) rotate(-1.4deg);transform-origin:right top}
 html.reveal .letter.rv.in{transform:none}
 html.reveal .letter.rv .stamp{opacity:0;transform:scale(1.9) rotate(-24deg);transition:transform .55s var(--spring) .55s,opacity .15s linear .55s}
-html.reveal .letter.rv.in .stamp{opacity:.85;transform:rotate(-8deg)}
+html.reveal .letter.rv.in .stamp{opacity:1;transform:rotate(-8deg)}
 html.reveal .letter.rv.in:nth-child(2) .stamp{transform:rotate(5deg)}
 html.reveal .shot.rv{opacity:1;transform:none}
 html.reveal .shot.rv figure{clip-path:inset(0 0 0 100%);transition:clip-path 1.25s cubic-bezier(.7,0,.2,1)}
