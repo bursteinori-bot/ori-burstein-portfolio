@@ -396,7 +396,7 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), home);
     <nav class="g-build" aria-label="בנייה"><div class="glabel" style="--i:5">בנייה</div>
       ${row({ i: 6, n: '05', label: 'LinkedIn', desc: 'העבודה, בפירוט', href: 'https://www.linkedin.com/in/oriburstein' })}
       ${row({ i: 7, n: '06', label: 'Berger BI Consulting', desc: 'איפה שאני בונה', href: 'https://bergerbiconsulting.com' })}
-      ${row({ i: 8, n: '07', label: 'עבודות נבחרות', he: true, desc: 'שלוש מערכות שרצות לבד (באנגלית)', href: '/work.html', ext: false, vt: 'work-title' })}
+      ${row({ i: 8, n: '07', label: 'עבודות נבחרות', he: true, desc: 'שלוש מערכות שרצות לבד', href: '/he/work.html', ext: false, vt: 'work-title' })}
     </nav>
     <nav class="g-say" aria-label="יצירת קשר"><div class="glabel" style="--i:9">דברו איתי</div>
       ${row({ i: 10, n: '08', label: EMAIL, desc: 'מייל', href: `mailto:${EMAIL}`, ext: false, cls: 'mail', copyLang: 'he' })}
@@ -425,6 +425,21 @@ const PROJECTS = [
     built: 'B-CORE, from the first commit: tasks, time reporting, leads, PIN-protected client pages, a WhatsApp inbox, and API keys so AI assistants can update work on their own.',
     now: 'The team has worked in it every day since June 2026.' },
 ];
+// Hebrew version of the same three projects (/he/work.html), same facts as the English page
+const PROJECTS_HE = [
+  { title: 'רצפת ייצור על גבי SAP', who: 'מפעל לעיבוד שבבי',
+    problem: 'החברה גדלה מ-8 עובדים ל-40. ההזמנות חיו על כרטיסי עבודה מנייר ובגיליונות.',
+    built: 'מערכת להזמנות ולבקרת ייצור על גבי SAP Business One: כרטיסי הזמנה, בדיקת מוכנות לחומר, מתקנים, מדידים ותוכניות, צופה שרטוטים בתלת-ממד, הרשאות ויומן שינויים.',
+    now: 'היא מסתנכרנת מ-SAP לבד, והרצפה עובדת עליה כל יום.' },
+  { title: 'דוחות שמתעדכנים לבד', who: 'חברת תעופה',
+    problem: 'מספרי המכירות והשיווק היו נעולים בתוך דוחות של Priority.',
+    built: 'אפליקציית ווב על ה-Azure של החברה עצמה: הזמנות, משפך לידים, צוות המכירות ומסע הלקוח, עם הרשאות לפי תפקיד והזדהות דו-שלבית. ההכנסות בה מתאימות לספרים של הלקוח עד השקל.',
+    now: 'היא מתעדכנת לבד כל בוקר, בלי VPN, והקוד שייך ללקוח.' },
+  { title: 'מערכת ההפעלה שלנו', who: 'Berger BI Consulting',
+    problem: 'פרויקטים, שעות ולידים היו מפוזרים בין גיליונות לוואטסאפ.',
+    built: 'B-CORE, מהקומיט הראשון: משימות, דיווח שעות, לידים, עמודי לקוח שמוגנים ב-PIN, תיבת וואטסאפ, ומפתחות API שמאפשרים לעוזרי AI לעדכן את העבודה בעצמם.',
+    now: 'הצוות עובד בה כל יום מאז יוני 2026.' },
+];
 {
   seq = 70;
   const workCss = `
@@ -451,37 +466,63 @@ const PROJECTS = [
 html.reveal .project.rv .flow .hand{stroke-dashoffset:1;transition:stroke-dashoffset .6s cubic-bezier(.45,.1,.3,1) .5s}
 html.reveal .project.rv .beat+.beat .flow .hand{transition-delay:.85s}
 html.reveal .project.rv.in .flow .hand{stroke-dashoffset:0}
+[dir=rtl] .project .flow{transform:scaleX(-1)}
+html[lang=he] .project .beat b{letter-spacing:.02em;text-transform:none}
+.top .lang{color:var(--muted);border-bottom:1px solid var(--rule)}.top .lang:hover{color:var(--ink)}
 @media (max-width:900px){.project .flow{display:none}}
 @media (forced-colors:active){.project .live{background:CanvasText}}
 .cta{margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--ink)}
 @media (max-width:900px){.hero h1{font-size:15vw}.project{grid-template-columns:1fr}.project .no{margin-bottom:8px}.project .beats{grid-template-columns:1fr}}`;
-  const markW = brush(97);
-  const body = `${HEADER_EN}
+  const W = {
+    en: { file: 'work.html', url: SITE + '/work.html', twin: SITE + '/he/work.html', projects: PROJECTS,
+      header: `<header class="top"><a class="en" href="/">Ori Burstein</a><a class="lang" href="/he/work.html" lang="he" hreflang="he">עברית</a><span lang="he" dir="rtl">אורי בורשטיין</span></header>`,
+      h1: ['Scripts that run', 'on their own.'], status: 'Three systems I built at Berger BI Consulting, from the first meeting to the day they ran without me. Clients stay unnamed.',
+      labels: ['The problem', 'What I built', 'What runs now'], aria: 'Projects', ctaAria: 'Contact',
+      cta: 'Need something that runs on its own?', subject: 'Something that runs on its own',
+      title: 'Work - Ori Burstein', desc: 'Three systems Ori Burstein built at Berger BI Consulting: a production floor on SAP, self-refreshing reports, and an internal operating system.',
+      ogTitle: 'Scripts that run on their own - Ori Burstein', ogDesc: 'Three systems I built, from the first meeting to the day they ran without me.' },
+    he: { file: 'he/work.html', url: SITE + '/he/work.html', twin: SITE + '/work.html', projects: PROJECTS_HE,
+      header: `<header class="top"><a href="/he/">אורי בורשטיין</a><a class="lang" href="/work.html" lang="en" hreflang="en">English</a><span class="en" lang="en" dir="ltr">Ori Burstein</span></header>`,
+      h1: ['סקריפטים', 'שרצים לבד.'], status: 'שלוש מערכות שבניתי ב-Berger BI Consulting, מהפגישה הראשונה ועד היום שבו הן רצו בלעדיי. שמות הלקוחות נשארים בחוץ.',
+      labels: ['הבעיה', 'מה בניתי', 'מה רץ עכשיו'], aria: 'פרויקטים', ctaAria: 'יצירת קשר',
+      cta: 'צריכים משהו שרץ לבד?', subject: 'משהו שרץ לבד',
+      title: 'עבודות - אורי בורשטיין, אוטומציה ו-AI', desc: 'שלוש מערכות שאורי בורשטיין בנה ב-Berger BI Consulting: רצפת ייצור על גבי SAP, דוחות שמתעדכנים לבד, ומערכת ההפעלה הפנימית B-CORE.',
+      ogTitle: 'סקריפטים שרצים לבד - אורי בורשטיין', ogDesc: 'שלוש מערכות שבניתי, מהפגישה הראשונה ועד היום שבו הן רצו בלעדיי.' },
+  };
+  for (const lang of ['en', 'he']) {
+    const t = W[lang], he = lang === 'he';
+    seq = he ? 140 : 70;
+    const markW = brush(97);
+    const body = `${t.header}
 <main id="links">
   <section class="hero">
-    <h1 style="view-transition-name:work-title"><span class="w"><span class="clip"><span class="t">Scripts that run</span></span></span><span class="w"><span class="clip"><span class="t" style="--d:.09s">on their own.</span></span><svg class="ulh" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="ink" d="${markW.d}"/></svg></span></h1>
-    <p class="status">Three systems I built at Berger BI Consulting, from the first meeting to the day they ran without me. Clients stay unnamed.</p>
+    <h1 style="view-transition-name:work-title"><span class="w"><span class="clip"><span class="t">${t.h1[0]}</span></span></span><span class="w"><span class="clip"><span class="t" style="--d:.09s">${t.h1[1]}</span></span><svg class="ulh" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"${he ? ' style="transform:scaleX(-1)"' : ''}><path class="ink" d="${markW.d}"/></svg></span></h1>
+    <p class="status">${t.status}</p>
   </section>
-  <section class="projects" aria-label="Projects">
-  ${PROJECTS.map((p, i) => `<article class="project rv" id="${p.id}"><span class="no" aria-hidden="true">0${i + 1}</span><div>
+  <section class="projects" aria-label="${t.aria}">
+  ${t.projects.map((p, i) => `<article class="project rv" id="${PROJECTS[i].id}"><span class="no" aria-hidden="true">0${i + 1}</span><div>
     <h2>${esc(p.title)}</h2><p class="who">${esc(p.who)}</p>
-    <div class="beats"><div class="beat"><b>The problem</b><p>${esc(p.problem)}</p>${FLOW}</div><div class="beat"><b>What I built</b><p>${esc(p.built)}</p>${FLOW}</div><div class="beat now"><b><span class="live" aria-hidden="true"></span>What runs now</b><p>${esc(p.now)}</p></div></div>
+    <div class="beats"><div class="beat"><b>${t.labels[0]}</b><p>${esc(p.problem)}</p>${FLOW}</div><div class="beat"><b>${t.labels[1]}</b><p>${esc(p.built)}</p>${FLOW}</div><div class="beat now"><b><span class="live" aria-hidden="true"></span>${t.labels[2]}</b><p>${esc(p.now)}</p></div></div>
   </div></article>`).join('\n  ')}
   </section>
-  <nav class="cta" aria-label="Contact">${row({ i: 0, n: '→', label: 'Need something that runs on its own?', desc: EMAIL, href: `mailto:${EMAIL}?subject=${encodeURIComponent('Something that runs on its own')}`, ext: false, cls: 'mail' })}</nav>
+  <nav class="cta" aria-label="${t.ctaAria}">${row({ i: 0, n: he ? '←' : '→', label: t.cta, desc: EMAIL, href: `mailto:${EMAIL}?subject=${encodeURIComponent(t.subject)}`, ext: false, cls: 'mail', copyLang: lang })}</nav>
 </main>
-<footer>${siteNav('en', 'work')}${a11yGroup('en')}<span>© ${YEAR}</span></footer>`;
-  fs.writeFileSync(path.join(ROOT, 'work.html'), page({
-    title: 'Work - Ori Burstein', desc: 'Three systems Ori Burstein built at Berger BI Consulting: a production floor on SAP, self-refreshing reports, and an internal operating system.',
-    canonical: SITE + '/work.html', css: workCss, body,
-    head: `<meta property="og:site_name" content="Ori Burstein">
+<footer>${siteNav(lang, 'work')}${a11yGroup(lang)}<span>© ${YEAR}</span></footer>`;
+    fs.mkdirSync(path.join(ROOT, path.dirname(t.file)), { recursive: true });
+    fs.writeFileSync(path.join(ROOT, t.file), page({
+      lang, dir: he ? 'rtl' : 'ltr', skip: he ? 'דילוג לתוכן' : 'Skip to links',
+      title: t.title, desc: t.desc, canonical: t.url, css: workCss, body,
+      head: `<link rel="alternate" hreflang="${lang}" href="${t.url}"><link rel="alternate" hreflang="${he ? 'en' : 'he'}" href="${t.twin}"><link rel="alternate" hreflang="x-default" href="${SITE}/work.html">
+<meta property="og:site_name" content="Ori Burstein">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Scripts that run on their own - Ori Burstein">
-<meta property="og:description" content="Three systems I built, from the first meeting to the day they ran without me.">
-<meta property="og:url" content="${SITE}/work.html">
+<meta property="og:title" content="${esc(t.ogTitle)}">
+<meta property="og:description" content="${esc(t.ogDesc)}">
+<meta property="og:url" content="${t.url}">
 <meta property="og:image" content="${OG_IMAGE}">
+<meta property="og:locale" content="${he ? 'he_IL' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 ` }));
+  }
 }
 
 // ── 1c. About: who writes both kinds of scripts (EN /about.html, HE /he/about.html). Gives search engines real text about the name. ──
@@ -590,7 +631,7 @@ html.reveal .v-split .rv.in .hand{stroke-dashoffset:0}
       h2a: 'כאלה שרצים לבד',
       a: [
         'ב-Berger BI Consulting אני בונה את המערכות שחסרות לעסק, מהפגישה הראשונה על הדרישות ועד משהו שאנשים עובדים איתו כל יום. רוב החברות כבר עובדות עם ERP כמו SAP או Priority, ועדיין הרבה מהעבודה האמיתית קורית מסביב: בגיליונות, בהודעות וואטסאפ ובטלפון. שם אני עובד. אני מתחבר למה שכבר יש בחברה ובונה את החלק שחסר.',
-        'מפעל לעיבוד שבבי שגדל מ-8 ל-40 עובדים עבר מכרטיסי עבודה מנייר למערכת אחת שיושבת על SAP. דוחות המכירות של חברת תעופה הפכו לאפליקציה שמתעדכנת לבד, וההכנסות בה מתאימות לספרים של הלקוח עד השקל. ובתוך החברה שלנו הקמתי את <span class="nw">B-CORE</span>, המערכת שהצוות עובד בה כל יום. <a href="/work.html" hreflang="en">עוד בעבודות נבחרות</a> (באנגלית).',
+        'מפעל לעיבוד שבבי שגדל מ-8 ל-40 עובדים עבר מכרטיסי עבודה מנייר למערכת אחת שיושבת על SAP. דוחות המכירות של חברת תעופה הפכו לאפליקציה שמתעדכנת לבד, וההכנסות בה מתאימות לספרים של הלקוח עד השקל. ובתוך החברה שלנו הקמתי את <span class="nw">B-CORE</span>, המערכת שהצוות עובד בה כל יום. <a href="/he/work.html">עוד בעבודות נבחרות</a>.',
         'הרקע שלי הוא דאטה ומוצר. לפני ברגר הייתי אנליסט נתונים ומוצר בצה"ל. היום סוכני AI כותבים את רוב הקוד, ורוב הזמן שלי הולך לבעיה העסקית ולוודא שהמספרים נכונים.',
       ],
       h2b: 'כאלה שמצלמים',
@@ -599,7 +640,7 @@ html.reveal .v-split .rv.in .hand{stroke-dashoffset:0}
         'מסתבר שבניית מערכות וכתיבת סיפורים קרובות יותר ממה שנראה: מוצאים את הדפוס, ואז מבינים בשביל מי הוא באמת.',
       ],
       rows: [
-        ['עבודות נבחרות', 'שלוש מערכות שרצות לבד (באנגלית)', '/work.html', false],
+        ['עבודות נבחרות', 'שלוש מערכות שרצות לבד', '/he/work.html', false],
         ['LinkedIn', 'העבודה, בפירוט', 'https://www.linkedin.com/in/oriburstein', true],
         [EMAIL, 'מייל ראשי', `mailto:${EMAIL}`, false],
       ],
@@ -888,10 +929,10 @@ ${byDate.map((d) => `  <item>
 
 // ── 4. sitemap.xml ──
 const today = new Date().toISOString().slice(0, 10);
-const urls = [[SITE + '/', today], [SITE + '/he/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], [SITE + '/work.html', today], [SITE + '/about.html', today], [SITE + '/he/about.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)]), ...(Object.keys(EN_LIST).length ? [[SITE + '/en/stories/', today]] : []), ...stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/en/stories/${d.id}.html`, iso(d.date)])];
+const urls = [[SITE + '/', today], [SITE + '/he/', today], [SITE + '/stories/', today], [SITE + '/accessibility.html', today], [SITE + '/work.html', today], [SITE + '/he/work.html', today], [SITE + '/about.html', today], [SITE + '/he/about.html', today], ...stories.map((d) => [`${SITE}/stories/${d.id}.html`, iso(d.date)]), ...(Object.keys(EN_LIST).length ? [[SITE + '/en/stories/', today]] : []), ...stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/en/stories/${d.id}.html`, iso(d.date)])];
 // he/en pairs: each story and the story list point to their other-language twin (hreflang in the sitemap)
-const PAIRS = { [SITE + '/he/']: SITE + '/', [SITE + '/he/about.html']: SITE + '/about.html', [SITE + '/stories/']: SITE + '/en/stories/', ...Object.fromEntries(stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/stories/${d.id}.html`, `${SITE}/en/stories/${d.id}.html`])) };
-const XDEF_EN = new Set([SITE + '/he/', SITE + '/he/about.html']);  // home and about default to English (matches their page heads); stories default to the Hebrew original
+const PAIRS = { [SITE + '/he/']: SITE + '/', [SITE + '/he/about.html']: SITE + '/about.html', [SITE + '/he/work.html']: SITE + '/work.html', [SITE + '/stories/']: SITE + '/en/stories/', ...Object.fromEntries(stories.filter((d) => EN_LIST[d.id]).map((d) => [`${SITE}/stories/${d.id}.html`, `${SITE}/en/stories/${d.id}.html`])) };
+const XDEF_EN = new Set([SITE + '/he/', SITE + '/he/about.html', SITE + '/he/work.html']);  // home and about default to English (matches their page heads); stories default to the Hebrew original
 const twinOf = (loc) => PAIRS[loc] ? [loc, PAIRS[loc]] : Object.entries(PAIRS).find(([, en]) => en === loc) || null;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

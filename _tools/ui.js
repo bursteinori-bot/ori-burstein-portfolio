@@ -21,7 +21,7 @@ function siteNav(lang, current) {
     ['/', he ? 'ראשי' : 'Home', 'home', ''],
     ['/stories/', 'סיפורים קצרים', 'stories', 'he'],
     ['/en/stories/', 'Stories in English', 'en-stories', 'en'],
-    ['/work.html', he ? 'עבודות' : 'Work', 'work', ''],
+    [he ? '/he/work.html' : '/work.html', he ? 'עבודות' : 'Work', 'work', ''],
     [he ? '/he/about.html' : '/about.html', he ? 'אודות' : 'About', 'about', ''],
   ];
   return `<nav class="sitenav" aria-label="${he ? 'ניווט באתר' : 'Site'}">` + items.map(([href, label, key, l]) =>

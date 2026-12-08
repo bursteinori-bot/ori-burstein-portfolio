@@ -28,6 +28,16 @@
   <url>
     <loc>https://oriburstein.com/work.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/he/work.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/work.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/work.html"/>
+  </url>
+  <url>
+    <loc>https://oriburstein.com/he/work.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://oriburstein.com/he/work.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oriburstein.com/work.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oriburstein.com/work.html"/>
   </url>
   <url>
     <loc>https://oriburstein.com/about.html</loc>
