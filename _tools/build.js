@@ -364,7 +364,7 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), home);
 <meta property="og:site_name" content="Ori Burstein">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="אורי בורשטיין - I write scripts.">
-<meta property="og:description" content="כאלה שרצים לבד, וכאלה שמצלמים. תסריטאי ומפתח אוטומציה ו-AI.">
+<meta property="og:description" content="כאלה שרצים לבד, וכאלה שמצלמים. אורי בורשטיין, תסריטאי ומפתח אוטומציה ו-AI ב-Berger BI Consulting: סיפורים קצרים, עבודות נבחרות ודרכים ליצירת קשר.">
 <meta property="og:url" content="${SITE}/he/">
 <meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:locale" content="he_IL">
@@ -480,14 +480,14 @@ html[lang=he] .project .beat b{letter-spacing:.02em;text-transform:none}
       labels: ['The problem', 'What I built', 'What runs now'], aria: 'Projects', ctaAria: 'Contact',
       cta: 'Need something that runs on its own?', subject: 'Something that runs on its own',
       title: 'Work - Ori Burstein', desc: 'Three systems Ori Burstein built at Berger BI Consulting: a production floor on SAP, self-refreshing reports, and an internal operating system.',
-      ogTitle: 'Scripts that run on their own - Ori Burstein', ogDesc: 'Three systems I built, from the first meeting to the day they ran without me.' },
+      ogTitle: 'Scripts that run on their own - Ori Burstein', ogDesc: 'Three systems I built at Berger BI Consulting, from the first meeting to the day they ran without me: a production floor on SAP, self-refreshing reports and B-CORE.' },
     he: { file: 'he/work.html', url: SITE + '/he/work.html', twin: SITE + '/work.html', projects: PROJECTS_HE,
       header: `<header class="top"><a href="/he/">אורי בורשטיין</a><a class="lang" href="/work.html" lang="en" hreflang="en">English</a><span class="en" lang="en" dir="ltr">Ori Burstein</span></header>`,
       h1: ['סקריפטים', 'שרצים לבד.'], status: 'שלוש מערכות שבניתי ב-Berger BI Consulting, מהפגישה הראשונה ועד היום שבו הן רצו בלעדיי. שמות הלקוחות נשארים בחוץ.',
       labels: ['הבעיה', 'מה בניתי', 'מה רץ עכשיו'], aria: 'פרויקטים', ctaAria: 'יצירת קשר',
       cta: 'צריכים משהו שרץ לבד?', subject: 'משהו שרץ לבד',
       title: 'עבודות - אורי בורשטיין, אוטומציה ו-AI', desc: 'שלוש מערכות שאורי בורשטיין בנה ב-Berger BI Consulting: רצפת ייצור על גבי SAP, דוחות שמתעדכנים לבד, ומערכת ההפעלה הפנימית B-CORE.',
-      ogTitle: 'סקריפטים שרצים לבד - אורי בורשטיין', ogDesc: 'שלוש מערכות שבניתי, מהפגישה הראשונה ועד היום שבו הן רצו בלעדיי.' },
+      ogTitle: 'סקריפטים שרצים לבד - אורי בורשטיין', ogDesc: 'שלוש מערכות שבניתי ב-Berger BI Consulting, מהפגישה הראשונה ועד היום שבו הן רצו בלעדיי: רצפת ייצור על גבי SAP, דוחות שמתעדכנים לבד ו-B-CORE.' },
   };
   for (const lang of ['en', 'he']) {
     const t = W[lang], he = lang === 'he';
@@ -742,7 +742,7 @@ const storiesPage = page({
   head: `<meta property="og:site_name" content="Ori Burstein">
 <meta property="og:type" content="website">
 <meta property="og:title" content="סיפורים קצרים - אורי בורשטיין">
-<meta property="og:description" content="סיפורים קצרים בעברית.">
+<meta property="og:description" content="סיפורים קצרים בעברית מאת אורי בורשטיין: דרמה, מכתב, סיפור דו-קולי וסטוריבורד. חלקם תורגמו גם לאנגלית.">
 <meta property="og:url" content="${SITE}/stories/">
 <meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:locale" content="he_IL">
@@ -799,7 +799,7 @@ if (enStories.length) {
 <meta property="og:site_name" content="Ori Burstein">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Short stories - Ori Burstein">
-<meta property="og:description" content="Short stories, translated from the Hebrew.">
+<meta property="og:description" content="Short stories by Ori Burstein, translated from the Hebrew: a drama, letters, a story in two voices and a storyboard.">
 <meta property="og:url" content="${SITE}/en/stories/">
 <meta property="og:image" content="${OG_IMAGE}">
 <meta name="twitter:card" content="summary_large_image">
