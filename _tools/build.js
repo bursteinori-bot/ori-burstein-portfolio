@@ -57,6 +57,7 @@ const LIQUID = `<svg width="0" height="0" style="position:absolute" aria-hidden=
   <feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
   <feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/></filter></svg>`;
 const NOTE_TOP = '<svg class="na" viewBox="0 0 80 50" aria-hidden="true"><path class="hand" filter="url(#rough)" pathLength="1" d="M76 10C52 4 26 10 9 35M9 35C8 30 8 25 10 20M9 35C14 34 18 33 23 31"/></svg>';
+const FLOW = '<svg class="flow" viewBox="0 0 80 50" aria-hidden="true"><path class="hand" filter="url(#rough)" pathLength="1" d="M5 27C24 21 46 22 71 26M71 26C66 22 62 19 58 15M71 26C66 29 62 32 58 36"/></svg>';
 const NOTE_BOT = '<svg class="na" viewBox="0 0 80 50" aria-hidden="true"><path class="hand" filter="url(#rough)" pathLength="1" d="M76 40C52 46 26 40 9 15M9 15C8 20 8 25 10 30M9 15C14 16 18 17 23 19"/></svg>';
 
 // Split a line into letters that rise one by one. The parent carries the accessible text.
@@ -441,6 +442,17 @@ const PROJECTS = [
 .project .beat b{display:block;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
 .project .beat p{font-size:calc(var(--M) * .8);line-height:1.5}
 .project .beat.now p{color:var(--ink)}
+.project .beat{position:relative}
+.project .flow{position:absolute;top:-7px;inset-inline-end:calc(-1 * clamp(16px,2.6vw,40px) + 10px);width:52px;height:30px;overflow:visible}
+.project .flow .hand{stroke-width:3}
+.project .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-inline-end:9px;vertical-align:.08em;box-shadow:0 0 0 0 rgba(226,71,44,.5)}
+@media (prefers-reduced-motion:no-preference){.project .live{animation:live 2.6s ease-in-out infinite}}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(226,71,44,.45)}70%{box-shadow:0 0 0 8px rgba(226,71,44,0)}100%{box-shadow:0 0 0 0 rgba(226,71,44,0)}}
+html.reveal .project.rv .flow .hand{stroke-dashoffset:1;transition:stroke-dashoffset .6s cubic-bezier(.45,.1,.3,1) .5s}
+html.reveal .project.rv .beat+.beat .flow .hand{transition-delay:.85s}
+html.reveal .project.rv.in .flow .hand{stroke-dashoffset:0}
+@media (max-width:900px){.project .flow{display:none}}
+@media (forced-colors:active){.project .live{background:CanvasText}}
 .cta{margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--ink)}
 @media (max-width:900px){.hero h1{font-size:15vw}.project{grid-template-columns:1fr}.project .no{margin-bottom:8px}.project .beats{grid-template-columns:1fr}}`;
   const markW = brush(97);
@@ -451,9 +463,9 @@ const PROJECTS = [
     <p class="status">Three systems I built at Berger BI Consulting, from the first meeting to the day they ran without me. Clients stay unnamed.</p>
   </section>
   <section class="projects" aria-label="Projects">
-  ${PROJECTS.map((p, i) => `<article class="project" id="${p.id}"><span class="no" aria-hidden="true">0${i + 1}</span><div>
+  ${PROJECTS.map((p, i) => `<article class="project rv" id="${p.id}"><span class="no" aria-hidden="true">0${i + 1}</span><div>
     <h2>${esc(p.title)}</h2><p class="who">${esc(p.who)}</p>
-    <div class="beats"><div class="beat"><b>The problem</b><p>${esc(p.problem)}</p></div><div class="beat"><b>What I built</b><p>${esc(p.built)}</p></div><div class="beat now"><b>What runs now</b><p>${esc(p.now)}</p></div></div>
+    <div class="beats"><div class="beat"><b>The problem</b><p>${esc(p.problem)}</p>${FLOW}</div><div class="beat"><b>What I built</b><p>${esc(p.built)}</p>${FLOW}</div><div class="beat now"><b><span class="live" aria-hidden="true"></span>What runs now</b><p>${esc(p.now)}</p></div></div>
   </div></article>`).join('\n  ')}
   </section>
   <nav class="cta" aria-label="Contact">${row({ i: 0, n: '→', label: 'Need something that runs on its own?', desc: EMAIL, href: `mailto:${EMAIL}?subject=${encodeURIComponent('Something that runs on its own')}`, ext: false, cls: 'mail' })}</nav>
