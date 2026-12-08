@@ -49,9 +49,21 @@ h1{font-size:var(--L);font-weight:700;letter-spacing:-.04em;line-height:.9}
   [dir=rtl] .row:hover .lbl{transform:translateX(-8px)}
   .row:hover .arr{transform:translate(4px,-4px);color:var(--red-text)}
   [dir=rtl] .row:hover .arr{transform:scaleX(-1) translate(4px,-4px)}
+  .row:hover .arr.in{transform:translateX(5px)}
+  [dir=rtl] .row:hover .arr.in{transform:scaleX(-1) translateX(5px)}
   .row:hover .n{color:var(--red-text)}
 }
 .mail .lbl{font-weight:700}
+.mailrow{position:relative}
+.copy{position:absolute;inset-inline-end:calc(1.6rem + 14px);bottom:12px;font:inherit;font-size:var(--S);line-height:1.5;color:var(--muted);background:none;border:0;border-bottom:1px solid var(--rule);padding:0;cursor:pointer;transition:color .2s,border-color .2s}
+.copy::before{content:"";position:absolute;inset:-12px -10px}
+.copy:hover{color:var(--ink);border-color:var(--ink)}
+.copy:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.copy.done{color:var(--red-text);border-color:var(--red)}
+.copy .cl{display:inline-block}
+.copy.done .cl{animation:pop .45s var(--spring)}
+@keyframes pop{from{transform:translateY(6px);opacity:0}}
+@keyframes copyin{from{opacity:0}}
 footer{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--muted);padding-top:32px;margin-top:auto}
 footer a{border-bottom:1px solid var(--rule)}
 footer a:hover{color:var(--ink)}
@@ -66,6 +78,7 @@ footer a:hover{color:var(--ink)}
   .t{animation:rise .9s var(--spring) both;animation-delay:var(--d,0s)}
   .top{animation:fade .7s var(--ease) both}
   .glabel,.row{animation:wipe .7s var(--ease) backwards;animation-delay:calc(var(--base,1s) + var(--i,0) * 60ms)}
+  .mailrow .copy{animation:copyin .6s var(--ease) backwards;animation-delay:calc(var(--base,1s) + var(--i,0) * 60ms + .35s)}
   @view-transition{navigation:auto}
 }
 ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}

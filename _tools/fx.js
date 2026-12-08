@@ -262,6 +262,27 @@
     if (kind) window.goatcounter.count({ path: kind + ':' + (kind === 'mail' ? 'email' : a.host), title: label, event: true });
   });
 
+  /* ── copy the email address (desktops without a mail app get nothing from mailto) ── */
+  document.querySelectorAll('button[data-copy]').forEach(function (b) {
+    var cl = b.querySelector('.cl'), label = cl.textContent, status = b.parentNode.querySelector('[role=status]'), timer;
+    b.addEventListener('click', function () {
+      var text = b.getAttribute('data-copy'), done = function () {
+        cl.textContent = b.getAttribute('data-done'); b.classList.add('done');
+        if (status) status.textContent = b.getAttribute('data-done') + ': ' + text;
+        clearTimeout(timer);
+        timer = setTimeout(function () { cl.textContent = label; b.classList.remove('done'); if (status) status.textContent = ''; }, 2200);
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'copy:email', title: 'Copy email', event: true });
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+      function fallback() {
+        var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        t.remove();
+      }
+    });
+  });
+
   /* ── for whoever opens the console ── */
   try {
     console.log('%cI write scripts.%c\nYou are looking at the kind that run on their own.\nSay hi → bursteinori@gmail.com',

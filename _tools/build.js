@@ -41,6 +41,7 @@ function underline(flip) {
     `<mask id="u${k}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="${br.center}"/></mask>` +
     `<path class="ink" mask="url(#u${k})" d="${br.d}"/></svg>`;
 }
+const ARROW_IN = '<svg class="arr in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 12.1c5-.2 10-.1 15 0M13.6 6.3c2 1.9 3.9 3.8 5.7 5.8-1.9 2-3.8 3.9-5.8 5.8"/></svg>';
 const ARROW = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg>';
 const ROUGH = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-30%" width="110%" height="160%">
   <feTurbulence type="fractalNoise" baseFrequency="0.035 0.5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>`;
@@ -68,10 +69,15 @@ function letters(text, start, step = 0.03) {
   }).join('') + `</span>`;
 }
 
-function row({ i, n, label, desc, href, ext = true, he = false, cls = '', vt = '', extra = '' }) {
-  return `<a class="row ${cls}" style="--i:${i}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>` +
+function row({ i, n, label, desc, href, ext = true, he = false, cls = '', vt = '', extra = '', copyLang = 'en' }) {
+  const out = href.startsWith('mailto:') || ext;  // leaves the site: diagonal arrow; stays on the site: straight arrow
+  const a = `<a class="row ${cls}" style="--i:${i}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>` +
     `<span class="n">${n}</span><span class="lbl"${he ? ' lang="he" dir="rtl"' : ''}${vt ? ` style="view-transition-name:${vt}"` : ''}>${label}${underline(he)}</span>` +
-    `<span class="desc">${desc}${ext ? '<span class="vh"> (opens in a new tab)</span>' : ''}</span>${extra}${ARROW}</a>`;
+    `<span class="desc">${desc}${ext ? '<span class="vh"> (opens in a new tab)</span>' : ''}</span>${extra}${out ? ARROW : ARROW_IN}</a>`;
+  if (!cls.includes('mail')) return a;
+  // the email row also gets a quiet "copy" button: on a desktop without a mail app, mailto does nothing
+  const c = copyLang === 'he' ? { copy: 'העתקה', what: ' של כתובת המייל', done: 'הועתק' } : { copy: 'Copy', what: ' email address', done: 'Copied' };
+  return `<div class="mailrow" style="--i:${i}">${a}<button class="copy" type="button" data-copy="${EMAIL}" data-done="${c.done}"><span class="cl">${c.copy}</span><span class="vh">${c.what}</span></button><span class="vh" role="status"></span></div>`;
 }
 
 // ── shared look: one family (IBM Plex Sans + Plex Sans Hebrew), three sizes L / M / S ──
@@ -139,9 +145,21 @@ h1{font-size:var(--L);font-weight:700;letter-spacing:-.04em;line-height:.9}
   [dir=rtl] .row:hover .lbl{transform:translateX(-8px)}
   .row:hover .arr{transform:translate(4px,-4px);color:var(--red-text)}
   [dir=rtl] .row:hover .arr{transform:scaleX(-1) translate(4px,-4px)}
+  .row:hover .arr.in{transform:translateX(5px)}
+  [dir=rtl] .row:hover .arr.in{transform:scaleX(-1) translateX(5px)}
   .row:hover .n{color:var(--red-text)}
 }
 .mail .lbl{font-weight:700}
+.mailrow{position:relative}
+.copy{position:absolute;inset-inline-end:calc(1.6rem + 14px);bottom:12px;font:inherit;font-size:var(--S);line-height:1.5;color:var(--muted);background:none;border:0;border-bottom:1px solid var(--rule);padding:0;cursor:pointer;transition:color .2s,border-color .2s}
+.copy::before{content:"";position:absolute;inset:-12px -10px}
+.copy:hover{color:var(--ink);border-color:var(--ink)}
+.copy:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.copy.done{color:var(--red-text);border-color:var(--red)}
+.copy .cl{display:inline-block}
+.copy.done .cl{animation:pop .45s var(--spring)}
+@keyframes pop{from{transform:translateY(6px);opacity:0}}
+@keyframes copyin{from{opacity:0}}
 footer{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--muted);padding-top:32px;margin-top:auto}
 footer a{border-bottom:1px solid var(--rule)}
 footer a:hover{color:var(--ink)}
@@ -156,6 +174,7 @@ footer a:hover{color:var(--ink)}
   .t{animation:rise .9s var(--spring) both;animation-delay:var(--d,0s)}
   .top{animation:fade .7s var(--ease) both}
   .glabel,.row{animation:wipe .7s var(--ease) backwards;animation-delay:calc(var(--base,1s) + var(--i,0) * 60ms)}
+  .mailrow .copy{animation:copyin .6s var(--ease) backwards;animation-delay:calc(var(--base,1s) + var(--i,0) * 60ms + .35s)}
   @view-transition{navigation:auto}
 }
 ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -379,7 +398,7 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), home);
       ${row({ i: 8, n: '07', label: 'עבודות נבחרות', he: true, desc: 'שלוש מערכות שרצות לבד (באנגלית)', href: '/work.html', ext: false, vt: 'work-title' })}
     </nav>
     <nav class="g-say" aria-label="יצירת קשר"><div class="glabel" style="--i:9">דברו איתי</div>
-      ${row({ i: 10, n: '08', label: EMAIL, desc: 'מייל', href: `mailto:${EMAIL}`, ext: false, cls: 'mail' })}
+      ${row({ i: 10, n: '08', label: EMAIL, desc: 'מייל', href: `mailto:${EMAIL}`, ext: false, cls: 'mail', copyLang: 'he' })}
     </nav>
   </div>
 </main>
@@ -550,7 +569,7 @@ html[lang=he] .doc h2{letter-spacing:0;text-transform:none}
     ${t.b.map((p) => `<p>${p}</p>`).join('\n    ')}
   </div>
   <nav class="more" aria-label="${t.nav}">
-    ${t.rows.map(([label, desc, href, ext], i) => row({ i, n: '0' + (i + 1), label: esc(label), desc: esc(desc), href, ext, cls: href.startsWith('mailto') ? 'mail' : '' })).join('\n    ')}
+    ${t.rows.map(([label, desc, href, ext], i) => row({ i, n: '0' + (i + 1), label: esc(label), desc: esc(desc), href, ext, cls: href.startsWith('mailto') ? 'mail' : '', copyLang: lang })).join('\n    ')}
   </nav>
 </main>
 <footer>${siteNav(lang, 'about')}${a11yGroup(lang)}<span>© ${YEAR}</span></footer>`;
@@ -600,7 +619,7 @@ const storyRows = stories.map((d, i) => {
   const meta = [d.cat, d.genre, d.date, d.read].filter(Boolean).map(esc).join('<span class="sep" aria-hidden="true">·</span>');
   return `<a class="row" style="--i:${i}" href="${d.id}.html"><span class="n">${String(i + 1).padStart(2, '0')}</span>` +
     `<span class="lbl" style="view-transition-name:s-${d.id}">${esc(d.title)}${underline(true)}</span><span class="desc">${meta}</span>` +
-    `<span class="teaser">${esc(d.teaser)}</span>${ARROW}</a>`;
+    `<span class="teaser">${esc(d.teaser)}</span>${ARROW_IN}</a>`;
 }).join('\n    ');
 const storiesPage = page({
   lang: 'he', dir: 'rtl', skip: 'דילוג לרשימת הסיפורים',
@@ -657,7 +676,7 @@ if (enStories.length) {
     const meta = [d.cat, d.genre, d.date, d.read].filter(Boolean).map(esc).join('<span class="sep" aria-hidden="true">·</span>');
     return `<a class="row" style="--i:${i}" href="${d.id}.html"><span class="n">${String(i + 1).padStart(2, '0')}</span>` +
       `<span class="lbl" style="view-transition-name:s-${d.id}">${esc(d.title)}${underline(false)}</span><span class="desc">${meta}</span>` +
-      `<span class="teaser">${esc(d.teaser)}</span>${ARROW}</a>`;
+      `<span class="teaser">${esc(d.teaser)}</span>${ARROW_IN}</a>`;
   }).join('\n    ');
   const enBrush = brush(7);
   fs.writeFileSync(path.join(ROOT, 'en', 'stories', 'index.html'), page({

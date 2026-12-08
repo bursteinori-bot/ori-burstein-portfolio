@@ -46,6 +46,12 @@ footer{flex-wrap:wrap;row-gap:14px}
 .a11y a{border-bottom:1px solid var(--rule);padding:6px 0}
 .a11y button:focus-visible,.a11y a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 ::selection{background:#9E2F1B;color:#F2EDE1}
+/* finish: no sideways drift on phones, a dark scrollbar, no grey tap flash, smooth in-page jumps, balanced headings, no orphans */
+html{overflow-x:clip;scrollbar-color:#3B3833 #121212;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+h1,h2,h3,.lbl{text-wrap:balance}
+p,li,.desc,.teaser,.status{text-wrap:pretty}
+@media (hover:none){.row,.next{transition:background-color .15s}.row:active,.next:active{background-color:rgba(242,237,225,.05)}}
 html.hc{--muted:#CFC9BC;--rule:rgba(242,237,225,.5)}
 html.hc canvas.ink-bg,html.hc .lens{display:none!important}
 html.hc a:not(.row):not(.next):not(.skip){text-decoration:underline;text-underline-offset:.2em}

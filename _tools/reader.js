@@ -12,6 +12,7 @@ function mark(seed, cls, id) {
   const br = brush(seed);
   return `<svg class="${cls}" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><mask id="${id}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="100"><path class="draw" pathLength="1" d="${br.center}"/></mask><path class="ink" mask="url(#${id})" d="${br.d}"/></svg>`;
 }
+const ARROW_IN = '<svg class="arr in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 12.1c5-.2 10-.1 15 0M13.6 6.3c2 1.9 3.9 3.8 5.7 5.8-1.9 2-3.8 3.9-5.8 5.8"/></svg>';
 const ARROW = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.2 18 5.8M8.6 5.6c3.2.3 6.3.2 9.5.1.2 3.1.1 6.3-.1 9.4"/></svg>';
 
 const CSS = `
@@ -64,6 +65,8 @@ h1 .ul{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.1em;height:.
 .next .ul .draw{stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--ease)}
 .next:hover .ul .draw,.next:focus-visible .ul .draw{stroke-dashoffset:0}
 .next:hover .arr{color:var(--red-text)}
+.next .arr{transition:transform .45s var(--spring),color .2s}
+@media (hover:hover){.next:hover .arr{transform:scaleX(-1) translateX(5px)}[dir=ltr] .next:hover .arr{transform:translateX(5px)}}
 .bio{max-width:34em;margin:clamp(48px,8vh,88px) 0 0;padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);line-height:1.6}
 .bio .who{color:var(--ink);font-weight:500;border-bottom:1px solid var(--red)}
 .bio .who:hover{color:var(--red-text)}
@@ -249,7 +252,7 @@ ${shaped(d, t)}
 </article>
 ${bio(he)}
 <nav class="end" aria-label="${t.cont}"><div class="glabel">${t.next}</div>
-<a class="next" href="${next.id}.html"><span class="t" style="view-transition-name:s-${next.id}">${esc(next.title)}${mark(59 + i, 'ul', 'nu')}</span><span class="d">${esc([next.genre, next.read].filter(Boolean).join(' · '))}</span>${ARROW}</a></nav>
+<a class="next" href="${next.id}.html"><span class="t" style="view-transition-name:s-${next.id}">${esc(next.title)}${mark(59 + i, 'ul', 'nu')}</span><span class="d">${esc([next.genre, next.read].filter(Boolean).join(' · '))}</span>${ARROW_IN}</a></nav>
 </main>
 <footer>${siteNav(lang, he ? 'stories' : 'en-stories')}${a11yGroup(lang)}<span>© ${new Date().getFullYear()}</span></footer>
 <script>${FX}</script>
