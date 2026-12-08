@@ -609,6 +609,8 @@ const storiesCss = `
 .status .rss{border-bottom:1px solid var(--rule)}
 .status .rss:hover{color:var(--ink)}
 .teaser{grid-column:2;color:var(--muted);max-width:46em;margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.readmark{color:var(--red-text);white-space:nowrap}
+.readmark::before{content:'·';color:var(--muted);opacity:.5;margin:0 .35em}
 @media (max-width:900px){h1{font-size:17vw}.teaser{-webkit-line-clamp:2}}
 @media (prefers-reduced-motion:no-preference){
   .mark .draw{animation:draw .6s cubic-bezier(.55,.1,.35,1) both;animation-delay:.7s}
@@ -617,7 +619,7 @@ const storiesCss = `
 const markBrush = brush(7);
 const storyRows = stories.map((d, i) => {
   const meta = [d.cat, d.genre, d.date, d.read].filter(Boolean).map(esc).join('<span class="sep" aria-hidden="true">·</span>');
-  return `<a class="row" style="--i:${i}" href="${d.id}.html"><span class="n">${String(i + 1).padStart(2, '0')}</span>` +
+  return `<a class="row" style="--i:${i}" href="${d.id}.html" data-story="${d.id}"><span class="n">${String(i + 1).padStart(2, '0')}</span>` +
     `<span class="lbl" style="view-transition-name:s-${d.id}">${esc(d.title)}${underline(true)}</span><span class="desc">${meta}</span>` +
     `<span class="teaser">${esc(d.teaser)}</span>${ARROW_IN}</a>`;
 }).join('\n    ');
@@ -674,7 +676,7 @@ if (enStories.length) {
   seq = 90;
   const enRows = enStories.map((d, i) => {
     const meta = [d.cat, d.genre, d.date, d.read].filter(Boolean).map(esc).join('<span class="sep" aria-hidden="true">·</span>');
-    return `<a class="row" style="--i:${i}" href="${d.id}.html"><span class="n">${String(i + 1).padStart(2, '0')}</span>` +
+    return `<a class="row" style="--i:${i}" href="${d.id}.html" data-story="${d.id}"><span class="n">${String(i + 1).padStart(2, '0')}</span>` +
       `<span class="lbl" style="view-transition-name:s-${d.id}">${esc(d.title)}${underline(false)}</span><span class="desc">${meta}</span>` +
       `<span class="teaser">${esc(d.teaser)}</span>${ARROW_IN}</a>`;
   }).join('\n    ');

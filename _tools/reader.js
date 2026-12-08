@@ -70,6 +70,10 @@ h1 .ul{position:absolute;inset-inline-start:-2%;width:104%;bottom:-.1em;height:.
 .bio{max-width:34em;margin:clamp(48px,8vh,88px) 0 0;padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);line-height:1.6}
 .bio .who{color:var(--ink);font-weight:500;border-bottom:1px solid var(--red)}
 .bio .who:hover{color:var(--red-text)}
+.share{margin-top:14px;font:inherit;font-size:var(--S);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--red);padding:6px 0;min-height:44px;cursor:pointer;transition:color .2s}
+.share:hover{color:var(--red-text)}
+.share:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.share.done{color:var(--red-text)}
 footer{display:flex;justify-content:space-between;gap:16px;color:var(--muted);padding-top:40px;margin-top:auto}
 .motion{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer}
 @media (max-width:900px){h1{font-size:13vw}.head{margin-top:9vh}}
@@ -147,10 +151,13 @@ html.reveal .shot.rv>div{opacity:0;transform:translateY(16px);transition:opacity
 html.reveal .shot.rv.in>div{opacity:1;transform:none}`;
 
 // A short note about the writer under every story: who wrote it, and a link to the About page.
-function bio(he) {
+function bio(he, d, url) {
+  const share = he
+    ? `<button class="share" type="button" data-share="${url}" data-title="${esc(d.title)} - אורי בורשטיין" data-done="הקישור הועתק" data-story="${d.id}">שיתוף הסיפור</button>`
+    : `<button class="share" type="button" data-share="${url}" data-title="${esc(d.title)} - Ori Burstein" data-done="Link copied" data-story="${d.id}">Share this story</button>`;
   return he
-    ? `<aside class="bio" aria-label="על הכותב"><p><a class="who" href="/he/about.html">אורי בורשטיין</a> כותב סיפורים קצרים ותסריטים, ולומד תסריטאות בבית הספר לקולנוע ולטלוויזיה סם שפיגל. ביום הוא בונה מערכות שרצות לבד.</p></aside>`
-    : `<aside class="bio" aria-label="About the writer"><p><a class="who" href="/about.html">Ori Burstein</a> writes short stories and screenplays and studies screenwriting at the Sam Spiegel Film &amp; Television School. By day he builds systems that run on their own.</p></aside>`;
+    ? `<aside class="bio" aria-label="על הכותב"><p><a class="who" href="/he/about.html">אורי בורשטיין</a> כותב סיפורים קצרים ותסריטים, ולומד תסריטאות בבית הספר לקולנוע ולטלוויזיה סם שפיגל. ביום הוא בונה מערכות שרצות לבד.</p>${share}<span class="vh" role="status"></span></aside>`
+    : `<aside class="bio" aria-label="About the writer"><p><a class="who" href="/about.html">Ori Burstein</a> writes short stories and screenplays and studies screenwriting at the Sam Spiegel Film &amp; Television School. By day he builds systems that run on their own.</p>${share}<span class="vh" role="status"></span></aside>`;
 }
 const T = {
   he: { scene: 'סצנה', all: 'כל הסיפורים', next: 'הסיפור הבא', cont: 'המשך קריאה', skip: 'דילוג לטקסט', size: 'גודל טקסט', smaller: 'הקטנת טקסט', bigger: 'הגדלת טקסט', A: 'א',
@@ -239,7 +246,7 @@ ${ICONS}
 ${FONTS}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="application/ld+json">${JSON.stringify(crumbs)}</script>
-<style>${CSS}${UI_CSS}${CSS_SHAPES}${LTR_CSS}</style></head><body>
+<style>${CSS}${UI_CSS}${CSS_SHAPES}${LTR_CSS}</style></head><body data-story="${d.id}" data-lang="${lang}">
 <a class="skip" href="#text">${t.skip}</a>
 <canvas class="ink-bg" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></svg>
@@ -250,7 +257,7 @@ ${head(d, 7 + i, t)}
 <article class="text" id="text">
 ${shaped(d, t)}
 </article>
-${bio(he)}
+${bio(he, d, url)}
 <nav class="end" aria-label="${t.cont}"><div class="glabel">${t.next}</div>
 <a class="next" href="${next.id}.html"><span class="t" style="view-transition-name:s-${next.id}">${esc(next.title)}${mark(59 + i, 'ul', 'nu')}</span><span class="d">${esc([next.genre, next.read].filter(Boolean).join(' · '))}</span>${ARROW_IN}</a></nav>
 </main>

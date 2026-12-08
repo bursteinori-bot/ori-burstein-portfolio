@@ -555,6 +555,47 @@ html.intro-type .hero .status{animation-delay:3.35s!important}
     });
   });
 
+  /* ── share a story: the phone's share sheet, or copy the link on desktop ── */
+  document.querySelectorAll('button[data-share]').forEach(function (b) {
+    var label = b.textContent, status = b.parentNode.querySelector('[role=status]'), timer;
+    b.addEventListener('click', function () {
+      var url = b.getAttribute('data-share'), title = b.getAttribute('data-title');
+      var count = function (how) { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'share:' + b.getAttribute('data-story') + ':' + how, title: title, event: true }); };
+      var copied = function () {
+        b.textContent = b.getAttribute('data-done'); b.classList.add('done'); if (status) status.textContent = b.getAttribute('data-done');
+        clearTimeout(timer); timer = setTimeout(function () { b.textContent = label; b.classList.remove('done'); if (status) status.textContent = ''; }, 2400);
+        count('copy');
+      };
+      if (navigator.share && matchMedia('(hover:none)').matches) { navigator.share({ title: title, url: url }).then(function () { count('sheet'); }, function () {}); return; }
+      var fallback = function () {
+        var t = document.createElement('textarea'); t.value = url; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); copied(); } catch (e) {}
+        t.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied, fallback); else fallback();
+    });
+  });
+
+  /* ── remember which stories were read to the end, and mark them in the story lists ── */
+  try {
+    var story = document.body.getAttribute('data-story'), lang = document.body.getAttribute('data-lang') || 'he';
+    var endEl = document.querySelector('.bio');
+    if (story && endEl && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { localStorage.setItem('read:' + lang + ':' + story, '1'); io.disconnect(); }
+      });
+      io.observe(endEl);
+    }
+    var listLang = location.pathname.indexOf('/en/') === 0 ? 'en' : 'he';
+    document.querySelectorAll('a.row[data-story]').forEach(function (a) {
+      if (!localStorage.getItem('read:' + listLang + ':' + a.getAttribute('data-story'))) return;
+      var d = a.querySelector('.desc'); if (!d) return;
+      var m = document.createElement('span'); m.className = 'readmark'; m.textContent = listLang === 'en' ? 'Read' : 'נקרא';
+      d.appendChild(m);
+    });
+  } catch (e) {}
+
   /* ── for whoever opens the console ── */
   try {
     console.log('%cI write scripts.%c\nYou are looking at the kind that run on their own.\nSay hi → bursteinori@gmail.com',
