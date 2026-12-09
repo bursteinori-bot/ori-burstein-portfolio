@@ -599,6 +599,12 @@ html[lang=he] .doc h2{letter-spacing:0;text-transform:none}
 .doc a:hover{color:var(--red-text)}
 .nw{white-space:nowrap}
 .more{margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--ink);max-width:980px}
+.shortbio{max-width:40em;margin-top:clamp(44px,8vh,96px);padding-top:clamp(22px,3vh,32px);border-top:1px solid var(--ink)}
+.shortbio h2{font-size:var(--S);font-weight:700;color:var(--red-text);letter-spacing:.14em;text-transform:uppercase}
+html[lang=he] .shortbio h2{letter-spacing:0;text-transform:none}
+.shortbio .bnote{color:var(--muted);margin-top:4px}
+.shortbio .biobox{position:relative;margin-top:16px;padding:18px 20px 44px;border:1px solid var(--rule);border-radius:10px;font-size:calc(var(--M) * .8);line-height:1.6}
+.shortbio .copy{inset-inline-end:20px;bottom:12px}
 @media (max-width:900px){.hero h1{font-size:15vw}}`;
   // Layout variant of the About text (Ori picks): 'plain' | 'split' (two columns, arrows from the lead) | 'scenes' (two scene headings)
   const ABOUT_V = process.env.ABOUT_V || 'scenes';  // Ori chose 'scenes' (8.12)
@@ -675,6 +681,8 @@ html.reveal .v-split .rv.in .hand{stroke-dashoffset:0}
         ['LinkedIn', 'The work, in detail', 'https://www.linkedin.com/in/oriburstein', true],
       ],
       nav: 'More',
+      bioH: 'Short bio', bioNote: 'For programs, festivals and press.', bioCopy: ['Copy', ' the short bio', 'Copied'],
+      bio: 'Ori Burstein is a screenwriter and short-fiction writer. A second-year screenwriting student at the Sam Spiegel Film &amp; Television School in Jerusalem, he writes short stories in Hebrew, some of them translated into English. By day he is an Automation &amp; AI Developer at Berger BI Consulting, building systems that replace manual work.',
     },
     he: {
       file: 'he/about.html', url: SITE + '/he/about.html', twin: SITE + '/about.html',
@@ -703,6 +711,8 @@ html.reveal .v-split .rv.in .hand{stroke-dashoffset:0}
         ['LinkedIn', 'העבודה, בפירוט', 'https://www.linkedin.com/in/oriburstein', true],
       ],
       nav: 'עוד',
+      bioH: 'ביו קצר', bioNote: 'לתוכניות, לפסטיבלים ולעיתונות.', bioCopy: ['העתקה', ' של הביו', 'הועתק'],
+      bio: 'אורי בורשטיין הוא תסריטאי וכותב סיפורים קצרים. הוא סטודנט שנה שנייה לתסריטאות בבית הספר לקולנוע ולטלוויזיה סם שפיגל בירושלים, וכותב סיפורים קצרים בעברית, שחלקם תורגמו לאנגלית. ביום הוא מפתח אוטומציה ו-AI ב-Berger BI Consulting, ובונה מערכות שמחליפות עבודה ידנית.',
     },
   };
   for (const lang of ['en', 'he']) {
@@ -724,6 +734,7 @@ html.reveal .v-split .rv.in .hand{stroke-dashoffset:0}
     <p class="status">${t.status}</p>
   </section>
   ${aboutDoc(t, he)}
+  <section class="shortbio rv" aria-labelledby="shortbio-h"><h2 id="shortbio-h">${t.bioH}</h2><p class="bnote">${t.bioNote}</p><div class="biobox"><p>${t.bio}</p><button class="copy" type="button" data-copy="${t.bio.replace(/&amp;/g, '&')}" data-done="${t.bioCopy[2]}"><span class="cl">${t.bioCopy[0]}</span><span class="vh">${t.bioCopy[1]}</span></button><span class="vh" role="status"></span></div></section>
   <nav class="more" aria-label="${t.nav}">
     ${t.rows.map(([label, desc, href, ext], i) => row({ i, n: '0' + (i + 1), label: esc(label), desc: esc(desc), href, ext, cls: href.startsWith('mailto') ? 'mail' : '', copyLang: lang })).join('\n    ')}
   </nav>
