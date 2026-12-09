@@ -440,6 +440,20 @@ const PROJECTS_HE = [
     built: 'B-CORE, מהקומיט הראשון: משימות, דיווח שעות, לידים, עמודי לקוח שמוגנים ב-PIN, תיבת וואטסאפ, ומפתחות API שמאפשרים לעוזרי AI לעדכן את העבודה בעצמם.',
     now: 'הצוות עובד בה כל יום מאז יוני 2026.' },
 ];
+// How each system works, 4 steps (same flow as the LinkedIn project cards; the SAP sync frequency stays unstated here on purpose). hl = the step in red
+const SYS = {
+  en: [
+    { hl: 1, steps: [['SAP Business One', 'read-only, never written to'], ['Automatic sync', 'no exports, no copying'], ['Order cards', 'intake to delivery'], ['Readiness gate', 'material, fixtures, tools, programming']] },
+    { hl: 3, steps: [['Priority ERP', 'the source of truth'], ['Hybrid Connection', '~$10 a month, not a ~$140 VPN'], ['Azure web app', 'refreshes on its own'], ['To the shekel', 'matches the client’s own sheet']] },
+    { hl: 3, steps: [['Leads', '6-stage pipeline'], ['Tasks and hours', 'one sheet for every project'], ['Contracts and payroll', 'hours to pay, automatically'], ['Marketing', 'calendar, approvals, auto-publish']] },
+  ],
+  he: [
+    { hl: 1, steps: [['SAP Business One', 'קריאה בלבד, בלי לכתוב אליו'], ['סנכרון אוטומטי', 'בלי ייצוא ובלי העתקה'], ['כרטיסי הזמנה', 'מהקליטה ועד המשלוח'], ['בדיקת מוכנות', 'חומר, מתקנים, מדידים, תוכניות']] },
+    { hl: 3, steps: [['Priority ERP', 'מקור האמת'], ['Hybrid Connection', 'כ-10 דולר בחודש במקום VPN של כ-140 דולר'], ['אפליקציה ב-Azure', 'מתעדכנת לבד'], ['עד השקל', 'תואם לגיליון של הלקוח']] },
+    { hl: 3, steps: [['לידים', 'משפך של 6 שלבים'], ['משימות ושעות', 'גיליון אחד לכל פרויקט'], ['חוזים ושכר', 'משעות לתשלום, אוטומטית'], ['שיווק', 'לוח תוכן, אישורים, פרסום אוטומטי']] },
+  ],
+};
+const sysBlock = (sy, label, he) => `<div class="sys"><b>${label}</b><ol>${sy.steps.map(([h, d], k) => `<li${k === sy.hl ? ' class="hl"' : ''}><span class="n" aria-hidden="true">0${k + 1}</span><strong>${esc(h)}</strong><span class="d">${esc(d)}</span></li>`).join('')}</ol></div>`;
 {
   seq = 70;
   const workCss = `
@@ -472,12 +486,39 @@ html[lang=he] .project .beat b{letter-spacing:.02em;text-transform:none}
 @media (max-width:900px){.project .flow{display:none}}
 @media (forced-colors:active){.project .live{background:CanvasText}}
 .cta{margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--ink)}
+.cold{margin-bottom:clamp(18px,3vh,30px);max-width:34em}
+.cold .slug{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:var(--S);letter-spacing:.06em;color:var(--red-text)}
+html[lang=he] .cold .slug{font-family:inherit;font-weight:500;letter-spacing:.02em}
+.cold .act{margin-top:6px;color:var(--muted);font-size:calc(var(--M) * .9)}
+.fade{margin-top:clamp(40px,7vh,80px);text-align:end;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--muted)}
+html[lang=he] .fade{font-family:inherit;font-weight:500}
+.fade+.cta{margin-top:14px}
+.sys{--g:clamp(26px,2.6vw,40px);margin-top:clamp(24px,3.6vh,38px)}
+.sys>b{display:block;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:12px}
+html[lang=he] .sys>b{letter-spacing:.02em;text-transform:none}
+.sys ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+.sys li{position:relative;border:1px solid var(--rule);border-radius:10px;padding:14px 16px 16px}
+.sys li .n{display:block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.85em;color:var(--muted)}
+.sys li strong{display:block;font-weight:700;margin-top:6px;line-height:1.25;font-size:calc(var(--M) * .78)}
+.sys li .d{display:block;color:var(--muted);margin-top:4px;line-height:1.4}
+.sys li.hl{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.sys li.hl strong{color:var(--red-text)}
+.sys li+li::before{content:'→';position:absolute;top:50%;inset-inline-start:calc(-1 * var(--g) - 1px);width:var(--g);text-align:center;transform:translateY(-50%);color:var(--ink)}
+[dir=rtl] .sys li+li::before{content:'←'}
+html.reveal .project.rv .sys li{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+html.reveal .project.rv.in .sys li{opacity:1;transform:none}
+html.reveal .project.rv.in .sys li:nth-child(2){transition-delay:.12s}
+html.reveal .project.rv.in .sys li:nth-child(3){transition-delay:.24s}
+html.reveal .project.rv.in .sys li:nth-child(4){transition-delay:.36s}
+@media (max-width:900px){.sys ol{grid-template-columns:1fr;gap:var(--g)}.sys li+li::before{content:'↓';top:auto;bottom:100%;inset-inline-start:16px;width:auto;transform:none;line-height:var(--g)}[dir=rtl] .sys li+li::before{content:'↓'}}
+@media (forced-colors:active){.sys li.hl{border-color:Highlight}}
 @media (max-width:900px){.hero h1{font-size:15vw}.project{grid-template-columns:1fr}.project .no{margin-bottom:8px}.project .beats{grid-template-columns:1fr}}`;
   const W = {
     en: { file: 'work.html', url: SITE + '/work.html', twin: SITE + '/he/work.html', projects: PROJECTS,
       header: `<header class="top"><a class="en" href="/">Ori Burstein</a><a class="lang" href="/he/work.html" lang="he" hreflang="he">עברית</a><span lang="he" dir="rtl">אורי בורשטיין</span></header>`,
       h1: ['Scripts that run', 'on their own.'], status: 'Three systems I built at Berger BI Consulting, from the first meeting to the day they ran without me. Clients stay unnamed.',
       labels: ['The problem', 'What I built', 'What runs now'], aria: 'Projects', ctaAria: 'Contact',
+      cold: ['INT. A COMPANY - 7:58 AM', 'Someone is copying numbers from SAP into Excel. Again.'], fade: 'FADE OUT.', sysLabel: 'How the system works',
       cta: 'Need something that runs on its own?', subject: 'Something that runs on its own',
       title: 'Work - Ori Burstein', desc: 'Three systems Ori Burstein built at Berger BI Consulting: a production floor on SAP, self-refreshing reports, and an internal operating system.',
       ogTitle: 'Scripts that run on their own - Ori Burstein', ogDesc: 'Three systems I built at Berger BI Consulting, from the first meeting to the day they ran without me: a production floor on SAP, self-refreshing reports and B-CORE.' },
@@ -485,6 +526,7 @@ html[lang=he] .project .beat b{letter-spacing:.02em;text-transform:none}
       header: `<header class="top"><a href="/he/">אורי בורשטיין</a><a class="lang" href="/work.html" lang="en" hreflang="en">English</a><span class="en" lang="en" dir="ltr">Ori Burstein</span></header>`,
       h1: ['סקריפטים', 'שרצים לבד.'], status: 'שלוש מערכות שבניתי ב-Berger BI Consulting, מהפגישה הראשונה ועד היום שבו הן רצו בלעדיי. שמות הלקוחות נשארים בחוץ.',
       labels: ['הבעיה', 'מה בניתי', 'מה רץ עכשיו'], aria: 'פרויקטים', ctaAria: 'יצירת קשר',
+      cold: ['פנים. חברה - 7:58 בבוקר', 'מישהו מעתיק שוב מספרים מ-SAP לאקסל.'], fade: 'סוף.', sysLabel: 'איך המערכת עובדת',
       cta: 'צריכים משהו שרץ לבד?', subject: 'משהו שרץ לבד',
       title: 'עבודות - אורי בורשטיין, אוטומציה ו-AI', desc: 'שלוש מערכות שאורי בורשטיין בנה ב-Berger BI Consulting: רצפת ייצור על גבי SAP, דוחות שמתעדכנים לבד, ומערכת ההפעלה הפנימית B-CORE.',
       ogTitle: 'סקריפטים שרצים לבד - אורי בורשטיין', ogDesc: 'שלוש מערכות שבניתי ב-Berger BI Consulting, מהפגישה הראשונה ועד היום שבו הן רצו בלעדיי: רצפת ייצור על גבי SAP, דוחות שמתעדכנים לבד ו-B-CORE.' },
@@ -496,6 +538,7 @@ html[lang=he] .project .beat b{letter-spacing:.02em;text-transform:none}
     const body = `${t.header}
 <main id="links">
   <section class="hero">
+    <div class="cold"><p class="slug">${t.cold[0]}</p><p class="act">${t.cold[1]}</p></div>
     <h1 style="view-transition-name:work-title"><span class="w"><span class="clip"><span class="t">${t.h1[0]}</span></span></span><span class="w"><span class="clip"><span class="t" style="--d:.09s">${t.h1[1]}</span></span><svg class="ulh" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"${he ? ' style="transform:scaleX(-1)"' : ''}><path class="ink" d="${markW.d}"/></svg></span></h1>
     <p class="status">${t.status}</p>
   </section>
@@ -503,8 +546,10 @@ html[lang=he] .project .beat b{letter-spacing:.02em;text-transform:none}
   ${t.projects.map((p, i) => `<article class="project rv" id="${PROJECTS[i].id}"><span class="no" aria-hidden="true">0${i + 1}</span><div>
     <h2>${esc(p.title)}</h2><p class="who">${esc(p.who)}</p>
     <div class="beats"><div class="beat"><b>${t.labels[0]}</b><p>${esc(p.problem)}</p>${FLOW}</div><div class="beat"><b>${t.labels[1]}</b><p>${esc(p.built)}</p>${FLOW}</div><div class="beat now"><b><span class="live" aria-hidden="true"></span>${t.labels[2]}</b><p>${esc(p.now)}</p></div></div>
+    ${sysBlock(SYS[lang][i], t.sysLabel, he)}
   </div></article>`).join('\n  ')}
   </section>
+  <p class="fade">${t.fade}</p>
   <nav class="cta" aria-label="${t.ctaAria}">${row({ i: 0, n: he ? '←' : '→', label: t.cta, desc: EMAIL, href: `mailto:${EMAIL}?subject=${encodeURIComponent(t.subject)}`, ext: false, cls: 'mail', copyLang: lang })}</nav>
 </main>
 <footer>${siteNav(lang, 'work')}${a11yGroup(lang)}<span>© ${YEAR}</span></footer>`;
