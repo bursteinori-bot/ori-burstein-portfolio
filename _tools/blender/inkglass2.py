@@ -16,6 +16,7 @@ ONE = int(argv[5]) if len(argv) > 5 else 0
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 random.seed(7)
+THIN_FILM = float(os.environ.get('THIN_FILM', '320'))
 
 def linear(hex_):
     c = [int(hex_[i:i + 2], 16) / 255 for i in (1, 3, 5)]
@@ -46,6 +47,15 @@ def glass_sphere(r, name, coat=0.3, rough=0.0, ior=1.45):
     p.inputs['Roughness'].default_value = rough
     p.inputs['IOR'].default_value = ior
     p.inputs['Coat Weight'].default_value = coat
+    p.inputs['Coat Roughness'].default_value = 0.02
+    p.inputs['Thin Film Thickness'].default_value = THIN_FILM   # a faint oil-on-water sheen in the reflections
+    p.inputs['Thin Film IOR'].default_value = 1.38
+    # micro ripples: real glass is never mathematically smooth; this breaks the highlights up a little
+    nt = m.node_tree; tc = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 18.0; nz.inputs['Detail'].default_value = 3.0
+    bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.035; bump.inputs['Distance'].default_value = 0.02
+    nt.links.new(tc.outputs['Object'], nz.inputs['Vector']); nt.links.new(nz.outputs['Fac'], bump.inputs['Height'])
+    nt.links.new(bump.outputs['Normal'], p.inputs['Normal']); nt.links.new(bump.outputs['Normal'], p.inputs['Coat Normal'])
     o.data.materials.append(m); o.visible_shadow = False
     return o
 
@@ -137,8 +147,8 @@ def specks(n, rmin, rmax, size, color, strength, tilt, turns, metal=False):
 
 # ── alive: the whole drop breathes and bulges. One cloud texture, sampled through an empty that turns a whole circle
 #    over the clip, pushes every layer by the same amount, so glass and ink move together and the loop stays seamless.
-WOB = float(os.environ.get('WOB', '0.12'))
-wob_tex = bpy.data.textures.new('wobble', 'CLOUDS'); wob_tex.noise_scale = 0.7; wob_tex.noise_depth = 1
+WOB = float(os.environ.get('WOB', '0.10'))
+wob_tex = bpy.data.textures.new('wobble', 'CLOUDS'); wob_tex.noise_scale = 1.6; wob_tex.noise_depth = 1
 wob_axis = bpy.data.objects.new('wobble_axis', None); bpy.context.scene.collection.objects.link(wob_axis)
 wob_axis.location = (0.35, -0.2, 0.15)
 def wobble(o, k=1.0):
@@ -157,9 +167,8 @@ if V == 'a':
     wobble(glass_sphere(1.0, 'shell', coat=0.35))
     wobble(glass_sphere(0.965, 'inner_wall', coat=0.0, ior=1.33))
     wobble(ink_volume(0.95, 'swirl', '#B42A14', '#F0583A', 2.1, 4.5, 2.6, 0.62, 0.70, 10.0, (1, 0, 1), radial=(0.82, 0.95)))
-    wobble(ink_volume(0.80, 'smoke', '#F3C9A8', '#F6B08A', 4.6, 7.0, 1.4, 0.62, 0.74, 1.1, (0, -1, -2), radial=(0.45, 0.80)), 0.8)
+    wobble(ink_volume(0.80, 'smoke', '#F3C9A8', '#F6B08A', 4.6, 7.0, 1.4, 0.62, 0.74, 1.1, (0, -1, -1), radial=(0.45, 0.80)), 0.8)
     ink_volume(0.46, 'core', '#3A0A06', '#7A1A0E', 3.2, 3.0, 1.8, 0.40, 0.60, 22.0, (1, 1, 0), emit_color='#E2472C', emit=0.6, radial=(0.25, 0.46))
-    leak(0.98, 1.22, '#C2341C', 6.0, (0, 1, 1))
     specks(40, 0.30, 0.86, 0.016, '#FF9F6E', 70.0, (24, -12), (0, 0, 1))
     specks(16, 0.25, 0.80, 0.011, '#FFD9BF', 50.0, (-38, 20), (0, 0, -1))
 else:
@@ -167,7 +176,6 @@ else:
     wobble(ink_volume(0.95, 'outer', '#8E1C0E', '#E25035', 1.7, 5.0, 3.2, 0.60, 0.70, 8.0, (1, 0, 1), wave=True, radial=(0.80, 0.95)))
     ink_volume(0.75, 'middle', '#E2472C', '#F7A070', 2.8, 5.5, 2.2, 0.60, 0.70, 4.0, (0, 1, -1), emit_color='#F0583A', emit=0.3, radial=(0.40, 0.75))
     ink_volume(0.40, 'heart', '#FFB48A', '#FFD2B0', 3.6, 3.0, 1.2, 0.50, 0.66, 8.0, (-1, 0, 1), emit_color='#FF9A6A', emit=0.8, radial=(0.05, 0.40))
-    leak(0.98, 1.22, '#D23E22', 6.0, (1, 1, 0))
     specks(50, 0.30, 0.90, 0.014, '#F2C06A', 60.0, (18, 8), (0, 0, 1))
 
 loop_rot(wob_axis, 'rotation_euler', (1, 0, 1), FRAMES)
@@ -217,8 +225,22 @@ scene.camera = co
 cam.dof.use_dof = True; cam.dof.focus_object = tgt; cam.dof.aperture_fstop = 4.5
 
 world = bpy.data.worlds.new('w'); world.use_nodes = True
-world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.01, 0.01, 0.01, 1)
+wn = world.node_tree.nodes; wl = world.node_tree.links
+bgc = wn['Background']; bgc.inputs['Color'].default_value = (0.01, 0.01, 0.01, 1)
+# a studio the reflections can see: a soft bright horizon band and a warm floor bounce, invisible to the camera and to the ink
+studio = wn.new('ShaderNodeBackground'); grad = wn.new('ShaderNodeValToRGB'); geo = wn.new('ShaderNodeTexCoord'); sep = wn.new('ShaderNodeSeparateXYZ')
+wl.new(geo.outputs['Generated'], sep.inputs[0])
+grad.color_ramp.elements[0].position = 0.0; grad.color_ramp.elements[0].color = (0.05, 0.03, 0.025, 1)
+grad.color_ramp.elements[1].position = 1.0; grad.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1)
+mid = grad.color_ramp.elements.new(0.5); mid.color = (0.55, 0.5, 0.46, 1)
+lo = grad.color_ramp.elements.new(0.44); lo.color = (0.02, 0.015, 0.012, 1)
+hi = grad.color_ramp.elements.new(0.56); hi.color = (0.02, 0.02, 0.02, 1)
+wl.new(sep.outputs['Z'], grad.inputs['Fac']); wl.new(grad.outputs['Color'], studio.inputs['Color'])
+lp = wn.new('ShaderNodeLightPath'); mix = wn.new('ShaderNodeMixShader')
+wl.new(lp.outputs['Is Glossy Ray'], mix.inputs['Fac']); wl.new(bgc.outputs['Background'], mix.inputs[1]); wl.new(studio.outputs['Background'], mix.inputs[2])
+wl.new(mix.outputs['Shader'], wn['World Output'].inputs['Surface'])
 scene.world = world
+scene.render.use_motion_blur = True; scene.render.motion_blur_shutter = 0.6
 scene.render.engine = 'CYCLES'
 prefs = bpy.context.preferences.addons['cycles'].preferences
 prefs.compute_device_type = 'METAL'; prefs.get_devices()

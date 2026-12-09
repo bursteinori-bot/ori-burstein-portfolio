@@ -20,7 +20,9 @@ const SITE = 'https://oriburstein.com';
 const EMAIL = 'bursteinori@gmail.com';
 const OG_IMAGE = SITE + '/og-image.png?v=2';  // bump v when the image changes (LinkedIn and WhatsApp cache by URL)
 const YEAR = new Date().getFullYear();
-const FX = fs.readFileSync(path.join(__dirname, 'fx.js'), 'utf8');
+// the sphere frames keep their file names between renders, so their URLs carry a version (a hash of frames.json) to beat caches
+const OBJV = (() => { try { return require('crypto').createHash('sha1').update(fs.readFileSync(path.join(__dirname, '..', '3d', OBJ3D, 'frames.json')) + fs.statSync(path.join(__dirname, '..', '3d', OBJ3D, 'd', '00.webp')).size).digest('hex').slice(0, 8); } catch (e) { return '1'; } })();
+const FX = fs.readFileSync(path.join(__dirname, 'fx.js'), 'utf8').replace(/__OBJV__/g, OBJV);
 // Privacy-friendly analytics: GoatCounter (no cookies, no personal data, no consent banner needed).
 const GOATCOUNTER = '<link rel="preconnect" href="https://oriburstein.goatcounter.com"><script data-goatcounter="https://oriburstein.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
 
@@ -270,7 +272,7 @@ const homeCss = `
 .hero>*:not(.obj3d){position:relative;z-index:1}
 .obj3d{position:absolute;inset-inline-end:-2vw;top:50%;translate:0 -54%;width:min(34vw,600px);aspect-ratio:1;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
 .obj3d.ready{opacity:1}
-.obj3d canvas{display:block;width:100%;height:100%}
+.obj3d canvas{display:block;width:100%;height:100%;transform:scale(1.16)}  /* the inkglass2 frames leave room around the glass for the wobble */
 .obj3d.live canvas{pointer-events:auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}.obj3d.live canvas:active{cursor:grabbing}
 html.hc .obj3d{display:none}
 @media (max-width:900px){.obj3d{width:58vw;top:-6vh;translate:none;inset-inline-end:-10vw}}

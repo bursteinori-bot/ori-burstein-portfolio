@@ -332,7 +332,7 @@
       var dt = Math.min(0.033, S.last ? (now - S.last) / 1000 : 0.016); S.last = now;
       physics(dt);
       if (motion) {
-        pos += 0.12 * dt * 60;                                   // slow turn on its own
+        pos += 0.065 * dt * 60;                                  // slow turn on its own (Ori: calmer than the preview)
         if (small) offT = scrollY / 7; else if (!S.down) offT = (px / innerWidth - 0.5) * N * 0.9;
         off += (offT - off) * 0.08;
       }
@@ -376,10 +376,10 @@
     }
 
     function load() {
-      fetch('/3d/' + name + '/frames.json').then(function (r) { return r.json(); }).then(function (meta) {
+      fetch('/3d/' + name + '/frames.json?v=__OBJV__').then(function (r) { return r.json(); }).then(function (meta) {
         N = small ? meta.m : meta.d;
         var dir = '/3d/' + name + (small ? '/m/' : '/d/');
-        for (var i = 0; i < N; i++) { var im = new Image(); im.decoding = 'async'; im.crossOrigin = 'anonymous'; im.src = dir + (i < 10 ? '0' : '') + i + '.webp'; frames.push(im); }
+        for (var i = 0; i < N; i++) { var im = new Image(); im.decoding = 'async'; im.crossOrigin = 'anonymous'; im.src = dir + (i < 10 ? '0' : '') + i + '.webp?v=__OBJV__'; frames.push(im); }
         frames[0].onload = function () { size(); box.classList.add('ready'); start(); };
       }).catch(function () { box.remove(); });
     }

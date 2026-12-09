@@ -271,7 +271,7 @@ html.reveal :where(p,h1,h2,h3,header,hgroup,div).rv.in0{animation:rv0 .8s var(--
 .hero>*:not(.obj3d){position:relative;z-index:1}
 .obj3d{position:absolute;inset-inline-end:-2vw;top:50%;translate:0 -54%;width:min(34vw,600px);aspect-ratio:1;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
 .obj3d.ready{opacity:1}
-.obj3d canvas{display:block;width:100%;height:100%}
+.obj3d canvas{display:block;width:100%;height:100%;transform:scale(1.16)}  /* the inkglass2 frames leave room around the glass for the wobble */
 .obj3d.live canvas{pointer-events:auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}.obj3d.live canvas:active{cursor:grabbing}
 html.hc .obj3d{display:none}
 @media (max-width:900px){.obj3d{width:58vw;top:-6vh;translate:none;inset-inline-end:-10vw}}
@@ -701,7 +701,7 @@ html.intro-type .hero .status{animation-delay:3.35s!important}
       var dt = Math.min(0.033, S.last ? (now - S.last) / 1000 : 0.016); S.last = now;
       physics(dt);
       if (motion) {
-        pos += 0.12 * dt * 60;                                   // slow turn on its own
+        pos += 0.065 * dt * 60;                                  // slow turn on its own (Ori: calmer than the preview)
         if (small) offT = scrollY / 7; else if (!S.down) offT = (px / innerWidth - 0.5) * N * 0.9;
         off += (offT - off) * 0.08;
       }
@@ -745,10 +745,10 @@ html.intro-type .hero .status{animation-delay:3.35s!important}
     }
 
     function load() {
-      fetch('/3d/' + name + '/frames.json').then(function (r) { return r.json(); }).then(function (meta) {
+      fetch('/3d/' + name + '/frames.json?v=3e6a040e').then(function (r) { return r.json(); }).then(function (meta) {
         N = small ? meta.m : meta.d;
         var dir = '/3d/' + name + (small ? '/m/' : '/d/');
-        for (var i = 0; i < N; i++) { var im = new Image(); im.decoding = 'async'; im.crossOrigin = 'anonymous'; im.src = dir + (i < 10 ? '0' : '') + i + '.webp'; frames.push(im); }
+        for (var i = 0; i < N; i++) { var im = new Image(); im.decoding = 'async'; im.crossOrigin = 'anonymous'; im.src = dir + (i < 10 ? '0' : '') + i + '.webp?v=3e6a040e'; frames.push(im); }
         frames[0].onload = function () { size(); box.classList.add('ready'); start(); };
       }).catch(function () { box.remove(); });
     }
