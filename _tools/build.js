@@ -271,6 +271,7 @@ const homeCss = `
 .obj3d{position:absolute;inset-inline-end:-2vw;top:50%;translate:0 -54%;width:min(34vw,600px);aspect-ratio:1;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
 .obj3d.ready{opacity:1}
 .obj3d canvas{display:block;width:100%;height:100%}
+.obj3d.live canvas{pointer-events:auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}.obj3d.live canvas:active{cursor:grabbing}
 html.hc .obj3d{display:none}
 @media (max-width:900px){.obj3d{width:58vw;top:-6vh;translate:none;inset-inline-end:-10vw}}
 .scripts{position:relative}

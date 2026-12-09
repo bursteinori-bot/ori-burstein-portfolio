@@ -418,6 +418,8 @@ html[dir=ltr].reveal .letter.rv.in{transform:none}</style></head><body data-stor
       a.addEventListener('pointerleave', function () { hoverT = 1; });
     });
     document.addEventListener('pointerleave', function () { seen = false; });
+    var objc = document.querySelector('.obj3d canvas');  // over the jelly sphere the lens steps aside, so you see it react
+    if (objc) { objc.addEventListener('pointerenter', function () { hoverT = 0; }); objc.addEventListener('pointerleave', function () { hoverT = 1; }); }
     function rest() { var b = home.getBoundingClientRect(); return [b.left + b.width * 0.52, b.top + b.height * 0.46]; }
     function tick(now) {
       requestAnimationFrame(tick);
@@ -473,36 +475,169 @@ html[dir=ltr].reveal .letter.rv.in{transform:none}</style></head><body data-stor
     listeners.push(function (on) { if (!on && skipIntro) skipIntro(); });
   })();
 
-  /* ── 3D object (rendered in Blender as frames): turns with the pointer on desktop, with scroll on phones ── */
+  /* ── 3D object (rendered in Blender as frames), drawn through a small WebGL "jelly" so it reacts like soft matter:
+        hover dents it under the pointer, pressing squashes it (volume kept), dragging stretches it toward the pointer,
+        letting go makes it jiggle and send a ripple across the glass. The turn itself is the Blender frames, cross-faded.
+        Phones: it turns with scroll, and a tap squashes it. Motion off: one still frame, no physics.
+        No WebGL: the plain 2D canvas, as before. ── */
   (function () {
     var box = document.querySelector('.obj3d');
     if (!box) return;
     var q = location.search.match(/[?&]obj=([a-z]+)/), name = q ? q[1] : box.dataset.name;
     if (!name || name === 'none') { box.remove(); return; }
-    var cv = box.querySelector('canvas'), ctx = cv.getContext('2d'), frames = [], N = 0, pos = 0, off = 0, offT = 0, raf = 0, visible = true;
+    if (navigator.connection && navigator.connection.saveData) { box.remove(); return; }  // data saver: skip the frames
+    var cv = box.querySelector('canvas'), frames = [], N = 0, pos = 0, off = 0, offT = 0, raf = 0, visible = true;
     var small = !fine.matches || innerWidth < 900;
-    function size() { var r = box.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); draw(); }
+
+    /* ── soft-body state: a few damped springs ── */
+    var S = {
+      e: 0, ev: 0, eT: 0,                 // squash amount along the press axis (0 = round)
+      nx: 0, ny: 1,                       // press axis
+      dent: 0, dv: 0, dentT: 0,           // soft dent under the pointer
+      hx: 0.5, hy: 0.5,                   // pointer in texture space (smoothed)
+      tx: 0.5, ty: 0.5,                   // pointer target
+      sx: 0, sy: 0, svx: 0, svy: 0,       // drag stretch
+      sTx: 0, sTy: 0,
+      rp: [0.5, 0.5], rip: 0, ripT: 0,    // ripple after release
+      down: false, ox: 0.5, oy: 0.5, last: 0,
+      spin: 0, glow: 0, mx: 0.5                 // stirring: touching it makes the ink inside swirl faster, then calm down
+    };
+    function spring(x, v, target, k, d, dt) { var a = (target - x) * k - v * d; v += a * dt; x += v * dt; return [x, v]; }
+
+    /* ── WebGL ── */
+    var gl = null, prog, texA, texB, cacheA = -1, cacheB = -1, U = {};
+    try { gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false }); } catch (e) { gl = null; }
+    var ctx2d = null;
+    if (gl) {
+      var vs = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+      var fs = [
+        'precision mediump float;varying vec2 v;uniform sampler2D A,B;uniform float mixf,e,dent,rip,ripT,t,glow;',
+        'uniform vec2 n,h,s,o,rp;',
+        'vec4 tap(sampler2D T,vec2 u){if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return vec4(0.);return texture2D(T,u);}',
+        'void main(){',
+        ' vec2 q=v-.5;',
+        // squash along n, stretch across it: area stays the same, like pressing clay
+        ' float sa=1.-e, sp=1./max(sa,.4); float qn=dot(q,n); vec2 qp=q-n*qn; q=n*(qn/sa)+qp/sp;',
+        // drag: the part near where you grabbed follows the pointer, the far side lags
+        ' vec2 g=v-o; q-=s*exp(-dot(g,g)*7.);',
+        // dent under the pointer: a soft lens that pushes the surface in
+        ' vec2 d=v-h; q+=d*dent*exp(-dot(d,d)*38.);',
+        // ripple running out from where it was let go
+        ' vec2 r=v-rp; float rl=length(r)+1e-4; q+=r/rl*rip*sin(rl*34.-ripT*15.)*exp(-rl*2.6);',
+        // a slow breathing wobble at rest, so it never looks frozen
+        ' float a=atan(q.y,q.x); q*=1.+.006*sin(a*3.+t*.9)+.004*sin(a*5.-t*1.3);',
+        ' vec2 u=q+.5;',
+        ' vec4 c=mix(tap(A,u),tap(B,u),mixf);',
+        // pressed glass catches a little more light on the squashed side
+        ' c.rgb+=c.a*max(e,0.)*.18*vec3(1.,.82,.72)*smoothstep(.1,.45,abs(qn));',
+        // touched: the ink flares warmer for a moment, from the middle out
+        ' c.rgb+=c.a*glow*.22*vec3(1.,.45,.25)*(1.-smoothstep(0.,.5,length(v-.5)));',
+        ' gl_FragColor=c;}'
+      ].join('\n');
+      function sh(type, src) { var x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; }
+      prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) gl = null;
+    }
+    if (gl) {
+      gl.useProgram(prog);
+      var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      ['A', 'B', 'mixf', 'e', 'dent', 'rip', 'ripT', 't', 'n', 'h', 's', 'o', 'rp', 'glow'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
+      gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      function mk() { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
+      texA = mk(); texB = mk();
+      gl.clearColor(0, 0, 0, 0);
+      cv.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); gl = null; ctx2d = cv.getContext('2d'); });
+    } else ctx2d = cv.getContext('2d');
+
+    function size() { var r = box.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); if (gl) gl.viewport(0, 0, cv.width, cv.height); draw(); }
+    function ready(im) { return im && im.complete && im.naturalWidth > 0; }
     function draw() {
       if (!N) return;
-      var i = ((Math.floor(pos + off) % N) + N) % N, im = frames[i];
-      if (!im || !im.complete) { for (var k = 1; k < N && (!im || !im.complete); k++) im = frames[(i - k + N) % N]; }
-      if (im && im.complete) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); }
+      var tt = pos + off, i = ((Math.floor(tt) % N) + N) % N, f = tt - Math.floor(tt), j = (i + 1) % N, im = frames[i], nx = frames[j];
+      if (!ready(im)) { for (var k = 1; k < N && !ready(im); k++) { i = (i - k + N) % N; im = frames[i]; } nx = null; f = 0; }
+      if (!ready(im)) return;
+      if (!ready(nx)) { nx = im; j = i; f = 0; }
+      if (gl) {
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texA); if (cacheA !== i) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); cacheA = i; }
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texB); if (cacheB !== j) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, nx); cacheB = j; }
+        gl.uniform1f(U.mixf, f); gl.uniform1f(U.e, S.e); gl.uniform1f(U.dent, S.dent); gl.uniform1f(U.rip, S.rip); gl.uniform1f(U.ripT, S.ripT); gl.uniform1f(U.glow, S.glow);
+        gl.uniform1f(U.t, motion ? performance.now() / 1000 : 0);
+        gl.uniform2f(U.n, S.nx, S.ny); gl.uniform2f(U.h, S.hx, S.hy); gl.uniform2f(U.s, S.sx, S.sy); gl.uniform2f(U.o, S.ox, S.oy); gl.uniform2f(U.rp, S.rp[0], S.rp[1]);
+        gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      } else if (ctx2d) {
+        ctx2d.clearRect(0, 0, cv.width, cv.height); ctx2d.globalAlpha = 1; ctx2d.drawImage(im, 0, 0, cv.width, cv.height);
+        if (f > 0.02) { ctx2d.globalAlpha = f; ctx2d.drawImage(nx, 0, 0, cv.width, cv.height); ctx2d.globalAlpha = 1; }
+      }
     }
-    function tick() {
+    function physics(dt) {
+      var r;
+      r = spring(S.e, S.ev, S.eT, S.down ? 90 : 160, S.down ? 14 : 7, dt); S.e = r[0]; S.ev = r[1];
+      r = spring(S.dent, S.dv, S.dentT, 120, 13, dt); S.dent = r[0]; S.dv = r[1];
+      r = spring(S.sx, S.svx, S.sTx, S.down ? 110 : 150, S.down ? 16 : 6.5, dt); S.sx = r[0]; S.svx = r[1];
+      r = spring(S.sy, S.svy, S.sTy, S.down ? 110 : 150, S.down ? 16 : 6.5, dt); S.sy = r[0]; S.svy = r[1];
+      S.hx += (S.tx - S.hx) * Math.min(1, dt * 12); S.hy += (S.ty - S.hy) * Math.min(1, dt * 12);
+      if (S.rip > 0.0005) { S.ripT += dt; S.rip *= Math.exp(-dt * 2.2); } else S.rip = 0;
+      pos += S.spin * dt * 60; S.spin *= Math.exp(-dt * 1.4); if (Math.abs(S.spin) < 0.002) S.spin = 0;
+      S.glow *= Math.exp(-dt * 2.5);
+    }
+    function busy() { return Math.abs(S.spin) + S.glow + Math.abs(S.e) + Math.abs(S.ev) + Math.abs(S.dent - S.dentT) + Math.abs(S.dv) + Math.abs(S.sx) + Math.abs(S.sy) + Math.abs(S.svx) + Math.abs(S.svy) + S.rip > 0.0008 || S.down; }
+    function tick(now) {
       raf = 0;
-      if (!motion || document.hidden || !visible) return;
-      raf = requestAnimationFrame(tick);
-      pos += 0.12;                                       // slow turn on its own
-      if (small) offT = scrollY / 7; else offT = (px / innerWidth - 0.5) * N * 0.9;
-      off += (offT - off) * 0.08;
+      if (document.hidden || !visible) return;
+      var dt = Math.min(0.033, S.last ? (now - S.last) / 1000 : 0.016); S.last = now;
+      physics(dt);
+      if (motion) {
+        pos += 0.12 * dt * 60;                                   // slow turn on its own
+        if (small) offT = scrollY / 7; else if (!S.down) offT = (px / innerWidth - 0.5) * N * 0.9;
+        off += (offT - off) * 0.08;
+      }
       draw();
+      if (motion || busy()) raf = requestAnimationFrame(tick); else S.last = 0;
     }
-    function start() { if (motion && !raf && N) raf = requestAnimationFrame(tick); else draw(); }
+    function start() { if (!raf && N) { S.last = 0; raf = requestAnimationFrame(tick); } }
+
+    /* ── pointer: hover, press, drag, release ── */
+    function local(ev) { var r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height]; }
+    function inside(u) { var dx = u[0] - 0.5, dy = u[1] - 0.5; return dx * dx + dy * dy < 0.2; }
+    if (gl) {
+      box.classList.add('live');
+      cv.addEventListener('pointermove', function (ev) {
+        var u = local(ev); S.tx = u[0]; S.ty = u[1];
+        if (S.down) { S.spin += (u[0] - S.mx) * 6; }
+        S.mx = u[0];
+        if (S.down) { S.sTx = Math.max(-0.14, Math.min(0.14, (S.ox - u[0]) * 0.55)); S.sTy = Math.max(-0.14, Math.min(0.14, (S.oy - u[1]) * 0.55)); }
+        else S.dentT = inside(u) && ev.pointerType === 'mouse' ? 0.55 : 0;
+        start();
+      });
+      cv.addEventListener('pointerleave', function () { if (!S.down) S.dentT = 0; start(); });
+      cv.addEventListener('pointerdown', function (ev) {
+        var u = local(ev); if (!inside(u)) return;
+        S.down = true; S.ox = u[0]; S.oy = u[1]; S.tx = u[0]; S.ty = u[1]; S.dentT = 0.9;
+        var dx = u[0] - 0.5, dy = u[1] - 0.5, l = Math.hypot(dx, dy) || 1; S.nx = dx / l; S.ny = dy / l;
+        if (l < 0.08) { S.nx = 0; S.ny = 1; }
+        S.eT = 0.2; S.ev -= 1.6; S.spin += 0.7; S.glow = 1;      // a quick give and a stir, then it settles into the press
+        try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+        start();
+      });
+      function release(ev) {
+        if (!S.down) return;
+        S.down = false; S.eT = 0; S.dentT = 0; S.sTx = 0; S.sTy = 0;
+        S.ev -= 2.2;                                               // overshoot past round: it bounces
+        S.rp = [S.hx, S.hy]; S.rip = 0.016; S.ripT = 0; S.spin += 1.1; S.glow = Math.max(S.glow, 0.7);
+        if (ev && ev.pointerType !== 'mouse') S.dentT = 0;
+        start();
+      }
+      cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release);
+    }
+
     function load() {
       fetch('/3d/' + name + '/frames.json').then(function (r) { return r.json(); }).then(function (meta) {
         N = small ? meta.m : meta.d;
         var dir = '/3d/' + name + (small ? '/m/' : '/d/');
-        for (var i = 0; i < N; i++) { var im = new Image(); im.decoding = 'async'; im.src = dir + (i < 10 ? '0' : '') + i + '.webp'; frames.push(im); }
+        for (var i = 0; i < N; i++) { var im = new Image(); im.decoding = 'async'; im.crossOrigin = 'anonymous'; im.src = dir + (i < 10 ? '0' : '') + i + '.webp'; frames.push(im); }
         frames[0].onload = function () { size(); box.classList.add('ready'); start(); };
       }).catch(function () { box.remove(); });
     }
@@ -510,7 +645,6 @@ html[dir=ltr].reveal .letter.rv.in{transform:none}</style></head><body data-stor
     addEventListener('resize', size);
     document.addEventListener('visibilitychange', start);
     listeners.push(start);
-    if (navigator.connection && navigator.connection.saveData) { box.remove(); return; }  // data saver: skip the frames
     var go = function () { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 1500 }); else setTimeout(load, 300); };
     if (document.readyState === 'complete') go(); else addEventListener('load', go);
   })();
