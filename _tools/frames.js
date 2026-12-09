@@ -16,11 +16,11 @@ fs.mkdirSync(outD, { recursive: true }); fs.mkdirSync(outM, { recursive: true })
   for (let i = 0; i < files.length; i++) {
     const inp = path.join(src, files[i]);
     const d = path.join(outD, String(i).padStart(2, '0') + '.webp');
-    await sharp(inp).resize(+dSize).webp({ quality: +dQ, alphaQuality: 80, effort: 6 }).toFile(d);
+    await sharp(inp).resize(+dSize).webp({ quality: +dQ, alphaQuality: 60, effort: 6 }).toFile(d);
     bytesD += fs.statSync(d).size;
     if (+dStep > 1 || i % 2 === 0) {
       const p = path.join(outM, String(m++).padStart(2, '0') + '.webp');
-      await sharp(inp).resize(420).webp({ quality: Math.min(66, +dQ), alphaQuality: 75, effort: 6 }).toFile(p);
+      await sharp(inp).resize(420).webp({ quality: Math.min(66, +dQ), alphaQuality: 60, effort: 6 }).toFile(p);
       bytesM += fs.statSync(p).size;
     }
   }

@@ -51,11 +51,14 @@
   if (rv.length && 'IntersectionObserver' in window) {
     var showAll = function () { rv.forEach(function (el) { el.classList.add('in'); }); };
     if (motion) {
+      // what is already on the first screen fades in by itself at once (no wait for the observer), so the text paints right away
+      var vh = innerHeight * 0.92;
+      rv.forEach(function (el) { if (el.getBoundingClientRect().top < vh) el.classList.add('in', 'in0'); });
       doc.classList.add('reveal');
       var ro = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-      rv.forEach(function (el) { ro.observe(el); });
+      rv.forEach(function (el) { if (!el.classList.contains('in')) ro.observe(el); });
     } else showAll();
     listeners.push(function (on) { if (!on) showAll(); });
   }
@@ -249,6 +252,7 @@
     addEventListener('resize', size);
     document.addEventListener('visibilitychange', start);
     listeners.push(start);
+    if (navigator.connection && navigator.connection.saveData) { box.remove(); return; }  // data saver: skip the frames
     var go = function () { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 1500 }); else setTimeout(load, 300); };
     if (document.readyState === 'complete') go(); else addEventListener('load', go);
   })();

@@ -130,6 +130,7 @@ footer{flex-wrap:wrap;row-gap:14px}
 .a11y button:focus-visible,.a11y a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 ::selection{background:#9E2F1B;color:#F2EDE1}
 /* finish: no sideways drift on phones, a dark scrollbar, no grey tap flash, smooth in-page jumps, balanced headings, no orphans */
+body{overflow-x:clip}  /* the sphere's bleed and the stamps' landing would otherwise widen the page on phones (html's clip alone doesn't stop it) */
 html{overflow-x:clip;scrollbar-color:#3B3833 #121212;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* iPhone notch and home bar: keep text clear of them in landscape (viewport-fit=cover) */
@@ -156,6 +157,8 @@ html.hc a:not(.row):not(.next):not(.skip){text-decoration:underline;text-underli
 /* reveal on scroll: only hidden once fx.js has said it will reveal them */
 html.reveal .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
 html.reveal .rv.in{opacity:1;transform:none}
+html.reveal :where(p,h1,h2,h3,header,hgroup,div).rv.in0{animation:rv0 .8s var(--ease) both}
+@keyframes rv0{from{opacity:.01;transform:translateY(12px)}}
 /* ── cinema layer ── */
 /* shutter: the page blinks shut and open between pages (named titles still morph) */
 @media (prefers-reduced-motion:no-preference){
@@ -266,11 +269,14 @@ html.reveal .rv.in{opacity:1;transform:none}
   if (rv.length && 'IntersectionObserver' in window) {
     var showAll = function () { rv.forEach(function (el) { el.classList.add('in'); }); };
     if (motion) {
+      // what is already on the first screen fades in by itself at once (no wait for the observer), so the text paints right away
+      var vh = innerHeight * 0.92;
+      rv.forEach(function (el) { if (el.getBoundingClientRect().top < vh) el.classList.add('in', 'in0'); });
       doc.classList.add('reveal');
       var ro = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-      rv.forEach(function (el) { ro.observe(el); });
+      rv.forEach(function (el) { if (!el.classList.contains('in')) ro.observe(el); });
     } else showAll();
     listeners.push(function (on) { if (!on) showAll(); });
   }
@@ -464,6 +470,7 @@ html.reveal .rv.in{opacity:1;transform:none}
     addEventListener('resize', size);
     document.addEventListener('visibilitychange', start);
     listeners.push(start);
+    if (navigator.connection && navigator.connection.saveData) { box.remove(); return; }  // data saver: skip the frames
     var go = function () { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 1500 }); else setTimeout(load, 300); };
     if (document.readyState === 'complete') go(); else addEventListener('load', go);
   })();
@@ -597,6 +604,6 @@ html.reveal .rv.in{opacity:1;transform:none}
   } catch (e) {}
 })();
 </script>
-<script data-goatcounter="https://oriburstein.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://oriburstein.goatcounter.com"><script data-goatcounter="https://oriburstein.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

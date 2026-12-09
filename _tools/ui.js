@@ -60,6 +60,7 @@ footer{flex-wrap:wrap;row-gap:14px}
 .a11y button:focus-visible,.a11y a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 ::selection{background:#9E2F1B;color:#F2EDE1}
 /* finish: no sideways drift on phones, a dark scrollbar, no grey tap flash, smooth in-page jumps, balanced headings, no orphans */
+body{overflow-x:clip}  /* the sphere's bleed and the stamps' landing would otherwise widen the page on phones (html's clip alone doesn't stop it) */
 html{overflow-x:clip;scrollbar-color:#3B3833 #121212;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* iPhone notch and home bar: keep text clear of them in landscape (viewport-fit=cover) */
@@ -86,6 +87,8 @@ html.hc a:not(.row):not(.next):not(.skip){text-decoration:underline;text-underli
 /* reveal on scroll: only hidden once fx.js has said it will reveal them */
 html.reveal .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
 html.reveal .rv.in{opacity:1;transform:none}
+html.reveal :where(p,h1,h2,h3,header,hgroup,div).rv.in0{animation:rv0 .8s var(--ease) both}
+@keyframes rv0{from{opacity:.01;transform:translateY(12px)}}
 /* ── cinema layer ── */
 /* shutter: the page blinks shut and open between pages (named titles still morph) */
 @media (prefers-reduced-motion:no-preference){

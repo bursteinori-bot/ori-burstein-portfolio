@@ -22,7 +22,7 @@ const OG_IMAGE = SITE + '/og-image.png?v=2';  // bump v when the image changes (
 const YEAR = new Date().getFullYear();
 const FX = fs.readFileSync(path.join(__dirname, 'fx.js'), 'utf8');
 // Privacy-friendly analytics: GoatCounter (no cookies, no personal data, no consent banner needed).
-const GOATCOUNTER = '<script data-goatcounter="https://oriburstein.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
+const GOATCOUNTER = '<link rel="preconnect" href="https://oriburstein.goatcounter.com"><script data-goatcounter="https://oriburstein.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
 
 // ── stories ──
 const DATA = require('./stories.js');
