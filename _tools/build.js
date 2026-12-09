@@ -244,7 +244,7 @@ ${JSON.stringify({
     { '@type': 'WebSite', '@id': SITE + '/#website', name: 'Ori Burstein', alternateName: ['אורי בורשטיין', 'oriburstein.com'], url: SITE + '/', inLanguage: ['en', 'he'] },
     {
       '@type': 'ProfilePage', '@id': SITE + '/#profile', url: SITE + '/', isPartOf: { '@id': SITE + '/#website' },
-      dateModified: new Date().toISOString().slice(0, 10),
+      dateModified: new Date().toISOString().slice(0, 10) + 'T00:00:00+02:00',
       mainEntity: {
         '@type': 'Person', '@id': SITE + '/#ori', name: 'Ori Burstein', alternateName: ['אורי בורשטיין', 'אורי בורשטין', 'Ori Burshtein', 'Uri Burstein'], url: SITE + '/',
         description: 'Screenwriter. Automation & AI Developer at Berger BI Consulting.',
@@ -369,7 +369,7 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), home);
 <meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:locale" content="he_IL">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': SITE + '/he/#profile', url: SITE + '/he/', inLanguage: 'he', isPartOf: { '@id': SITE + '/#website' }, mainEntity: { '@id': SITE + '/#ori' } })}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': SITE + '/he/#profile', url: SITE + '/he/', inLanguage: 'he', isPartOf: { '@id': SITE + '/#website' }, mainEntity: { '@type': 'Person', '@id': SITE + '/#ori', name: 'Ori Burstein', url: SITE + '/' } })}</script>
 `;
   const heCss = homeCss + `
 .lbl,.desc,.glabel,.sitenav a,.a11y button{unicode-bidi:plaintext;text-align:left}
@@ -667,7 +667,7 @@ html.reveal .v-split .rv.in .hand{stroke-dashoffset:0}
     const ld = {
       '@context': 'https://schema.org',
       '@type': 'AboutPage', '@id': t.url + '#about', url: t.url, name: t.title, inLanguage: lang,
-      isPartOf: { '@id': SITE + '/#website' }, mainEntity: { '@id': SITE + '/#ori' },
+      isPartOf: { '@id': SITE + '/#website' }, mainEntity: { '@type': 'Person', '@id': SITE + '/#ori', name: 'Ori Burstein', url: SITE + '/' },
       breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: he ? 'אורי בורשטיין' : 'Ori Burstein', item: SITE + (he ? '/he/' : '/') },
         { '@type': 'ListItem', position: 2, name: he ? 'אודות' : 'About', item: t.url }] },
